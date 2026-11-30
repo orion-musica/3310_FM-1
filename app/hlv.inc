@@ -607,7 +607,7 @@ static void hlv_menu_draw(void)
         text(40, y + 9, items[i], 2, on ? BACK : TEXT, on ? TEXT : PANEL);
     }
     text(6, 210, "SELECT / KEYS 1-4", 1, DIM, BACK);
-    text(6, 224, "SAVE = OPEN  HOME = BACK", 1, DIM, BACK);
+    text(6, 224, "SAVE OPEN  HOME BACK", 1, DIM, BACK);
 }
 
 /* ---- LED show: SNAKE on the keyboard ------------------------------------ */
@@ -820,7 +820,7 @@ static void hlv_draw(const struct groove_view v[8])
             if (t == track) paint_fill(0, y, 3, 14, mc);
             uint16_t bg = lit ? mc : PANEL;
             hlv_icon(6, y, t, lit ? BACK : TEXT, bg); /* 2-frame: inverts on hits */
-            text(24, y + 4, v[t].ready ? hlv_tags[t] : "---", 1, /* --- : no instrument */ t == track ? mc : v[t].muted ? DIM : TEXT, BACK);
+            text(24, y + 4, hlv_tags[t], 1, t == track ? mc : v[t].muted ? DIM : TEXT, BACK);
             for (unsigned b = 0; b < 16; ++b) {
                 unsigned x = 46 + (b / 4) * 42 + (b % 4) * 10;
                 if (b * 4 >= length) { frame(x, y + 2, 8, 10, HLV_OFF); continue; }

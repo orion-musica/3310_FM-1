@@ -641,7 +641,7 @@ static int hlv_leds(const struct groove_view *v)
 }
 
 /* ---- Drawing (240 x 240) ------------------------------------------------ */
-enum { HLV_C_HEAD, HLV_C_INFO, HLV_C_ROW, HLV_C_ZOOM = HLV_C_ROW + 8, HLV_C_BOX, HLV_C_HINT, HLV_C_COUNT };
+enum { HLV_C_HEAD, HLV_C_INFO, HLV_C_ROW, HLV_C_ZOOM = HLV_C_ROW + 8, HLV_C_BOX, HLV_C_HINT, HLV_C_LOAD, HLV_C_COUNT };
 static unsigned hlv_level_frame(const struct groove_view v[8])
 {
     for (unsigned t = 0; t < 8; ++t)
@@ -658,19 +658,19 @@ static void hlv_center(unsigned y, const char *s, unsigned scale, uint16_t fg, u
     unsigned w = (unsigned)strlen(s) * 6U * scale;
     text(w < 180 ? 30 + (180 - w) / 2 : 30, y, s, scale, fg, bg);
 }
-/* HYPNOTIC MIKE: one 12x12 phone symbol per layer: DARK MATTER note, SUB ENGINE
- * bell, METAL PULSE battery, RHYTHMIC GHOST keypad, ACID MACHINE handset,
- * HYPNOTIC LOOP signal, INDUSTRIAL GHOST snake, SIGNAL ERROR envelope.
+/* HYPNOTIC MIKE: one 12x12 techno symbol per layer: DARK MATTER sine wave, SUB
+ * ENGINE speaker, METAL PULSE cymbal, RHYTHMIC GHOST drum pads, ACID MACHINE
+ * acid smiley, HYPNOTIC LOOP spiral, INDUSTRIAL GHOST gear, SIGNAL ERROR bolt.
  * Bit 11 is the leftmost pixel. */
 static const uint16_t hlv_icons[8][12] = {
-    {0x0fe, 0x0fe, 0x082, 0x082, 0x082, 0x082, 0x082, 0x38e, 0x79e, 0x79e, 0x30c, 0x000} /* note */,
-    {0x060, 0x0f0, 0x1f8, 0x1f8, 0x1f8, 0x3fc, 0x3fc, 0x7fe, 0xfff, 0x000, 0x060, 0x060} /* bell */,
-    {0x0f0, 0x3fc, 0x204, 0x2f4, 0x204, 0x2f4, 0x204, 0x2f4, 0x204, 0x2f4, 0x204, 0x3fc} /* battery */,
-    {0xeee, 0xeee, 0x000, 0xeee, 0xeee, 0x000, 0xeee, 0xeee, 0x000, 0xeee, 0xeee, 0x000} /* keypad */,
-    {0xf00, 0xf08, 0xc04, 0xc44, 0xc22, 0xc22, 0xc22, 0xc44, 0xc04, 0xf08, 0xf00, 0x000} /* handset */,
-    {0xf80, 0x200, 0x203, 0x203, 0x203, 0x21b, 0x21b, 0x21b, 0x2db, 0x2db, 0x2db, 0x000} /* signal */,
-    {0x004, 0x00e, 0xfce, 0xfc0, 0xc00, 0xc00, 0xffc, 0xffc, 0x00c, 0x00c, 0x1fc, 0x1fc} /* snake */,
-    {0x000, 0xfff, 0xc03, 0xa05, 0x909, 0x891, 0x861, 0x801, 0x801, 0xfff, 0x000, 0x000} /* envelope */
+{0x300, 0x480, 0x480, 0x840, 0x840, 0x841, 0x021, 0x021, 0x022, 0x012, 0x012, 0x00c} /* wave */,
+{0x3fc, 0x402, 0x462, 0x492, 0x402, 0x4f2, 0x50a, 0x56a, 0x50a, 0x4f2, 0x402, 0x3fc} /* speaker */,
+{0x060, 0x3fc, 0xfff, 0x002, 0x060, 0x060, 0x060, 0x060, 0x060, 0x0f0, 0x198, 0x30c} /* cymbal */,
+{0x000, 0xeee, 0xeee, 0xeae, 0x000, 0xeee, 0xaea, 0xeee, 0x000, 0xeee, 0xeae, 0xeee} /* pads */,
+{0x1f8, 0x204, 0x402, 0x999, 0x999, 0x801, 0x801, 0xa05, 0x909, 0x4f2, 0x204, 0x1f8} /* smiley */,
+{0x3f8, 0x404, 0x9f2, 0xa09, 0xae5, 0xa95, 0xab5, 0xa45, 0x909, 0x4f2, 0x204, 0x1f8} /* spiral */,
+{0x0f0, 0x696, 0x402, 0x264, 0xc93, 0x909, 0x909, 0xc93, 0x264, 0x402, 0x696, 0x0f0} /* gear */,
+{0x03c, 0x078, 0x0f0, 0x1e0, 0x3f8, 0x070, 0x0e0, 0x1c0, 0x300, 0x600, 0xc00, 0x800} /* bolt */
 };
 static void hlv_icon(unsigned x, unsigned y, unsigned t, uint16_t fg, uint16_t bg)
 {
@@ -751,7 +751,7 @@ static void hlv_draw(const struct groove_view v[8])
             paint_fill(222, 8, 12, 12, lit_frame ? mc : PANEL);
         }
     }
-    /* Eight rows: phone icon (inverts on hits), source, 4 sections x 4 bars. */
+    /* Eight rows: layer symbol (inverts on hits), tag, 4 sections x 4 bars. */
     for (unsigned t = 0; t < 8; ++t) {
         unsigned y = 46 + t * 16;
         if (paint_rendering && (y >= paint_top + PAINT_ROWS || y + 14 <= paint_top) && (t || paint_top != 32)) continue;
@@ -763,7 +763,8 @@ static void hlv_draw(const struct groove_view v[8])
         unsigned lit = v[t].audible && v[t].level >= 64;
         unsigned tag = mode == HLV_GROOVE ? hlv_chance[t] : length;
         uint32_t meta = (uint32_t)playing_bar | ((length / 16U) << 5) | ((t == track) << 8) | (lit << 9) |
-            (mode << 10) | (box << 12) | ((uint32_t)v[t].muted << 13) | ((uint32_t)v[t].type << 14) | (tag << 17);
+            (mode << 10) | (box << 12) | ((uint32_t)v[t].muted << 13) | ((uint32_t)v[t].type << 14) | (tag << 17) |
+            ((uint32_t)v[t].ready << 25);
         uint32_t sig = signature(meta, &bars, sizeof bars);
         if (sig == cache->hlv[HLV_C_ROW + t]) continue;
         cache->hlv[HLV_C_ROW + t] = sig;
@@ -771,7 +772,7 @@ static void hlv_draw(const struct groove_view v[8])
         if (t == track) paint_fill(0, y, 3, 14, mc);
         uint16_t bg = lit ? mc : PANEL;
         hlv_icon(6, y, t, lit ? BACK : TEXT, bg); /* 2-frame: inverts on hits */
-        text(24, y + 4, hlv_tags[t], 1, t == track ? mc : v[t].muted ? DIM : TEXT, BACK);
+        text(24, y + 4, v[t].ready ? hlv_tags[t] : "---", 1, /* --- : no instrument */ t == track ? mc : v[t].muted ? DIM : TEXT, BACK);
         for (unsigned b = 0; b < 16; ++b) {
             unsigned x = 46 + (b / 4) * 42 + (b % 4) * 10;
             if (b * 4 >= length) { frame(x, y + 2, 8, 10, HLV_OFF); continue; }
@@ -787,6 +788,24 @@ static void hlv_draw(const struct groove_view v[8])
             decimal(value, hlv_chance[t] == 8 ? 100 : (int)((hlv_chance[t] * 100U + 4U) / 8U), 1);
         } else decimal(value, (int)length, 1);
         text(216, y + 4, value, 1, DIM, BACK);
+    }
+    /* CPU load on the header line (y 29-30): a bar from the left, green, red
+     * from 80 %. Drawn after the rows, whose first clear starts at y 30. */
+    static uint8_t load; /* measured once per frame, in the marking pass */
+    if (!paint_rendering) {
+        struct fm1_render_stats a;
+        groove_audio_stats(&a);
+        unsigned pct = a.deadline_ticks ? a.render_ticks * 100U / a.deadline_ticks : 0U;
+        load = (uint8_t)((load * 3U + (pct > 100U ? 100U : pct)) / 4U);
+    }
+    if (!(paint_rendering && (paint_top >= 31 || paint_top + PAINT_ROWS <= 29))) {
+        unsigned w = load * 12U / 5U, hot = load >= 80U;
+        if ((w | hot << 9) != cache->hlv[HLV_C_LOAD]) {
+            cache->hlv[HLV_C_LOAD] = w | hot << 9;
+            paint_fill(0, 29, 240, 1, PANEL);
+            paint_fill(0, 30, 240, 1, BACK);
+            paint_fill(0, 29, w, 2, hot ? 0xd985U : 0x2d49U);
+        }
     }
     /* Zoom: the sixteen steps of the section the selected track plays. */
     if (!(paint_rendering && (paint_top >= 194 || paint_top + PAINT_ROWS <= 178))) {

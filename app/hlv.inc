@@ -64,6 +64,7 @@ static unsigned hlv_edit_down, hlv_edit_used, hlv_edit_knob, hlv_home_down, hlv_
  * drum parts or semitones from the lowest note. ALGORITHM moves the row,
  * the 16 white keys toggle steps on it. It shows the playing section. */
 static uint8_t hlv_roll, hlv_row, hlv_sec, hlv_low;
+static int8_t hlv_oct;
 static unsigned hlv_note_kind;
 static uint32_t hlv_note_at;
 static uint32_t hlv_seed;
@@ -450,6 +451,10 @@ static void hlv_mute(uint32_t pressed, uint32_t held)
 {
     const uint32_t both = BUTTON(OCT_UP) | BUTTON(OCT_DOWN);
     if (!(pressed & both)) return;
+    if (hlv_roll) { /* PIANO ROLL: OCT moves the view an octave */
+        hlv_oct = (int8_t)clamp(hlv_oct + !!(pressed & BUTTON(OCT_UP)) - !!(pressed & BUTTON(OCT_DOWN)), -4, 4);
+        return;
+    }
     for (unsigned t = 0; t < GROOVE_TRACKS; ++t) {
         struct groove_view v;
         groove_get_view(t, 0, &v);
@@ -740,7 +745,7 @@ static void hlv_draw(const struct groove_view v[8])
         if (sel->playing) hlv_sec = (uint8_t)(sel->play_step / 16U);
         for (unsigned i = 0; i < GROOVE_STEPS; ++i)
             if (cells[i].velocity && cells[i].note < low) low = cells[i].note;
-        hlv_low = (uint8_t)(low > 117 ? 60 : low);
+        hlv_low = (uint8_t)clamp((int)(low > 117 ? 60 : low) + hlv_oct * 12, 0, 117);
         unsigned col = sel->playing && sel->play_step / 16U == hlv_sec ? sel->play_step % 16U : 16U;
         uint32_t sig = signature(hlv_sec | hlv_row << 2 | col << 6 | track << 11 | (uint32_t)hlv_low << 14,
                                  cells + hlv_sec * 16U, 16 * sizeof *cells);
@@ -748,6 +753,7 @@ static void hlv_draw(const struct groove_view v[8])
             cache->hlv[HLV_C_ROW] = sig;
             hlv_bars_dirty = 1;
             paint_fill(0, 31, 240, 145, BACK);
+            if (!drums) { text(44, 38, "OCT", 1, DIM, BACK); number(70, 38, hlv_low / 12U, 1, 1, DIM, BACK); }
             for (unsigned r = 0; r < 11; ++r) {
                 unsigned y = 52 + r * 11;
                 if (r == hlv_row) paint_fill(34, y, 6, 10, mc);

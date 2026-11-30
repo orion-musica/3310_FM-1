@@ -89,7 +89,9 @@ The first stable release, tested on the M-VAVE FM-1 (FCC ID: 2ARCP-FM1). It cont
   roll: the 16 steps of the playing section by 11 rows (the kit's parts on an 808 layer, semitones
   from the lowest note on a DX7 layer). **ALGORITHM** moves the row marker, the 16 white keys switch
   steps on that row on and off (and still play the sound). **SELECT** changes the layer, another HOME
-  tap returns to the overview.
+  tap returns to the overview
+  **OCT− / OCT+** move the view an octave down or up (the octave shows above the grid); in the piano
+  roll they do not mute.
 
 **Eight layers, each with its own presets**
 
@@ -124,15 +126,14 @@ TRACK ROLE).
 tracks 5 to 8 OFF in SEQ 8/8 TRACK ROLE, and that setting stays in the FM-1's memory. HYPNOTIC MIKE
 turns every OFF track back on at start-up.
 
-**Five knob modes, picked with HOME + K1**
+**Four knob modes, picked with HOME + K1**
 
 | Mode | K1 | K2 | K3 | K4 |
 |---|---|---|---|---|
 | **LIVE** | RUMBLE | CRUSH | LO/HI CUT | BPM |
-| **RHYTHM** | LO/HI CUT | HITS | ROTATE | MUTATE |
+| **RHYTHM** | LO/HI CUT | HITS | ROTATE | CHANCE |
 | **GROOVE** | LO/HI CUT | GATE | SWING | CHANCE |
 | **SPACE** | LO/HI CUT | CUTOFF | PUNCH | THROW |
-| **USER** | your choice | your choice | your choice | your choice |
 
 - **Live master effects** on the whole mix: **RUMBLE** smears the low end (mostly the kick) into a
   rolling tail that ducks under each kick; **CRUSH** is a bit and sample-rate crusher; **LO/HI CUT** is
@@ -140,12 +141,10 @@ turns every OFF track back on at start-up.
 
 - **Euclidean HITS** spread any number of hits evenly over the track. Turning left past zero returns to
   your own hand-written pattern (**ORIG**).
-- **MUTATE** changes the pattern once per loop. Left **erodes** it (hits drop out, fresh each loop).
-  Right lets it **evolve** (hits wander and the changes add up). The centre (**HOLD**) brings back the
-  generated pattern.
 - **THROW** is a dub-delay throw: it raises the delay send while you turn and returns it to where it was
   1.5 seconds after you stop.
-- **USER mode** lets you put any four of the fifteen parameters on K1 to K4.
+- **RHYTHM, GROOVE and SPACE are editable:** hold EDIT and turn K1 to K4 to put any of the fourteen
+  parameters on them. LIVE stays fixed.
 
 **Lights**
 
@@ -158,6 +157,14 @@ turns every OFF track back on at start-up.
 - Two-tone LCD palette: background `#c7f0d8`, pixels `#43523d`.
 - Boot screen with a large **HYPNOTIC MIKE**.
 - Eight layer symbols: sine wave, speaker, drum and sticks, lightning bolt, acid smiley, spiral, maraca and wooden bars.
+- **Meters under the header:** the green bar is the CPU load (red from 80 %). The yellow bar under it is
+  the output level after the MASTER knob; its last part is red and lights when the output gets too hot.
+
+**Mute and solo with OCT− / OCT+**
+
+- A short press of **OCT−** mutes the selected layer, a short press of **OCT+** brings it back.
+- Holding **OCT− and OCT+ together** solos the selected layer: all the others go quiet.
+- A muted layer is drawn pale and shows a crossed-out speaker instead of its symbol.
 
 ## Screens
 
@@ -166,8 +173,10 @@ Screens rendered from the real firmware code in the host simulator:
 | LIVE | RHYTHM | GROOVE |
 |:---:|:---:|:---:|
 | <img src="docs/assets/live.png" width="240" alt="ARRANGE in LIVE mode"> | <img src="docs/assets/rhythm.png" width="240" alt="ARRANGE in RHYTHM mode"> | <img src="docs/assets/groove.png" width="240" alt="ARRANGE in GROOVE mode"> |
-| **SPACE** | **USER: editing a knob** | **MUTATE: evolve** |
-| <img src="docs/assets/space.png" width="240" alt="ARRANGE in SPACE mode"> | <img src="docs/assets/user-edit.png" width="240" alt="USER knob editing list"> | <img src="docs/assets/evolve.png" width="240" alt="Pattern evolving with MUTATE"> |
+| **SPACE** | **EDIT: changing a knob** | **OCT−: PRC muted** |
+| <img src="docs/assets/space.png" width="240" alt="ARRANGE in SPACE mode"> | <img src="docs/assets/map-edit.png" width="240" alt="Knob map being edited with EDIT held"> | <img src="docs/assets/mute.png" width="240" alt="PRC layer muted, drawn pale with a mute icon"> |
+| **OCT− + OCT+: ACD solo** | | |
+| <img src="docs/assets/solo.png" width="240" alt="Only ACD playing, all other layers muted"> | | |
 
 ### Layer symbols
 
@@ -237,8 +246,10 @@ buttons work as in FM1 Open.
 | **SELECT** | Choose the layer (1–8). |
 | **PRESETS** | Next / previous preset of the selected layer: sound and pattern. HOME + SAVE undoes it. |
 | **ALGORITHM** | Track length: 16, 32, 48 or 64 steps. |
-| **HOME (hold) + K1** | Mode slider: LIVE, RHYTHM, GROOVE, SPACE or USER. The name shows inverted in the header. |
+| **HOME (hold) + K1** | Mode slider: LIVE, RHYTHM, GROOVE or SPACE. The name shows inverted in the header. |
 | **K1 – K4** | The four parameters of the current mode. |
+| **OCT− / OCT+ (short)** | Mute / unmute the selected layer. |
+| **OCT− + OCT+ (hold both)** | Solo the selected layer. |
 | **EDIT + PRESETS** | Change the selected track's engine (DX7, 303, 808, PSG, Pluck, Sampler). |
 
 Each row shows the layer's symbol, its tag and its length; the selected layer has a bar at the left
@@ -246,15 +257,16 @@ edge. Turning PRESETS shows the layer and the new preset number for a moment.
 
 ### Playing live
 
-1. Load a factory set (SAVE → 3 LOAD TEMPLATE), open the mixer (GLO tap) and mute everything but DARK MATTER.
+1. Load a factory set (SAVE → 3 LOAD TEMPLATE), select DARK MATTER and hold OCT− + OCT+ to solo it.
 2. Bring the layers in from top to bottom, one every 8 or 16 bars.
+   Select each layer and press OCT+ to bring it in.
 3. Change presets on muted layers, then unmute them.
-4. Ride LO/HI CUT, RUMBLE and CRUSH in LIVE mode; mute down to SUB ENGINE for a breakdown.
+4. Ride LO/HI CUT, RUMBLE and CRUSH in LIVE mode; select SUB ENGINE and hold OCT− + OCT+ for a breakdown.
 
-### Building your own knob map (USER mode)
+### Changing the knob map of a mode
 
-1. Hold **HOME** and turn **K1** to **USER**.
-2. **Hold EDIT** and turn **K1**, **K2**, **K3** or **K4** to step through the fifteen parameters. The knob labels at
+1. Hold **HOME** and turn **K1** to **RHYTHM**, **GROOVE** or **SPACE**.
+2. **Hold EDIT** and turn **K1**, **K2**, **K3** or **K4** to step through the fourteen parameters. The knob labels at
    the bottom show your picks; a changed knob is marked with `*`.
 3. **Release EDIT** to keep the new map (**SAVED**), or press **PLAY while holding EDIT** to cancel
    (**CANCELLED**).
@@ -262,7 +274,7 @@ edge. Turning PRESETS shows the layer and the new preset number for a moment.
 - If you pick a parameter that another knob already has, the two knobs swap.
 - Changing the map never changes any track's values.
 - A short press of EDIT without turning opens the normal sound editor.
-- In LIVE, RHYTHM, GROOVE and SPACE the map is fixed: holding EDIT shows **USER ONLY**.
+- LIVE is fixed: holding EDIT there shows **FIXED / EDIT MODES 1-3**.
 
 ## Parameter reference
 
@@ -270,15 +282,14 @@ edge. Turning PRESETS shows the layer and the new preset number for a moment.
 |---|---|---|---|
 | **HITS** | RHYTHM | ORIG, 0 … length | Spreads the hits evenly: step `s` plays when `(s × hits) mod length < hits`. **ORIG** is your own pattern and the left end of the knob. |
 | **ROTATE** | RHYTHM | 0 … length − 1 | Shifts the generated pattern around the loop. |
-| **MUTATE** | RHYTHM | −8 … HOLD … +8 | Changes the pattern at every loop wrap. Negative values ERODE: they remove up to 80 % of the hits, fresh each loop. Positive values EVOLVE: hits move to empty steps and the moves add up. HOLD restores the generated pattern. |
 | **GATE** | GROOVE | 1 … 15 | Note length of every step. Melodic tracks only. |
 | **SWING** | GROOVE | engine range | Global swing of the sequencer. |
-| **CHANCE** | GROOVE | 12 % … 100 % | Probability that a step plays, in eighths. |
+| **CHANCE** | RHYTHM, GROOVE | 12 % … 100 % | Probability that a step plays, in eighths. |
 | **CUTOFF** | SPACE | ±99 | Filter cutoff of the 303 (ACID MACHINE). No effect on DX7, 808 and PSG tracks. |
 | **PUNCH** | SPACE | engine range | Decay of the amp envelope. DX7 tracks only; switches the envelope on if needed. |
 | **THROW** | SPACE | 0 … 15 | Raises the delay send while you turn; the old value comes back 1.5 s after you stop. |
-| **REVERB** | USER | 0 … 15 | Reverb send of the track. |
-| **VOLUME** | USER | engine range | Track volume. |
+| **REVERB** | by EDIT only | 0 … 15 | Reverb send of the track. |
+| **VOLUME** | by EDIT only | engine range | Track volume. |
 | **RUMBLE** | LIVE | OFF … 100 % | Rolling low-end tail made from the whole mix's low band (mostly the kick), ducked under each kick. Whole mix. |
 | **CRUSH** | LIVE | OFF … 100 % | Bit depth (15 down to 5 bits) and sample-rate (down to about 7 kHz) reduction. Whole mix. |
 | **LO/HI CUT** | LIVE; K1 of RHYTHM, GROOVE, SPACE | −100 … OFF … +100 | Left: 12 dB/oct low cut from 25 Hz to 1.6 kHz. Right: 12 dB/oct high cut from 16 kHz to 200 Hz. Whole mix. |
@@ -297,7 +308,7 @@ HYPNOTIC MIKE works within FM1 Open's closed sequencer. That sets a few limits:
   for ARRANGE, HYPNOTIC MIKE drops FM1 Open's old overview page (ARRANGE replaces it) and its Bluetooth settings
   page, uses shorter help texts and stores the original DX7 factory bank with a tighter, lossless
   encoding. Bluetooth MIDI itself still works with its saved settings.
-- **HITS, ROTATE, MUTATE, the preset numbers, the live effects and the USER map live in memory.** They
+- **HITS, ROTATE, the preset numbers, the live effects and the edited knob maps live in memory.** They
   reset when the FM-1 is switched off.
   What they produce (steps, chances and sends) is part of the project and is saved normally with SAVE.
 
@@ -353,7 +364,7 @@ $env:FM1_SOURCE_URL = 'https://github.com/orion-musica/3310_FM-1/archive/refs/he
 
 | Path | Contents |
 |---|---|
-| `app/hlv.inc` | **The ARRANGE module:** modes, parameters, USER editing, mutation, layer symbols, the mode slider, the SNAKE light show and drawing. |
+| `app/hlv.inc` | **The ARRANGE module:** modes, parameters, map editing, mute/solo, meters, layer symbols, the mode slider, the SNAKE light show and drawing. |
 | `app/presets.c`, `app/hypno.h` | The eight tribal hypnotic layers, their preset recipes and the sixteen factory sets. |
 | `app/audio_output.c` | Output stage with the live master effects (RUMBLE, CRUSH, LO/HI CUT). |
 | `app/screen.c` | FM1 Open's panel code with small hooks: the LCD palette, the ARRANGE page, the boot screen and button routing. |
@@ -374,7 +385,7 @@ $env:FM1_SOURCE_URL = 'https://github.com/orion-musica/3310_FM-1/archive/refs/he
   and replacing sequence steps, per-step gate and probability, track controls, sends and the DX7
   envelope. Nothing in the closed engine is patched.
 - **Patterns.** HITS and ROTATE compute a Euclidean pattern from a snapshot of your own steps, so ORIG
-  can always bring the original back. MUTATE runs when a track wraps from its last step to its first.
+  can always bring the original back.
 - **Layer presets** are 13-byte recipes (an 8-byte sound: a DX7 factory voice and ADSR overlay, two 808
   kit parts with tune, decay, drive and distortion; and a hit mask, four notes
   and a cycle length) expanded into a normal project row, with seeded velocity, ratchets and chance steps, and
@@ -418,7 +429,7 @@ in the firmware today.** The other screens use FM1 Open's own pages for now.
 | The update stopped halfway | Keep the cable in, power-cycle the FM-1, reconnect and run the installer again with force flash. |
 | The installer page says **NOT BUILT** | No build has finished yet. Wait for the cloud build, or build locally with `INSTALL-HYPNOTIC-MIKE.bat`. |
 | A knob shows `… ONLY` or `NOT ON DX7` | That parameter does not apply to the selected track's sound source. Pick another track or mode. |
-| Patterns reset after power-off | HITS, ROTATE, MUTATE and the USER map are not stored yet; press SAVE to keep the resulting steps. |
+| Patterns reset after power-off | HITS, ROTATE and the edited knob maps are not stored yet; press SAVE to keep the resulting steps. |
 
 ## Contributing
 

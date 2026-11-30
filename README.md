@@ -7,6 +7,7 @@
 [![build](https://github.com/orion-musica/3310_FM-1/actions/workflows/build.yml/badge.svg)](https://github.com/orion-musica/3310_FM-1/actions/workflows/build.yml)
 ![license](https://img.shields.io/badge/license-GPL--3.0%20%2B%20SDK%20exception-43523d)
 ![device](https://img.shields.io/badge/device-M--VAVE%20FM--1-43523d)
+![version](https://img.shields.io/badge/version-1.0.0-43523d)
 ![status](https://img.shields.io/badge/status-tested%20on%20FM--1-43523d)
 
 [**Website & web installer**](https://orion-musica.github.io/3310_FM-1/) ·
@@ -23,12 +24,13 @@
 ---
 
 > [!NOTE]
-> **HYPNOTIC MIKE passed its tests on the M-VAVE FM-1 (FCC ID: 2ARCP-FM1).** As with any firmware update,
+> **HYPNOTIC MIKE 1.0.0 passed its tests on the M-VAVE FM-1 (FCC ID: 2ARCP-FM1).** As with any firmware update,
 > back up your FM-1 before you install it. The web installer can always put the stock V15 back.
 
 ## Contents
 
 - [What is HYPNOTIC MIKE](#what-is-hypnotic-mike)
+- [Version 1.0.0](#version-100)
 - [Features](#features)
 - [Screens](#screens)
 - [Installation](#installation)
@@ -58,6 +60,19 @@ a PIANO ROLL for every layer, a symbol for every layer, a CPU load bar and a SNA
 Everything FM1 Open can do keeps working.
 
 No phone maker's logo or name is used anywhere.
+
+## Version 1.0.0
+
+The first stable release, tested on the M-VAVE FM-1 (FCC ID: 2ARCP-FM1). It contains:
+
+- eight tribal hypnotic techno layers with eight presets each: DARK MATTER, SUB ENGINE, TRIBAL PERC,
+  GLITCH NOISE, ACID MACHINE, DEEP DRONE, SHAKER DUST and WOOD SPIRIT;
+- sixteen factory templates, from FIRE DRUM to FIRE SMOKE;
+- a mix measured per preset, so every layer sits at a fixed level against the kick;
+- a PIANO ROLL for every layer (short HOME tap);
+- a CPU load bar under the header and a symbol for every layer;
+- every key playing on every layer;
+- tracks switched OFF by other FM-1 apps turned back on at start-up.
 
 ## Features
 

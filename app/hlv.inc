@@ -20,7 +20,7 @@
 
 enum { HLV_LIVE, HLV_RHYTHM, HLV_GROOVE, HLV_SPACE, HLV_MODES };
 enum {
-    HLV_P_HITS, HLV_P_ROTATE, HLV_P_MUTATE,
+    HLV_P_HITS, HLV_P_ROTATE,
     HLV_P_GATE, HLV_P_SWING, HLV_P_CHANCE,
     HLV_P_CUTOFF, HLV_P_PUNCH,
     HLV_P_THROW, HLV_P_REVERB, HLV_P_VOLUME,
@@ -35,7 +35,7 @@ enum { HLV_NOTE_MODE, HLV_NOTE_SAVED, HLV_NOTE_CANCEL, HLV_NOTE_USER_ONLY, HLV_N
 #define HLV_OFF 0x8531U
 
 static const char *const hlv_param_names[HLV_PARAMS] = {
-    "HITS", "ROTATE", "MUTATE", "GATE", "SWING", "CHANCE",
+    "HITS", "ROTATE", "GATE", "SWING", "CHANCE",
     "CUTOFF", "PUNCH", "THROW", "REVERB", "VOLUME", "RUMBLE", "CRUSH", "LO/HI CUT", "BPM"};
 static const char *const hlv_mode_names[HLV_MODES] = {"LIVE", "RHYTHM", "GROOVE", "SPACE"};
 /* HYPNOTIC MIKE: every mode uses the LCD ink; the mode chip names the mode. */
@@ -44,7 +44,7 @@ static const uint16_t hlv_mode_colors[HLV_MODES] = {HLV_RED, HLV_RED, HLV_RED, H
  * filter on K1; EDIT-held remaps RHYTHM, GROOVE and SPACE (hlv_maps). */
 static const uint8_t hlv_factory_map[HLV_MODES][4] = {
     {HLV_P_RUMBLE, HLV_P_CRUSH, HLV_P_FILTER, HLV_P_BPM},
-    {HLV_P_FILTER, HLV_P_HITS, HLV_P_ROTATE, HLV_P_MUTATE},
+    {HLV_P_FILTER, HLV_P_HITS, HLV_P_ROTATE, HLV_P_CHANCE},
     {HLV_P_FILTER, HLV_P_GATE, HLV_P_SWING, HLV_P_CHANCE},
     {HLV_P_FILTER, HLV_P_CUTOFF, HLV_P_PUNCH, HLV_P_THROW}};
 /* LO/HI CUT one-pole coefficients (Q12) at 15 points: left of zero a low
@@ -69,15 +69,15 @@ static uint32_t hlv_note_at;
 static uint32_t hlv_seed;
 
 /* Rhythm generator state. The base is the user's own pattern, captured the
- * first time a neutral track is touched; HITS/ROTATE/MUTATE always derive
+ * first time a neutral track is touched; HITS/ROTATE always derive
  * from it, so returning every knob to neutral restores the original notes. */
 static struct groove_step hlv_base[GROOVE_TRACKS][GROOVE_STEPS];
 static struct groove_step hlv_out[GROOVE_STEPS], hlv_scratch[GROOVE_STEPS];
 static uint8_t hlv_based[GROOVE_TRACKS], hlv_lane[GROOVE_TRACKS];
 static uint8_t hlv_hits[GROOVE_TRACKS], hlv_rot[GROOVE_TRACKS];
-static int8_t hlv_mut[GROOVE_TRACKS], hlv_cut[GROOVE_TRACKS];
+static int8_t hlv_cut[GROOVE_TRACKS];
 static uint8_t hlv_chance[GROOVE_TRACKS], hlv_gate[GROOVE_TRACKS];
-static uint8_t hlv_last_step[GROOVE_TRACKS];
+
 /* THROW raises the delay send while the knob moves and returns it after. */
 static uint8_t hlv_throw_amount[GROOVE_TRACKS], hlv_throw_base[GROOVE_TRACKS], hlv_throw_on[GROOVE_TRACKS];
 static uint32_t hlv_throw_until[GROOVE_TRACKS];
@@ -111,7 +111,7 @@ static const uint8_t *hlv_map(void)
     return hlv_edit_down && hlv_mode ? hlv_pending : hlv_maps[hlv_mode];
 }
 
-/* ---- Rhythm generator: HITS, ROTATE, MUTATE ---------------------------- */
+/* ---- Rhythm generator: HITS, ROTATE ------------------------------------ */
 static unsigned hlv_is_hit(unsigned t, const struct groove_step *cell)
 {
     if (groove_pad_count(t)) return (cell->drums >> hlv_lane[t]) & 1U;
@@ -119,7 +119,7 @@ static unsigned hlv_is_hit(unsigned t, const struct groove_step *cell)
 }
 static unsigned hlv_neutral(unsigned t)
 {
-    return hlv_hits[t] == HLV_ORIG && !hlv_rot[t] && !hlv_mut[t];
+    return hlv_hits[t] == HLV_ORIG && !hlv_rot[t];
 }
 static void hlv_snapshot(unsigned t)
 {
@@ -182,36 +182,6 @@ static void hlv_set_hit(unsigned t, struct groove_step *cell, unsigned on)
     } else if (!on) cell->velocity = 0;
     else if (!cell->velocity) cell->velocity = 100;
 }
-/* ERODE: drop hits from the generated pattern, fresh on every loop.
- * EVOLVE: move hits of the live pattern, so the changes accumulate. */
-static void hlv_mutate(unsigned t)
-{
-    unsigned length = hlv_length(t);
-    int amount = hlv_mut[t];
-    if (amount < 0) {
-        hlv_generate(t);
-        for (unsigned s = 0; s < length; ++s)
-            if (hlv_is_hit(t, &hlv_out[s]) && hlv_rand() % 10U < (unsigned)-amount)
-                hlv_set_hit(t, &hlv_out[s], 0);
-    } else if (amount > 0) {
-        groove_sequence_read(t, 0, hlv_out, GROOVE_STEPS);
-        if (hlv_rand() % 8U >= (unsigned)amount) return;
-        unsigned moves = (unsigned)(amount + 1) / 2;
-        for (unsigned m = 0; m < moves; ++m) {
-            unsigned from = hlv_rand() % length, to = hlv_rand() % length;
-            if (from == to || !hlv_is_hit(t, &hlv_out[from]) || hlv_is_hit(t, &hlv_out[to])) continue;
-            if (groove_pad_count(t)) {
-                hlv_set_hit(t, &hlv_out[from], 0);
-                hlv_set_hit(t, &hlv_out[to], 1);
-            } else {
-                struct groove_step cell = hlv_out[to];
-                hlv_out[to] = hlv_out[from];
-                hlv_out[from] = cell;
-            }
-        }
-    } else return;
-    groove_sequence_replace(t, 0, hlv_out, length);
-}
 static void hlv_apply(unsigned t)
 {
     if (!hlv_based[t]) hlv_snapshot(t);
@@ -256,11 +226,6 @@ static void hlv_param_turn(unsigned p, int delta, uint32_t now)
         hlv_rhythm_touch(t);
         hlv_rot[t] = (uint8_t)(((int)hlv_rot[t] + delta % (int)length + (int)length) % (int)length);
         hlv_apply(t);
-        break;
-    case HLV_P_MUTATE:
-        hlv_rhythm_touch(t);
-        hlv_mut[t] = (int8_t)clamp(hlv_mut[t] + step, -8, 8);
-        if (!hlv_mut[t]) hlv_apply(t); /* HOLD restores the generated pattern. */
         break;
     case HLV_P_GATE:
         if (groove_pad_count(t)) { notice = "MELODIC ONLY"; notice_until = now + 1500U; break; }
@@ -334,10 +299,6 @@ static void hlv_param_value(unsigned p, const struct groove_view *v, char out[12
         else value = hlv_hits[t];
         break;
     case HLV_P_ROTATE: value = hlv_rot[t]; break;
-    case HLV_P_MUTATE:
-        value = hlv_mut[t];
-        if (!value) word = "HOLD";
-        break;
     case HLV_P_GATE:
         if (groove_pad_count(t)) word = "--";
         else pct = hlv_gate[t] == 15 ? 100 : (hlv_gate[t] * 100 + 8) / 16;
@@ -379,7 +340,6 @@ static void hlv_param_value(unsigned p, const struct groove_view *v, char out[12
     }
     if (word) { strcpy(out, word); return; }
     if (pct >= 0) { decimal(out, pct, 1); strcat(out, "%"); return; }
-    /* Signed values: MUTATE is negative for ERODE, positive for EVOLVE. */
     out[0] = 0;
     if (value > 0 && p != HLV_P_HITS && p != HLV_P_VOLUME && p != HLV_P_PUNCH && p != HLV_P_BPM) strcpy(out, "+");
     decimal(out + strlen(out), value, 1);
@@ -480,7 +440,7 @@ static void hlv_layer_preset(unsigned t, int delta, uint32_t now)
     unsigned pages = p->preset[t].sequence_pages;
     groove_sequence_length_set(t, pages ? pages * 16U : 64U);
     hlv_preset[t] = (uint8_t)i;
-    hlv_based[t] = 0; hlv_hits[t] = HLV_ORIG; hlv_rot[t] = 0; hlv_mut[t] = 0; hlv_cut[t] = 0;
+    hlv_based[t] = 0; hlv_hits[t] = HLV_ORIG; hlv_rot[t] = 0; hlv_cut[t] = 0;
     hlv_chance[t] = hlv_gate[t] = 8;
     hlv_note(HLV_NOTE_PRESET, now);
 }
@@ -524,7 +484,7 @@ static void hlv_controls(const struct fm1_controls *c, uint32_t key_down, uint32
         if (c->encoders[2 + i])
             hlv_param_turn(map[i], fm_encoder_delta(2 + i, c->encoders[2 + i]), now);
 }
-/* Loop-synchronous work: MUTATE at each track's loop start, THROW release. */
+/* THROW release. */
 static void hlv_poll(uint32_t now)
 {
     for (unsigned t = 0; t < GROOVE_TRACKS; ++t) {
@@ -535,14 +495,6 @@ static void hlv_poll(uint32_t now)
             hlv_throw_on[t] = 0;
             hlv_throw_amount[t] = 0;
         }
-        if (!hlv_mut[t]) continue;
-        struct groove_view v = {0};
-        groove_get_view(t, 0, &v);
-        if (v.playing && v.play_step < hlv_last_step[t]) {
-            if (!hlv_based[t]) hlv_snapshot(t);
-            hlv_mutate(t);
-        }
-        hlv_last_step[t] = v.play_step;
     }
 }
 

@@ -176,11 +176,11 @@ void hyp_build(unsigned layer, unsigned index, struct groove_preset *p, struct g
     memset(p, 0, sizeof *p);
     memset(s, 0, 64 * sizeof *s);
     p->type = (uint8_t)type; p->modified = 1; p->volume = h->volume; /* per preset, measured for a balanced mix */
-    p->controls.envelope[2] = 100; p->controls.mono = layer != 0;
+    p->controls.mono = layer != 0;
     p->sequence_pages = 1; /* 16 steps */
     if (type == GROOVE_DX7) {
         /* An M-VAVE factory voice under the ADSR overlay (ENV page). */
-        p->program = h->v[0]; p->modified = 0;
+        p->program = h->v[0];
         groove_fm_factory(p->data, h->v[0]);
         p->controls.enabled = 1;
         memcpy(p->controls.envelope, h->v + 1, 4);

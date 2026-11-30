@@ -262,7 +262,7 @@ int groove_factory_build(unsigned index, struct groove_project *p)
     groove_project_arp_defaults(p);
     for (unsigned t = 0; t < GROOVE_TRACKS; ++t) {
         /* A different preset walk per track; sets 9..16 shift it again. */
-        hyp_build(t, (index * (2U * t + 5U) + 3U * t + (index >> 3) * (t + 1U)) % COUNT, &p->preset[t], p->step[t]);
+        hyp_build(t, (index * (2U * t + 5U) + 3U * t + (index >> 3)) % COUNT, &p->preset[t], p->step[t]);
         if (t != 0 && t != 5 && t != 7) continue;
         /* Signed nibble: DARK MATTER and DEEP DRONE low, WOOD SPIRIT high. */
         int shift = (int)((set->shift >> (t == 7 ? 4U : 0U)) & 15U);

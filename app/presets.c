@@ -177,7 +177,6 @@ void hyp_build(unsigned layer, unsigned index, struct groove_preset *p, struct g
     memset(s, 0, 64 * sizeof *s);
     p->type = (uint8_t)type; p->modified = 1; p->volume = h->volume; /* per preset, measured for a balanced mix */
     p->controls.mono = layer != 0;
-    p->sequence_pages = 1; /* 16 steps */
     if (type == GROOVE_DX7) {
         /* An M-VAVE factory voice under the ADSR overlay (ENV page). */
         p->program = h->v[0];
@@ -214,8 +213,7 @@ void hyp_build(unsigned layer, unsigned index, struct groove_preset *p, struct g
             chance = 0;
         }
     }
-    /* Loops that repeat every bar play as 16 steps; longer cycles need 64. */
-    if (memcmp(s, s + 16, 48 * sizeof *s)) p->sequence_pages = 0;
+    /* Every loop is written out over all 64 steps (sequence_pages 0). */
 }
 
 /* ---- Factory projects: sixteen tribal hypnotic sets --------------------- */

@@ -62,6 +62,10 @@ static const char hlv_tags[8][4] = {"DRK", "SUB", "MTL", "GHO", "CNG", "TOM", "S
 static unsigned hlv_mode;
 static uint8_t hlv_user[4], hlv_pending[4], hlv_preset[GROOVE_TRACKS];
 static unsigned hlv_edit_down, hlv_edit_used, hlv_edit_knob, hlv_home_down, hlv_home_used;
+/* PIANO ROLL (a short HOME tap): the selected track's 16 steps by 11 rows,
+ * drum parts or semitones from the lowest note. ALGORITHM moves the row,
+ * the 16 white keys toggle steps on it. It shows the playing section. */
+static uint8_t hlv_roll, hlv_row, hlv_sec, hlv_low;
 static unsigned hlv_note_kind;
 static uint32_t hlv_note_at;
 static uint32_t hlv_seed;
@@ -453,7 +457,11 @@ static int hlv_home_gesture(const struct fm1_controls *c, uint32_t pressed, uint
         hlv_home_used = 0;
         return 1;
     }
-    if (!(c->buttons & BUTTON(HOME))) { hlv_home_down = 0; return 1; }
+    if (!(c->buttons & BUTTON(HOME))) {
+        hlv_home_down = 0;
+        if (!hlv_home_used) { hlv_roll ^= 1U; memset(cache->hlv, 0xff, sizeof cache->hlv); }
+        return 1;
+    }
     if (c->encoders[2]) {
         hlv_home_used = 1;
         unsigned mode = (unsigned)clamp((int)hlv_mode + c->encoders[2], 0, HLV_MODES - 1);
@@ -483,10 +491,24 @@ static void hlv_layer_preset(unsigned t, int delta, uint32_t now)
     hlv_chance[t] = hlv_gate[t] = 8;
     hlv_note(HLV_NOTE_PRESET, now);
 }
-static void hlv_controls(const struct fm1_controls *c, uint32_t now)
+static void hlv_controls(const struct fm1_controls *c, uint32_t key_down, uint32_t now)
 {
     select_track(c->encoders[0]);
-    if (c->encoders[1]) {
+    if (hlv_roll) {
+        hlv_row = (uint8_t)clamp((int)hlv_row + c->encoders[1], 0, 10);
+        for (unsigned i = 0; i < 16; ++i)
+            if (key_down & (1U << white_keys[i])) {
+                struct groove_step s;
+                unsigned at = hlv_sec * 16U + i, pitch = hlv_low + 10U - hlv_row;
+                groove_sequence_read(track, at, &s, 1);
+                if (groove_pad_count(track)) {
+                    s.drums ^= (uint16_t)(1U << hlv_row);
+                    s.velocity = s.drums ? 100 : 0;
+                } else if (s.velocity && s.note == pitch) s.velocity = 0;
+                else { s.note = (uint8_t)pitch; s.velocity = 100; }
+                groove_sequence_replace(track, at, &s, 1);
+            }
+    } else if (c->encoders[1]) {
         sequence_length_adjust(c->encoders[1]);
         if (!hlv_neutral(track)) hlv_apply(track);
     }
@@ -751,43 +773,72 @@ static void hlv_draw(const struct groove_view v[8])
             paint_fill(222, 8, 12, 12, lit_frame ? mc : PANEL);
         }
     }
-    /* Eight rows: layer symbol (inverts on hits), tag, 4 sections x 4 bars. */
-    for (unsigned t = 0; t < 8; ++t) {
-        unsigned y = 46 + t * 16;
-        if (paint_rendering && (y >= paint_top + PAINT_ROWS || y + 14 <= paint_top) && (t || paint_top != 32)) continue;
-        unsigned length = v[t].sequence_length ? v[t].sequence_length : 16;
-        uint32_t bars = 0;
-        for (unsigned b = 0; b < 16; ++b)
-            if ((v[t].active_steps >> (b * 4)) & 0xfU) bars |= 1U << b;
-        unsigned playing_bar = v[t].playing ? v[t].play_step / 4U : 31U;
-        unsigned lit = v[t].audible && v[t].level >= 64;
-        unsigned tag = mode == HLV_GROOVE ? hlv_chance[t] : length;
-        uint32_t meta = (uint32_t)playing_bar | ((length / 16U) << 5) | ((t == track) << 8) | (lit << 9) |
-            (mode << 10) | (box << 12) | ((uint32_t)v[t].muted << 13) | ((uint32_t)v[t].type << 14) | (tag << 17) |
-            ((uint32_t)v[t].ready << 25);
-        uint32_t sig = signature(meta, &bars, sizeof bars);
-        if (sig == cache->hlv[HLV_C_ROW + t]) continue;
-        cache->hlv[HLV_C_ROW + t] = sig;
-        paint_fill(0, t ? y : 30, 240, t ? 14 : 30, BACK); /* row 0 also clears the gap above */
-        if (t == track) paint_fill(0, y, 3, 14, mc);
-        uint16_t bg = lit ? mc : PANEL;
-        hlv_icon(6, y, t, lit ? BACK : TEXT, bg); /* 2-frame: inverts on hits */
-        text(24, y + 4, v[t].ready ? hlv_tags[t] : "---", 1, /* --- : no instrument */ t == track ? mc : v[t].muted ? DIM : TEXT, BACK);
-        for (unsigned b = 0; b < 16; ++b) {
-            unsigned x = 46 + (b / 4) * 42 + (b % 4) * 10;
-            if (b * 4 >= length) { frame(x, y + 2, 8, 10, HLV_OFF); continue; }
-            /* One ink: the playing bar is drawn as an outline around its fill. */
-            uint16_t color = (bars >> b) & 1U ? mc : PANEL;
-            if (b == playing_bar) {
-                paint_fill(x, y + 2, 8, 10, TEXT);
-                paint_fill(x + 2, y + 4, 4, 6, (bars >> b) & 1U ? DIM : BACK);
-            } else paint_fill(x, y + 2, 8, 10, color);
+    if (hlv_roll) {
+        /* PIANO ROLL: 16 columns of the playing section, 11 rows. */
+        struct groove_step cells[GROOVE_STEPS];
+        groove_sequence_read(track, 0, cells, GROOVE_STEPS);
+        unsigned drums = groove_pad_count(track) != 0, low = 127;
+        if (sel->playing) hlv_sec = (uint8_t)(sel->play_step / 16U);
+        for (unsigned i = 0; i < GROOVE_STEPS; ++i)
+            if (cells[i].velocity && cells[i].note < low) low = cells[i].note;
+        hlv_low = (uint8_t)(low > 117 ? 60 : low);
+        unsigned col = sel->playing && sel->play_step / 16U == hlv_sec ? sel->play_step % 16U : 16U;
+        uint32_t sig = signature(hlv_sec | hlv_row << 2 | col << 6 | track << 11 | (uint32_t)hlv_low << 14,
+                                 cells + hlv_sec * 16U, 16 * sizeof *cells);
+        if (!(paint_rendering && (paint_top >= 176 || paint_top + PAINT_ROWS <= 30)) && sig != cache->hlv[HLV_C_ROW]) {
+            cache->hlv[HLV_C_ROW] = sig;
+            paint_fill(0, 31, 240, 145, BACK);
+            hlv_icon(6, 34, track, TEXT, PANEL);
+            text(24, 38, hlv_tags[track], 1, mc, BACK);
+            for (unsigned r = 0; r < 11; ++r) {
+                unsigned y = 52 + r * 11;
+                if (r == hlv_row) paint_fill(34, y, 6, 10, mc);
+                for (unsigned c = 0; c < 16; ++c) {
+                    const struct groove_step *st = &cells[hlv_sec * 16U + c];
+                    unsigned on = st->velocity && (drums ? (st->drums >> r) & 1U : st->note == hlv_low + 10U - r);
+                    paint_fill(44 + c * 12, y, 10, 10, on ? mc : c == col ? DIM : PANEL);
+                }
+            }
         }
-        char value[12];
-        if (mode == HLV_GROOVE) {
-            decimal(value, hlv_chance[t] == 8 ? 100 : (int)((hlv_chance[t] * 100U + 4U) / 8U), 1);
-        } else decimal(value, (int)length, 1);
-        text(216, y + 4, value, 1, DIM, BACK);
+    } else {
+        /* Eight rows: layer symbol (inverts on hits), tag, 4 sections x 4 bars. */
+        for (unsigned t = 0; t < 8; ++t) {
+            unsigned y = 46 + t * 16;
+            if (paint_rendering && (y >= paint_top + PAINT_ROWS || y + 14 <= paint_top) && (t || paint_top != 32)) continue;
+            unsigned length = v[t].sequence_length ? v[t].sequence_length : 16;
+            uint32_t bars = 0;
+            for (unsigned b = 0; b < 16; ++b)
+                if ((v[t].active_steps >> (b * 4)) & 0xfU) bars |= 1U << b;
+            unsigned playing_bar = v[t].playing ? v[t].play_step / 4U : 31U;
+            unsigned lit = v[t].audible && v[t].level >= 64;
+            unsigned tag = mode == HLV_GROOVE ? hlv_chance[t] : length;
+            uint32_t meta = (uint32_t)playing_bar | ((length / 16U) << 5) | ((t == track) << 8) | (lit << 9) |
+                (mode << 10) | (box << 12) | ((uint32_t)v[t].muted << 13) | ((uint32_t)v[t].type << 14) | (tag << 17) |
+                ((uint32_t)v[t].ready << 25);
+            uint32_t sig = signature(meta, &bars, sizeof bars);
+            if (sig == cache->hlv[HLV_C_ROW + t]) continue;
+            cache->hlv[HLV_C_ROW + t] = sig;
+            paint_fill(0, t ? y : 30, 240, t ? 14 : 30, BACK); /* row 0 also clears the gap above */
+            if (t == track) paint_fill(0, y, 3, 14, mc);
+            uint16_t bg = lit ? mc : PANEL;
+            hlv_icon(6, y, t, lit ? BACK : TEXT, bg); /* 2-frame: inverts on hits */
+            text(24, y + 4, v[t].ready ? hlv_tags[t] : "---", 1, /* --- : no instrument */ t == track ? mc : v[t].muted ? DIM : TEXT, BACK);
+            for (unsigned b = 0; b < 16; ++b) {
+                unsigned x = 46 + (b / 4) * 42 + (b % 4) * 10;
+                if (b * 4 >= length) { frame(x, y + 2, 8, 10, HLV_OFF); continue; }
+                /* One ink: the playing bar is drawn as an outline around its fill. */
+                uint16_t color = (bars >> b) & 1U ? mc : PANEL;
+                if (b == playing_bar) {
+                    paint_fill(x, y + 2, 8, 10, TEXT);
+                    paint_fill(x + 2, y + 4, 4, 6, (bars >> b) & 1U ? DIM : BACK);
+                } else paint_fill(x, y + 2, 8, 10, color);
+            }
+            char value[12];
+            if (mode == HLV_GROOVE) {
+                decimal(value, hlv_chance[t] == 8 ? 100 : (int)((hlv_chance[t] * 100U + 4U) / 8U), 1);
+            } else decimal(value, (int)length, 1);
+            text(216, y + 4, value, 1, DIM, BACK);
+        }
     }
     /* CPU load on the header line (y 29-30): a bar from the left, green, red
      * from 80 %. Drawn after the rows, whose first clear starts at y 30. */

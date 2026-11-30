@@ -1191,34 +1191,13 @@ static void (*const *volatile ble_keep_ref)(void);
 #endif
 static __attribute__((noinline, cold, minsize)) void boot_draw(void)
 {
-    /* HYPNOTIC MIKE boot: a classic phone standby screen. Signal bars on the left and
-     * battery bars on the right fill up while the engine starts. No logos. */
+    /* HYPNOTIC MIKE boot: the name, no animation (its Flash went to PIANO ROLL). */
     if (cache->title_cache != 0) {
         cache->title_cache = 0;
-        /* Antenna glyph and battery cap. */
-        paint_fill(10, 14, 2, 14, TEXT);
-        paint_fill(6, 14, 10, 2, TEXT);
-        paint_fill(8, 16, 2, 2, TEXT);
-        paint_fill(12, 16, 2, 2, TEXT);
-        frame(222, 14, 12, 16, TEXT);
-        paint_fill(225, 11, 6, 3, TEXT);
-        text(48, 74, "HYPNOTIC", 3, TEXT, BACK);
-        text(84, 102, "MIKE", 3, TEXT, BACK);
-        text(96, 198, "MENU", 2, TEXT, BACK);
+        text(48, 94, "HYPNOTIC", 3, TEXT, BACK);
+        text(84, 122, "MIKE", 3, TEXT, BACK);
         text((240 - 6 * (sizeof "FM1 OPEN " FM1_RELEASE_VERSION - 1)) / 2, 226, "FM1 OPEN " FM1_RELEASE_VERSION, 1, DIM, BACK);
     }
-    if (cache->middle_cache == boot_phase) return;
-    cache->middle_cache = boot_phase;
-    /* Four signal bars (left) and four battery bars (right), bottom up. */
-    unsigned bars = boot_phase / 2U;
-    for (unsigned i = 0; i < 4; ++i) {
-        unsigned y = 150 - i * 26, w = 6 + i * 4;
-        uint16_t color = i < bars ? TEXT : PANEL;
-        paint_fill(6, y, w, 18, color);
-        paint_fill(234 - w, y, w, 18, color);
-    }
-    /* Two-frame blink of the cursor under the title. */
-    paint_fill(114, 140, 12, 3, boot_phase & 1U ? TEXT : BACK);
 }
 static void draw_page_body(const struct fm1_ble_status *ble)
 {
@@ -1948,7 +1927,7 @@ static int apply_controls(const struct fm1_controls *controls, uint32_t now,
         goto controls_done;
     }
     if (page == HLV) {
-        hlv_controls(controls, now);
+        hlv_controls(controls, key_down & ~blocked_keys, now);
         goto controls_done;
     }
     if (0 && !glo_down && controls->encoders[6]) {

@@ -2,7 +2,7 @@
 #ifndef FM1_HYPNO_H
 #define FM1_HYPNO_H
 #include "instrument.h"
-/* HYPNOTIC MIKE: eight layers for tribal hypnotic techno, one per track, ten
+/* HYPNOTIC MIKE: eight layers for tribal hypnotic techno, one per track, eight
  * presets each (presets.c). Build writes one track's sound and 64 steps. */
 enum { HYP_LAYERS = 8 };
 unsigned hyp_count(unsigned layer);

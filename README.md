@@ -54,7 +54,7 @@ green on a pale LCD background, like the phone screens of the early 2000s.
 HYPNOTIC MIKE is built on **FM1 Open V14**, M-VAVE's open firmware. The sound engine and the sequencer are
 M-VAVE's own, so timing and sound are exactly as on FM1 Open. HYPNOTIC MIKE adds a new **ARRANGE** page with
 five knob modes, eight hypnotic-techno layers with their own presets, live master effects, a new look,
-a phone-style boot screen, a techno symbol for every layer, a CPU load bar and a SNAKE light show on the keys.
+a PIANO ROLL for every layer, a symbol for every layer, a CPU load bar and a SNAKE light show on the keys.
 Everything FM1 Open can do keeps working.
 
 No phone maker's logo or name is used anywhere.
@@ -70,7 +70,11 @@ No phone maker's logo or name is used anywhere.
   Both are two-frame animations that follow the music.
 - **CPU load bar** on the line under the header: it grows from the left with the engine's load, green,
   and turns red from 80 %.
-- A track whose instrument could not be created shows `---` instead of its tag.
+- **PIANO ROLL:** a short tap on **HOME** swaps the eight-track overview for the selected layer's piano
+  roll: the 16 steps of the playing section by 11 rows (the kit's parts on an 808 layer, semitones
+  from the lowest note on a DX7 layer). **ALGORITHM** moves the row marker, the 16 white keys switch
+  steps on that row on and off (and still play the sound). **SELECT** changes the layer, another HOME
+  tap returns to the overview.
 
 **Eight layers, each with its own presets**
 
@@ -87,14 +91,14 @@ and FIRE SMOKE.
 
 | Layer | Engine | Presets | What it plays |
 |---|---|:---:|---|
-| 1 DARK MATTER | DX7 | 10 | Voices, chants and gongs under a slow ADSR overlay; one long note (or a fifth) per bar or two |
-| 2 SUB ENGINE | 808 | 10 | Deep round kick, four on the floor; some add a low conga or tom tumbling between the beats |
-| 3 METAL PULSE | 808 | 10 | Cowbells as agogo, bells and claves: 12/8 bell, son and rumba clave, tresillo |
-| 4 RHYTHMIC GHOST | 808 | 10 | Claves, rims and hats with ghost notes, clave and euclidean figures |
-| 5 CONGA CIRCLE | 808 | 10 | Low, mid and high congas in 12/8 and polymeter figures |
-| 6 RITUAL TOMS | 808 | 10 | Deep driven toms, triplets and rolls |
-| 7 SHAKER DUST | 808 | 10 | Maracas, hats and claves in sixteenths with ghosts; some hits play only on a chance, like a hand |
-| 8 WOOD SPIRIT | DX7 | 10 | Log drum, kalimba, timbali, block and bells on the A minor pentatonic |
+| 1 DARK MATTER | DX7 | 8 | Voices, chants and gongs under a slow ADSR overlay; one long note (or a fifth) per bar or two |
+| 2 SUB ENGINE | 808 | 8 | Deep round kick, four on the floor; some add a low conga or tom tumbling between the beats |
+| 3 METAL PULSE | 808 | 8 | Cowbells as agogo, bells and claves: 12/8 bell, son and rumba clave, tresillo |
+| 4 RHYTHMIC GHOST | 808 | 8 | Claves, rims and hats with ghost notes, clave and euclidean figures |
+| 5 CONGA CIRCLE | 808 | 8 | Low, mid and high congas in 12/8 and polymeter figures |
+| 6 RITUAL TOMS | 808 | 8 | Deep driven toms, triplets and rolls |
+| 7 SHAKER DUST | 808 | 8 | Maracas, hats and claves in sixteenths with ghosts; some hits play only on a chance, like a hand |
+| 8 WOOD SPIRIT | DX7 | 8 | Log drum, kalimba, timbali, block and bells on the A minor pentatonic |
 
 Two layers are DX7 (an M-VAVE factory voice under the ADSR overlay, which the ENV page edits) and six
 are 808 kits. All layers but DARK MATTER play mono. Every key plays: on an 808 layer the 27 keys play
@@ -103,7 +107,7 @@ TRACK ROLE).
 
 **All eight tracks on.** Other FM-1 apps can leave tracks switched off: TIMER TOM, for example, turns
 tracks 5 to 8 OFF in SEQ 8/8 TRACK ROLE, and that setting stays in the FM-1's memory. HYPNOTIC MIKE
-turns every OFF track back on at start-up. A track that still has no instrument shows `---` as its tag.
+turns every OFF track back on at start-up.
 
 **Five knob modes, picked with HOME + K1**
 
@@ -137,8 +141,7 @@ turns every OFF track back on at start-up. A track that still has no instrument 
 **Look**
 
 - Two-tone LCD palette: background `#c7f0d8`, pixels `#43523d`.
-- Boot screen with an antenna, signal and battery bars that fill up, a large **HYPNOTIC MIKE** and **MENU** at the
-  bottom.
+- Boot screen with a large **HYPNOTIC MIKE**.
 - Eight layer symbols: sine wave, speaker, bell, drum pads, conga, drum and sticks, maraca and wooden bars.
 
 ## Screens

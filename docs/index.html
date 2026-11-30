@@ -177,7 +177,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="wrap">
     <h2>Menu</h2>
     <p class="sub">Screens from the real firmware, rendered by its own drawing code.</p>
-    <div class="gal"><figure><img src="assets/live.png?v=e906bd63" width="240" height="240" alt="2-1 LIVE screen" loading="lazy"><figcaption><b>2-1 LIVE</b><span>RUMBLE, CRUSH, LO/HI CUT and BPM on K1 to K4.</span></figcaption></figure><figure><img src="assets/rhythm.png?v=b9fefdd4" width="240" height="240" alt="2-2 RHYTHM screen" loading="lazy"><figcaption><b>2-2 RHYTHM</b><span>Euclidean HITS, ROTATE and MUTATE.</span></figcaption></figure><figure><img src="assets/groove.png?v=29902f6c" width="240" height="240" alt="2-3 GROOVE screen" loading="lazy"><figcaption><b>2-3 GROOVE</b><span>GATE, SWING and CHANCE: the feel of the loop.</span></figcaption></figure><figure><img src="assets/space.png?v=f34f258f" width="240" height="240" alt="2-4 SPACE screen" loading="lazy"><figcaption><b>2-4 SPACE</b><span>CUTOFF, PUNCH and a dub delay THROW.</span></figcaption></figure><figure><img src="assets/user-edit.png?v=0ff7a81c" width="240" height="240" alt="2-5 USER screen" loading="lazy"><figcaption><b>2-5 USER</b><span>Hold EDIT, turn a knob, release to keep your own map.</span></figcaption></figure><figure><img src="assets/evolve.png?v=15e97775" width="240" height="240" alt="2-6 MUTATE screen" loading="lazy"><figcaption><b>2-6 MUTATE</b><span>Patterns that erode or evolve every loop.</span></figcaption></figure><figure><img src="assets/boot.png?v=c789f600" width="240" height="240" alt="1-1 BOOT screen" loading="lazy"><figcaption><b>1-1 BOOT</b><span>Signal and battery bars fill while the engine starts.</span></figcaption></figure><figure><img src="assets/menu.png?v=84a344dd" width="240" height="240" alt="1-2 PROJECT screen" loading="lazy"><figcaption><b>1-2 PROJECT</b><span>SAVE opens the menu: save, load project, load preset, new.</span></figcaption></figure></div>
+    <div class="gal"><figure><img src="assets/live.png?v=fbcd25ab" width="240" height="240" alt="2-1 LIVE screen" loading="lazy"><figcaption><b>2-1 LIVE</b><span>RUMBLE, CRUSH, LO/HI CUT and BPM on K1 to K4.</span></figcaption></figure><figure><img src="assets/rhythm.png?v=bc53593a" width="240" height="240" alt="2-2 RHYTHM screen" loading="lazy"><figcaption><b>2-2 RHYTHM</b><span>Euclidean HITS, ROTATE and MUTATE.</span></figcaption></figure><figure><img src="assets/groove.png?v=9b61890e" width="240" height="240" alt="2-3 GROOVE screen" loading="lazy"><figcaption><b>2-3 GROOVE</b><span>GATE, SWING and CHANCE: the feel of the loop.</span></figcaption></figure><figure><img src="assets/space.png?v=0b9235b9" width="240" height="240" alt="2-4 SPACE screen" loading="lazy"><figcaption><b>2-4 SPACE</b><span>CUTOFF, PUNCH and a dub delay THROW.</span></figcaption></figure><figure><img src="assets/user-edit.png?v=88097908" width="240" height="240" alt="2-5 USER screen" loading="lazy"><figcaption><b>2-5 USER</b><span>Hold EDIT, turn a knob, release to keep your own map.</span></figcaption></figure><figure><img src="assets/evolve.png?v=4e9aedc5" width="240" height="240" alt="2-6 MUTATE screen" loading="lazy"><figcaption><b>2-6 MUTATE</b><span>Patterns that erode or evolve every loop.</span></figcaption></figure><figure><img src="assets/boot.png?v=c789f600" width="240" height="240" alt="1-1 BOOT screen" loading="lazy"><figcaption><b>1-1 BOOT</b><span>Signal and battery bars fill while the engine starts.</span></figcaption></figure><figure><img src="assets/menu.png?v=7cce2e0c" width="240" height="240" alt="1-2 PROJECT screen" loading="lazy"><figcaption><b>1-2 PROJECT</b><span>SAVE opens the menu: save, load project, load preset, new.</span></figcaption></figure></div>
   </div>
 </section>
 
@@ -194,11 +194,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="chapter" id="m-screen">
       <h3 class="ch">1 · The ARRANGE screen</h3>
       <div class="split">
-        <figure class="shot"><img src="assets/m-arrange.png?v=e906bd63" width="320" height="320" alt="ARRANGE screen in LIVE mode with eight layers" loading="lazy"><figcaption>ARRANGE in LIVE mode, all eight layers playing.</figcaption></figure>
+        <figure class="shot"><img src="assets/m-arrange.png?v=fbcd25ab" width="320" height="320" alt="ARRANGE screen in LIVE mode with eight layers" loading="lazy"><figcaption>ARRANGE in LIVE mode, all eight layers playing.</figcaption></figure>
         <ol class="callouts">
           <li><b>Header.</b> Mode name (inverted box), tempo in BPM, and a square that lights up whenever any track is loud.</li>
           <li><b>Layer symbol.</b> One per layer. It flips to inverse on every hit, so you can see which layers are firing.</li>
-          <li><b>CPU load bar.</b> The line under the header fills from the left with the engine's load: green, red from 80 %. A tag shown as <code>---</code> means that track has no instrument.</li>
+          <li><b>CPU load bar.</b> The line under the header fills from the left with the engine's load: green, red from 80 %.</li>
+          <li><b>PIANO ROLL.</b> A short HOME tap swaps the overview for the selected layer's piano roll: 16 steps of the playing section by 11 rows (kit parts on 808 layers, semitones on DX7 layers). ALGORITHM moves the row marker, the 16 white keys switch steps on that row, SELECT changes the layer, HOME goes back.</li>
           <li><b>Layer tag.</b> <code>DRK</code>, <code>SUB</code>, <code>MTL</code>, <code>GHO</code>, <code>ACD</code>, <code>LOP</code>, <code>IND</code>, <code>ERR</code>. The selected layer has a bar on the left edge.</li>
           <li><b>Bars.</b> 16 cells = 16 bars of 4 steps, grouped in 4 sections. Filled: the bar has notes. Light: empty bar. Outlined: the bar playing now. Thin frame: beyond the track's length.</li>
           <li><b>Right column.</b> Track length in steps. In GROOVE mode it shows the track's CHANCE instead.</li>
@@ -222,8 +223,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         </tbody>
       </table>
       <div class="split two">
-        <figure class="shot"><img src="assets/m-mode.png?v=25530b63" width="240" height="240" alt="Mode slider showing RHYTHM: LO/HI CUT HITS ROTATE MUTATE" loading="lazy"><figcaption>HOME held, K1 turned: the slider names the mode and its four knobs.</figcaption></figure>
-        <figure class="shot"><img src="assets/m-preset.png?v=485c4004" width="240" height="240" alt="Preset pop-up showing SUB ENGINE 04" loading="lazy"><figcaption>PRESETS turned: layer and preset number.</figcaption></figure>
+        <figure class="shot"><img src="assets/m-mode.png?v=a024f72a" width="240" height="240" alt="Mode slider showing RHYTHM: LO/HI CUT HITS ROTATE MUTATE" loading="lazy"><figcaption>HOME held, K1 turned: the slider names the mode and its four knobs.</figcaption></figure>
+        <figure class="shot"><img src="assets/m-preset.png?v=0f664c9a" width="240" height="240" alt="Preset pop-up showing SUB ENGINE 04" loading="lazy"><figcaption>PRESETS turned: layer and preset number.</figcaption></figure>
+        <figure class="shot"><img src="assets/m-roll.png?v=dc4191ed" width="240" height="240" alt="PIANO ROLL of the CONGA CIRCLE layer: 16 steps by 11 rows" loading="lazy"><figcaption>HOME tap: the PIANO ROLL of the selected layer.</figcaption></figure>
       </div>
     </div>
 
@@ -265,9 +267,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <h3 class="ch">4 · Layers and presets</h3>
       <p>Each track is one layer of a tribal hypnotic techno track. Turning <b>PRESETS</b> loads the next preset of that layer: its sound and its pattern, made for the job, all in A minor so any mix of presets fits together. Sixteen factory sets (SAVE → 3 LOAD TEMPLATE) load all eight layers at once.</p>
       <p>Two layers are DX7 (an M-VAVE factory voice under the ADSR overlay, which the ENV page edits) and six are 808 kits. Every key plays: on an 808 layer the 27 keys play the whole kit, on a DX7 layer they play notes. Each track keeps its own MIDI channel (SEQ 8/8 TRACK ROLE).</p>
-      <p class="note"><b>All eight tracks on.</b> Other FM-1 apps can leave tracks switched off (TIMER TOM turns tracks 5 to 8 OFF in SEQ 8/8 TRACK ROLE, and the setting stays in the FM-1's memory). HYPNOTIC MIKE turns every OFF track back on at start-up. A track that still has no instrument shows <code>---</code> as its tag.</p>
+      <p class="note"><b>All eight tracks on.</b> Other FM-1 apps can leave tracks switched off (TIMER TOM turns tracks 5 to 8 OFF in SEQ 8/8 TRACK ROLE, and the setting stays in the FM-1's memory). HYPNOTIC MIKE turns every OFF track back on at start-up.</p>
       <div class="split two">
-        <figure class="shot"><img src="assets/menu.png?v=84a344dd" width="240" height="240" alt="SAVE menu: save project, load project, load preset, new project" loading="lazy"><figcaption>SAVE: the project menu.</figcaption></figure>
+        <figure class="shot"><img src="assets/menu.png?v=7cce2e0c" width="240" height="240" alt="SAVE menu: save project, load project, load preset, new project" loading="lazy"><figcaption>SAVE: the project menu.</figcaption></figure>
         <figure class="shot"><img src="assets/load-preset.png?v=8b564187" width="240" height="240" alt="LOAD TEMPLATE list showing set 01 FIRE DRUM" loading="lazy"><figcaption>3 LOAD TEMPLATE: the factory sets.</figcaption></figure>
       </div>
       <h4>The sixteen factory sets</h4>
@@ -276,14 +278,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <table>
         <thead><tr><th>Layer</th><th>Engine</th><th>Presets</th><th>What it plays</th></tr></thead>
         <tbody>
-          <tr><td>1 DARK MATTER</td><td>DX7</td><td>10</td><td>Voices, chants and gongs under a slow ADSR overlay. One long note (or a fifth) per bar or two.</td></tr>
-          <tr><td>2 SUB ENGINE</td><td>808</td><td>10</td><td>Deep round kick, four on the floor; some add a low conga or tom tumbling between the beats.</td></tr>
-          <tr><td>3 METAL PULSE</td><td>808</td><td>10</td><td>Cowbells as agogo, bells and claves: 12/8 bell, son and rumba clave, tresillo.</td></tr>
-          <tr><td>4 RHYTHMIC GHOST</td><td>808</td><td>10</td><td>Claves, rims and hats with ghost notes, clave and euclidean figures.</td></tr>
-          <tr><td>5 CONGA CIRCLE</td><td>808</td><td>10</td><td>Low, mid and high congas in 12/8 and polymeter figures.</td></tr>
-          <tr><td>6 RITUAL TOMS</td><td>808</td><td>10</td><td>Deep driven toms, triplets and rolls.</td></tr>
-          <tr><td>7 SHAKER DUST</td><td>808</td><td>10</td><td>Maracas, hats and claves in sixteenths with ghosts; some hits play only on a chance, like a hand.</td></tr>
-          <tr><td>8 WOOD SPIRIT</td><td>DX7</td><td>10</td><td>Log drum, kalimba, timbali, block and bells on the A minor pentatonic.</td></tr>
+          <tr><td>1 DARK MATTER</td><td>DX7</td><td>8</td><td>Voices, chants and gongs under a slow ADSR overlay. One long note (or a fifth) per bar or two.</td></tr>
+          <tr><td>2 SUB ENGINE</td><td>808</td><td>8</td><td>Deep round kick, four on the floor; some add a low conga or tom tumbling between the beats.</td></tr>
+          <tr><td>3 METAL PULSE</td><td>808</td><td>8</td><td>Cowbells as agogo, bells and claves: 12/8 bell, son and rumba clave, tresillo.</td></tr>
+          <tr><td>4 RHYTHMIC GHOST</td><td>808</td><td>8</td><td>Claves, rims and hats with ghost notes, clave and euclidean figures.</td></tr>
+          <tr><td>5 CONGA CIRCLE</td><td>808</td><td>8</td><td>Low, mid and high congas in 12/8 and polymeter figures.</td></tr>
+          <tr><td>6 RITUAL TOMS</td><td>808</td><td>8</td><td>Deep driven toms, triplets and rolls.</td></tr>
+          <tr><td>7 SHAKER DUST</td><td>808</td><td>8</td><td>Maracas, hats and claves in sixteenths with ghosts; some hits play only on a chance, like a hand.</td></tr>
+          <tr><td>8 WOOD SPIRIT</td><td>DX7</td><td>8</td><td>Log drum, kalimba, timbali, block and bells on the A minor pentatonic.</td></tr>
         </tbody>
       </table>
       <h4>Playing live</h4>
@@ -309,7 +311,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       </ul>
       <p class="note">The live effects act on the whole mix, are not saved and start OFF after power-on.</p>
       <div class="split">
-        <figure class="shot"><img src="assets/m-evolve.png?v=15e97775" width="320" height="320" alt="RHYTHM mode with HITS 16, ROTATE +4 and MUTATE +6" loading="lazy"><figcaption>RHYTHM: HITS 16, ROTATE +4, MUTATE +6 (evolving).</figcaption></figure>
+        <figure class="shot"><img src="assets/m-evolve.png?v=4e9aedc5" width="320" height="320" alt="RHYTHM mode with HITS 16, ROTATE +4 and MUTATE +6" loading="lazy"><figcaption>RHYTHM: HITS 16, ROTATE +4, MUTATE +6 (evolving).</figcaption></figure>
         <div>
           <h4>RHYTHM · pattern</h4>
           <ul class="tight">
@@ -321,7 +323,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         </div>
       </div>
       <div class="split">
-        <figure class="shot"><img src="assets/m-chance.png?v=29902f6c" width="320" height="320" alt="GROOVE mode with CHANCE values in the right column" loading="lazy"><figcaption>GROOVE: CHANCE per track in the right column.</figcaption></figure>
+        <figure class="shot"><img src="assets/m-chance.png?v=9b61890e" width="320" height="320" alt="GROOVE mode with CHANCE values in the right column" loading="lazy"><figcaption>GROOVE: CHANCE per track in the right column.</figcaption></figure>
         <div>
           <h4>GROOVE · feel</h4>
           <ul class="tight">
@@ -337,13 +339,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           </ul>
         </div>
       </div>
-      <figure class="shot inline"><img src="assets/m-space.png?v=f34f258f" width="240" height="240" alt="SPACE mode on a DX7 layer: CUTOFF moves the FM modulators" loading="lazy"><figcaption>SPACE on a DX7 layer: CUTOFF moves the modulators, PUNCH the amp envelope.</figcaption></figure>
+      <figure class="shot inline"><img src="assets/m-space.png?v=0b9235b9" width="240" height="240" alt="SPACE mode on a DX7 layer: CUTOFF moves the FM modulators" loading="lazy"><figcaption>SPACE on a DX7 layer: CUTOFF moves the modulators, PUNCH the amp envelope.</figcaption></figure>
     </div>
 
     <div class="chapter" id="m-user">
       <h3 class="ch">6 · USER mode: your own knobs</h3>
       <div class="split">
-        <figure class="shot"><img src="assets/m-user-edit.png?v=0ff7a81c" width="320" height="320" alt="USER edit: EDIT held, changed knobs marked with stars" loading="lazy"><figcaption>EDIT held: changed knobs carry a <code>*</code>.</figcaption></figure>
+        <figure class="shot"><img src="assets/m-user-edit.png?v=88097908" width="320" height="320" alt="USER edit: EDIT held, changed knobs marked with stars" loading="lazy"><figcaption>EDIT held: changed knobs carry a <code>*</code>.</figcaption></figure>
         <ol class="tight">
           <li>Hold <b>HOME</b> and turn <b>K1</b> to <b>USER</b>.</li>
           <li><b>Hold EDIT</b> and turn <b>K1</b>, <b>K2</b>, <b>K3</b> or <b>K4</b>. Each click steps to the next of the fifteen parameters; the knob label at the bottom shows the pick with a <code>*</code>.</li>

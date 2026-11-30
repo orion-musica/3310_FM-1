@@ -70,26 +70,31 @@ No phone maker's logo or name is used anywhere.
 
 **Eight layers, each with its own presets**
 
-The tracks are the eight layers of a hypnotic techno track, top to bottom in the order a live set
-brings them in. **PRESETS** loads the next preset of the selected layer: a sound and a pattern made
-for that job, all in A minor. Sixteen factory sets (SAVE → 3 LOAD TEMPLATE) load all eight at once.
+The tracks are eight FM layers of a dark hypnotic and industrial techno track. **PRESETS** loads the
+next preset of the selected layer: a DX7 voice and a pattern made for that job, all in A minor.
+Sixteen factory sets (SAVE → 3 LOAD TEMPLATE) load all eight at once.
 
-**Sixteen unsettling factory sets.** Dark kicks and drive, metallic bells and gongs, and in every set
-the ATMOS drone and the SEQ line pulled against the A minor floor: a half step up (Phrygian), a tritone
+**Sixteen unsettling factory sets.** All FM: sub kicks, metal, acid, machine hum and glitches, and in
+every set the DARK MATTER drone and the HYPNOTIC LOOP line pulled against the A minor floor: a half step up (Phrygian), a tritone
 away or a sour step down, at 126 to 140 BPM. BLACK PULSE, STATIC NERVE, HOLLOW CELL, DREAD PULSE,
 RUST ALARM, GHOST STATIC, VOID NERVE, HUSH ALARM, BLACK CELL, HOLLOW DREAD, RUST GHOST, CELL ALARM,
 STATIC HUSH, GHOST PULSE, DREAD VOID and HOLLOW RUST.
 
-| Layer | Engine | Presets | What it plays |
-|---|---|:---:|---|
-| 1 ATMOS | DX7 | 16 | A drone held over the bar: pads, strings, voices, gongs |
-| 2 KICK | 808 | 16 | Four on the floor in sixteen tones, some with a ghost kick |
-| 3 RUMBLE | 303 | 14 | Low sub notes rolling between the kicks |
-| 4 HATS | 808 | 16 | Off-beat open and closed hats, sixteenths, a 3-step polymeter |
-| 5 PERC | Pluck | 16 | Wood and metal notes in 3- to 13-step cycles that drift against the bar |
-| 6 TOPS | 808 | 14 | Ride, shaker, cowbell and conga figures |
-| 7 SEQ | DX7 | 16 | Hypnotic stabs and bells, 16-step loops or odd cycles |
-| 8 CLAP | 808 | 12 | Clap or snare on 2 and 4, rim polymeters, delayed and big-room claps |
+| Layer | Presets | What it plays |
+|---|:---:|---|
+| 1 DARK MATTER | 12 | Slow inharmonic drones: 1.5 to 3 s attack, long release, slow LFO drift; one long note (or a fifth) per bar or two |
+| 2 SUB ENGINE | 12 | Near-sine sub with a pitch drop, so it is the kick and the sub in one; four on the floor, some with quiet off-beat bass |
+| 3 METAL PULSE | 12 | Inharmonic metal hits with a short ring, on off-beats and odd 3- to 9-step cycles |
+| 4 RHYTHMIC GHOST | 12 | Clicks, rims and ticks with ghost notes, in euclidean and 5- to 12-step patterns |
+| 5 ACID MACHINE | 12 | Near-saw FM bass; the modulator envelope sweeps like a filter and accents brighten |
+| 6 HYPNOTIC LOOP | 12 | Two- to four-note plucks and bells, 16-step loops or odd cycles, slowly changing timbre |
+| 7 INDUSTRIAL GHOST | 12 | Slow machine tones in long odd cycles (19 to 53 steps); some hits play only on a chance |
+| 8 SIGNAL ERROR | 12 | Glitch bursts on extreme ratios, with seeded ratchets and chance steps |
+
+Every layer is a full DX7 voice on algorithm 3 (two three-operator stacks) and stays editable in the FM
+editor. All layers but DARK MATTER play mono, so a layer never stacks its own tails, and DARK MATTER
+plays at most two notes. The envelopes are the DX7's own, so the ADSR overlay starts switched off.
+Each track keeps its own MIDI channel (SEQ 8/8 TRACK ROLE).
 
 **Five knob modes, picked with HOME + K1**
 
@@ -117,7 +122,7 @@ STATIC HUSH, GHOST PULSE, DREAD VOID and HOLLOW RUST.
 **Lights**
 
 - While ARRANGE plays, the 27 key LEDs play SNAKE: a snake crawls one key per sixteenth and hunts a
-  blinking dot. Every kick inverts the keyboard, every clap moves the dot, each layer flashes its own
+  blinking dot. Every SUB ENGINE hit inverts the keyboard, every SIGNAL ERROR hit moves the dot, each layer flashes its own
   panel button on its hits, and the remaining buttons run a ring that turns round every bar.
 
 **Look**
@@ -141,14 +146,14 @@ Screens rendered from the real firmware code in the host simulator:
 
 | Track | Layer | Symbol | What it suggests |
 |:---:|---|---|---|
-| 1 | ATMOS | Note | holds the drone |
-| 2 | KICK | Bell | rings on every hit |
-| 3 | RUMBLE | Battery | fills up with low end |
-| 4 | HATS | Keypad | ticks like key presses |
-| 5 | PERC | Handset | sends out sound waves |
-| 6 | TOPS | Signal | shimmers at full bars |
-| 7 | SEQ | Snake | loops round and round |
-| 8 | CLAP | Message | pings on 2 and 4 |
+| 1 | DARK MATTER | Note | holds the drone |
+| 2 | SUB ENGINE | Bell | rings on every kick |
+| 3 | METAL PULSE | Battery | charges up with metal |
+| 4 | RHYTHMIC GHOST | Keypad | ticks like key presses |
+| 5 | ACID MACHINE | Handset | sends out sound waves |
+| 6 | HYPNOTIC LOOP | Signal | shimmers at full bars |
+| 7 | INDUSTRIAL GHOST | Snake | crawls through long cycles |
+| 8 | SIGNAL ERROR | Message | pings out of nowhere |
 
 The symbol belongs to the track number, not to the sound: change the preset and the symbol stays.
 
@@ -214,10 +219,10 @@ edge. Turning PRESETS shows the layer and the new preset number for a moment.
 
 ### Playing live
 
-1. Load a factory set (SAVE → 3 LOAD TEMPLATE), open the mixer (GLO tap) and mute everything but ATMOS.
+1. Load a factory set (SAVE → 3 LOAD TEMPLATE), open the mixer (GLO tap) and mute everything but DARK MATTER.
 2. Bring the layers in from top to bottom, one every 8 or 16 bars.
 3. Change presets on muted layers, then unmute them.
-4. Ride LO/HI CUT, RUMBLE and CRUSH in LIVE mode; mute down to the kick for a breakdown.
+4. Ride LO/HI CUT, RUMBLE and CRUSH in LIVE mode; mute down to SUB ENGINE for a breakdown.
 
 ### Building your own knob map (USER mode)
 
@@ -242,7 +247,7 @@ edge. Turning PRESETS shows the layer and the new preset number for a moment.
 | **GATE** | GROOVE | 1 … 15 | Note length of every step. Melodic tracks only. |
 | **SWING** | GROOVE | engine range | Global swing of the sequencer. |
 | **CHANCE** | GROOVE | 12 % … 100 % | Probability that a step plays, in eighths. |
-| **CUTOFF** | SPACE | ±99 | Filter cutoff of the track. Not on DX7 tracks. |
+| **CUTOFF** | SPACE | ±99 | Filter cutoff of the track. On DX7 tracks it moves the levels of operators 2 and 3, the FM filter. |
 | **PUNCH** | SPACE | engine range | Decay of the amp envelope. DX7 tracks only; switches the envelope on if needed. |
 | **THROW** | SPACE | 0 … 15 | Raises the delay send while you turn; the old value comes back 1.5 s after you stop. |
 | **REVERB** | USER | 0 … 15 | Reverb send of the track. |
@@ -343,8 +348,9 @@ $env:FM1_SOURCE_URL = 'https://github.com/orion-musica/3310_FM-1/archive/refs/he
   envelope. Nothing in the closed engine is patched.
 - **Patterns.** HITS and ROTATE compute a Euclidean pattern from a snapshot of your own steps, so ORIG
   can always bring the original back. MUTATE runs when a track wraps from its last step to its first.
-- **Layer presets** are small recipes (a DX7 factory program, 808 kit values, a 303 or pluck sound,
-  and a pattern rule such as a mask or an odd-length cycle) expanded into a normal project row and
+- **Layer presets** are 13-byte recipes (an 8-byte FM voice: ratios, modulator levels, envelope times,
+  pitch drop, second stack, feedback, LFO mood; and a hit mask, four notes and a cycle length) expanded
+  into a complete DX7 voice and a normal project row, with seeded velocity, ratchets and chance steps, and
   applied to one track with the engine's own timbre API, so a preset change can be undone.
 - **Live effects** run in the audio interrupt from RAM in 32-bit integer arithmetic: two one-pole
   stages per filter, a sample-and-hold crusher, and for RUMBLE a low band fed into two combs at

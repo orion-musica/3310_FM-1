@@ -880,58 +880,6 @@ static void radio_line(unsigned slot, unsigned y, const char *value, uint16_t co
     paint_fill(8, y, 224, 7, BACK);
     text(8, y, value, 1, color, BACK);
 }
-static __attribute__((noinline)) void project_draw(void)
-{
-    if (project_drawn_revision != groove_project_revision())
-        project_refresh();
-    char name[13];
-    groove_project_name(name);
-    uint32_t sig = signature(project_slot, project_stored, 12);
-    sig = signature(sig, &project_stored_result, sizeof project_stored_result);
-    if (cache->title_cache != sig) {
-        cache->title_cache = sig;
-        paint_fill(8, 40, 224, 7, BACK);
-        text(8, 40, "USER", 1, DIM, BACK);
-        number(38, 40, project_slot + 1, 2, 1, ACCENT, BACK);
-        text(52, 40, "/16", 1, DIM, BACK);
-        text(78, 40, project_stored_result < 0 ? "READ ERROR" : project_stored, 1, TEXT, BACK);
-    }
-    sig = signature(name_cursor, name, 12);
-    if (cache->middle_cache != sig) {
-        cache->middle_cache = sig;
-        paint_fill(8, 77, 144, 18, BACK);
-        text(8, 77, name, 2, ACCENT, BACK);
-        paint_fill(8 + name_cursor * 12, 93, 10, 2, ACCENT);
-    }
-    sig = project_reload;
-    if (cache->row_cache[0] != sig) {
-        cache->row_cache[0] = sig;
-        paint_fill(8, 126, 224, 26, BACK);
-        text(8, 126, project_reload ? "OVERWRITE?" : "SAVE WRITE PROJECT", 1, TEXT, BACK);
-        text(8, 145, project_reload ? "SAVE CONFIRM  HOME X" : "K1 CURSOR  K2 LETTER", 1, DIM, BACK);
-    }
-    if (cache->hint_cache != 1U) {
-        cache->hint_cache = 1U;
-        text(8, 59, "WORKING NAME", 1, DIM, BACK);
-        text(8, 105, "SEL/PRE SLOT", 1, DIM, BACK);
-        text(8, 224, "HOME X  EDIT SOUND", 1, DIM, BACK);
-    }
-    sig = (unsigned)(project_result + 16) | (project_operation << 16);
-    if (cache->row_cache[1] == sig) return;
-    cache->row_cache[1] = sig;
-    const char *status = project_result == GROOVE_PROJECT_EMPTY     ? "NO VALID SAVE"
-                         : project_result == GROOVE_PROJECT_TUNING_SPACE ? "REDUCE SAMPLE BANK"
-                         : project_result == GROOVE_PROJECT_MEMORY  ? "NOT ENOUGH MEMORY"
-                         : project_result == GROOVE_PROJECT_INVALID ? "INVALID PROJECT"
-                         : project_result == FM1_FLASH_BUSY         ? "FLASH BUSY - RETRY"
-                         : project_result == FM1_FLASH_UNAVAILABLE  ? "FLASH NOT READY"
-                         : project_result                           ? "FLASH ERROR - RETRY"
-                         : project_operation == 1                   ? "SAVED"
-                         : project_operation == 3                   ? "SAVING"
-                                                                    : "READY";
-    paint_fill(8, 180, 224, 7, BACK);
-    text(8, 180, status, 1, project_result ? AMBER : GREEN, BACK);
-}
 static __attribute__((noinline)) void preset_draw(void)
 {
     uint32_t sig = signature(preset_slot | (preset_bank << 8),
@@ -1213,8 +1161,8 @@ static void draw_page_body(const struct fm1_ble_status *ble)
         memset(cache->tile_cache, 0xff, sizeof cache->tile_cache);
         memset(cache->meter_cache, 0xff, sizeof cache->meter_cache);
         memset(cache->hlv, 0xff, sizeof cache->hlv);
-        if (visible == PROJECT || visible == PRESET_BROWSER)
-            text(8, 8, visible == PROJECT ? "SAVE PROJECT" : preset_bank ? "LOAD TEMPLATE" : "LOAD SAVED", 2, ACCENT, BACK);
+        if (visible == PRESET_BROWSER)
+            text(8, 8, preset_bank ? "LOAD TEMPLATE" : "LOAD SAVED", 2, ACCENT, BACK);
     }
     if (visible == STARTUP) { boot_draw(); return; }
     const struct groove_view *views = frame_views, *v = &views[track];
@@ -1229,10 +1177,6 @@ static void draw_page_body(const struct fm1_ble_status *ble)
     }
     if (visible == FILES) {
         hlv_menu_draw();
-        return;
-    }
-    if (visible == PROJECT) {
-        project_draw();
         return;
     }
     header(v);
@@ -2035,43 +1979,7 @@ static int apply_controls(const struct fm1_controls *controls, uint32_t now,
         }
         goto controls_done;
     }
-    if (page == PROJECT) {
-        if (old_page == PROJECT) {
-            if (controls->encoders[0] || controls->encoders[6]) {
-                project_slot = (unsigned)clamp((int)project_slot + controls->encoders[0] + controls->encoders[6], 0, GROOVE_PROJECT_SLOTS - 1);
-                project_reload = project_operation = 0;
-                project_refresh();
-            }
-            name_cursor = (unsigned)clamp((int)name_cursor + controls->encoders[2], 0, 11);
-            if (controls->encoders[3] && !project_factory) {
-                char name[13];
-                groove_project_name(name);
-                groove_project_rename(name_cursor, edit_character(name[name_cursor], controls->encoders[3]));
-                project_reload = 0;
-            }
-            if (pressed & BUTTON(SAVE)) {
-                unsigned overwrite = project_slot != groove_project_slot() && !project_stored_result;
-                project_reload = overwrite && !project_reload ? 2 : 0;
-                project_result = 0;
-                if (!project_reload) {
-                    project_operation = 3;
-                    draw(ble);
-                    paint_next = 180U / PAINT_ROWS;
-                    paint_flush();
-                    project_result = groove_project_save_slot(project_slot);
-                    project_operation = 1;
-                    project_refresh();
-                }
-            }
-        }
-        if (!project_result && !project_reload && project_operation == 1) {
-            page = project_return;
-            if (page == PRESET_BROWSER) preset_refresh();
-            notice = "PROJECT SAVED";
-            notice_until = now + 2000U;
-            project_operation = 0;
-        }
-    } else if (page == NAME) {
+    if (page == NAME) {
         name_cursor = (unsigned)clamp((int)name_cursor + controls->encoders[0], 0, 9);
         if (controls->encoders[2]) {
             uint8_t patch[156];

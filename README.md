@@ -7,7 +7,7 @@
 [![build](https://github.com/orion-musica/3310_FM-1/actions/workflows/build.yml/badge.svg)](https://github.com/orion-musica/3310_FM-1/actions/workflows/build.yml)
 ![license](https://img.shields.io/badge/license-GPL--3.0%20%2B%20SDK%20exception-43523d)
 ![device](https://img.shields.io/badge/device-M--VAVE%20FM--1-43523d)
-![version](https://img.shields.io/badge/version-1.0.0-43523d)
+![version](https://img.shields.io/badge/version-1.2-43523d)
 ![status](https://img.shields.io/badge/status-tested%20on%20FM--1-43523d)
 
 [**Website & web installer**](https://orion-musica.github.io/3310_FM-1/) ·

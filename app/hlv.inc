@@ -57,7 +57,7 @@ static const uint16_t hlv_cut_table[2][15] = {
 static uint8_t hlv_fx[2]; /* RUMBLE, CRUSH 0..100 */
 static int8_t hlv_filter; /* -100 low cut .. +100 high cut */
 /* Three-letter layer tags for the rows. */
-static const char hlv_tags[8][4] = {"ATM", "KIK", "RMB", "HAT", "PRC", "TOP", "SEQ", "CLP"};
+static const char hlv_tags[8][4] = {"DRK", "SUB", "MTL", "GHO", "ACD", "LOP", "IND", "ERR"};
 
 static unsigned hlv_mode;
 static uint8_t hlv_user[4], hlv_pending[4], hlv_preset[GROOVE_TRACKS];
@@ -660,8 +660,9 @@ static void hlv_center(unsigned y, const char *s, unsigned scale, uint16_t fg, u
     unsigned w = (unsigned)strlen(s) * 6U * scale;
     text(w < 180 ? 30 + (180 - w) / 2 : 30, y, s, scale, fg, bg);
 }
-/* HYPNOTIC MIKE: one 12x12 phone symbol per layer: ATMOS note, KICK bell, RUMBLE
- * battery, HATS keypad, PERC handset, TOPS signal, SEQ snake, CLAP envelope.
+/* HYPNOTIC MIKE: one 12x12 phone symbol per layer: DARK MATTER note, SUB ENGINE
+ * bell, METAL PULSE battery, RHYTHMIC GHOST keypad, ACID MACHINE handset,
+ * HYPNOTIC LOOP signal, INDUSTRIAL GHOST snake, SIGNAL ERROR envelope.
  * Bit 11 is the leftmost pixel. */
 static const uint16_t hlv_icons[8][12] = {
     {0x0fe, 0x0fe, 0x082, 0x082, 0x082, 0x082, 0x082, 0x38e, 0x79e, 0x79e, 0x30c, 0x000} /* note */,

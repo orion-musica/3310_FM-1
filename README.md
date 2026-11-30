@@ -47,8 +47,8 @@
 ## What is HYPNOTIC MIKE
 
 HYPNOTIC MIKE is a free, open-source firmware for the **M-VAVE FM-1** pocket FM synthesizer. It turns the FM-1
-into an eight-layer arranger for tribal hypnotic techno: deep kicks, bells, claves, congas, toms,
-shakers and wood over a dark drone. Everything is drawn in two shades of
+into an eight-layer arranger for tribal hypnotic techno: deep kicks, tribal percussion, glitches,
+acid, shakers and wood over dark drones. Everything is drawn in two shades of
 green on a pale LCD background, like the phone screens of the early 2000s.
 
 HYPNOTIC MIKE is built on **FM1 Open V14**, M-VAVE's open firmware. The sound engine and the sequencer are
@@ -92,16 +92,16 @@ and FIRE SMOKE.
 | Layer | Engine | Presets | What it plays |
 |---|---|:---:|---|
 | 1 DARK MATTER | DX7 | 8 | Voices, chants and gongs under a slow ADSR overlay; one long note (or a fifth) per bar or two |
-| 2 SUB ENGINE | 808 | 8 | Deep round kick, four on the floor; some add a low conga or tom tumbling between the beats |
-| 3 METAL PULSE | 808 | 8 | Cowbells as agogo, bells and claves: 12/8 bell, son and rumba clave, tresillo |
-| 4 RHYTHMIC GHOST | 808 | 8 | Claves, rims and hats with ghost notes, clave and euclidean figures |
-| 5 CONGA CIRCLE | 808 | 8 | Low, mid and high congas in 12/8 and polymeter figures |
-| 6 RITUAL TOMS | 808 | 8 | Deep driven toms, triplets and rolls |
+| 2 SUB ENGINE | 808 | 8 | Deep round kick, four on the floor; some add a low conga or tom between the beats |
+| 3 TRIBAL PERC | 808 | 8 | The one percussion layer: agogo bells, claves, congas and deep toms in 12/8, clave figures, triplets and rolls |
+| 4 GLITCH NOISE | PSG | 8 | Hiss, noise bursts, chirps and digital glitches with stutters and chance steps |
+| 5 ACID MACHINE | 303 | 8 | Resonant acid lines with accents, drive and ties |
+| 6 DEEP DRONE | DX7 | 8 | Organs and textures held for bars on the root, fifth or half step |
 | 7 SHAKER DUST | 808 | 8 | Maracas, hats and claves in sixteenths with ghosts; some hits play only on a chance, like a hand |
 | 8 WOOD SPIRIT | DX7 | 8 | Log drum, kalimba, timbali, block and bells on the A minor pentatonic |
 
-Two layers are DX7 (an M-VAVE factory voice under the ADSR overlay, which the ENV page edits) and six
-are 808 kits. All layers but DARK MATTER play mono. Every key plays: on an 808 layer the 27 keys play
+Three layers are DX7 (an M-VAVE factory voice under the ADSR overlay, which the ENV page edits), three
+are 808 kits, one is the 303 and one the PSG noise and chip engine. All layers but DARK MATTER play mono. Every key plays: on an 808 layer the 27 keys play
 the whole kit (the loop uses two parts, which sit louder), on a DX7 layer they play notes. Each track keeps its own MIDI channel (SEQ 8/8
 TRACK ROLE).
 
@@ -142,7 +142,7 @@ turns every OFF track back on at start-up.
 
 - Two-tone LCD palette: background `#c7f0d8`, pixels `#43523d`.
 - Boot screen with a large **HYPNOTIC MIKE**.
-- Eight layer symbols: sine wave, speaker, bell, drum pads, conga, drum and sticks, maraca and wooden bars.
+- Eight layer symbols: sine wave, speaker, drum and sticks, lightning bolt, acid smiley, spiral, maraca and wooden bars.
 
 ## Screens
 
@@ -160,10 +160,10 @@ Screens rendered from the real firmware code in the host simulator:
 |:---:|---|---|---|
 | 1 | DARK MATTER | Sine wave | the held drone |
 | 2 | SUB ENGINE | Speaker | the kick that moves the cone |
-| 3 | METAL PULSE | Bell | the agogo bell |
-| 4 | RHYTHMIC GHOST | Drum pads | small hits on a pad grid |
-| 5 | CONGA CIRCLE | Conga | the tall hand drum |
-| 6 | RITUAL TOMS | Drum and sticks | the toms |
+| 3 | TRIBAL PERC | Drum and sticks | the drums |
+| 4 | GLITCH NOISE | Lightning bolt | the glitch |
+| 5 | ACID MACHINE | Acid smiley | the acid house face |
+| 6 | DEEP DRONE | Spiral | the drone that pulls you in |
 | 7 | SHAKER DUST | Maraca | the shaker |
 | 8 | WOOD SPIRIT | Wooden bars | log drum and kalimba |
 
@@ -259,7 +259,7 @@ edge. Turning PRESETS shows the layer and the new preset number for a moment.
 | **GATE** | GROOVE | 1 … 15 | Note length of every step. Melodic tracks only. |
 | **SWING** | GROOVE | engine range | Global swing of the sequencer. |
 | **CHANCE** | GROOVE | 12 % … 100 % | Probability that a step plays, in eighths. |
-| **CUTOFF** | SPACE | ±99 | Filter cutoff of the track (ACID MACHINE's 303). No effect on DX7, 808 and PSG tracks. |
+| **CUTOFF** | SPACE | ±99 | Filter cutoff of the 303 (ACID MACHINE). No effect on DX7, 808 and PSG tracks. |
 | **PUNCH** | SPACE | engine range | Decay of the amp envelope. DX7 tracks only; switches the envelope on if needed. |
 | **THROW** | SPACE | 0 … 15 | Raises the delay send while you turn; the old value comes back 1.5 s after you stop. |
 | **REVERB** | USER | 0 … 15 | Reverb send of the track. |

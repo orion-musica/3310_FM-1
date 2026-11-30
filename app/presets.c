@@ -196,11 +196,8 @@ static void voice(uint8_t *d, const uint8_t *v, const char *name)
     if (pd & 8U) g[0] = 45;
     g[7] = (uint8_t)(50U + (pd & 7U) * 4U); g[9] = (uint8_t)((v[7] >> 3) & 7U);
     memcpy(g + 11, m, 7);
-    if (m[3]) { d[98] = 3; d[77] = 2; d[14] = d[35] = 2; }
-    for (unsigned i = 0, end = 0; i < 10; ++i) {
-        if (!name[i]) end = 1;
-        d[145 + i] = end ? ' ' : (uint8_t)name[i];
-    }
+    d[98] = 3; d[77] = 2; d[14] = d[35] = 2; /* modulators follow the LFO amp depth */
+    memcpy(d + 145, name, 10); /* every layer name has at least ten letters */
     d[155] = 63;
 }
 /* Deterministic 0..31 from a step position: same preset, same variation. */

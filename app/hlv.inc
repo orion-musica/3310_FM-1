@@ -275,8 +275,9 @@ static void hlv_param_turn(unsigned p, int delta, uint32_t now)
         hlv_step_settings(t, 2, hlv_chance[t] == 8 ? 0U : hlv_chance[t]);
         break;
     case HLV_P_CUTOFF:
-        if (groove_source_type(t) == GROOVE_DX7) { notice = "NOT ON DX7"; notice_until = now + 1500U; break; }
-        groove_control_edit(t, 0, 0, delta);
+        /* DX7: the modulator levels (operators 2 and 3) are the FM filter. */
+        if (groove_source_type(t) == GROOVE_DX7) { groove_fm_edit(t, 100, delta); groove_fm_edit(t, 79, delta); }
+        else groove_control_edit(t, 0, 0, delta);
         hlv_cut[t] = (int8_t)clamp(hlv_cut[t] + delta, -99, 99);
         break;
     case HLV_P_PUNCH: {
@@ -345,10 +346,7 @@ static void hlv_param_value(unsigned p, const struct groove_view *v, char out[12
         break;
     case HLV_P_SWING: pct = (int)groove_sequence_setting(0); break;
     case HLV_P_CHANCE: pct = (hlv_chance[t] * 100 + 4) / 8; break;
-    case HLV_P_CUTOFF:
-        if (type == GROOVE_DX7) word = "--";
-        else value = hlv_cut[t];
-        break;
+    case HLV_P_CUTOFF: value = hlv_cut[t]; break;
     case HLV_P_PUNCH: {
         struct groove_fm_controls controls;
         memset(&controls, 0, sizeof controls);

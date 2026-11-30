@@ -19,8 +19,8 @@
 enum { COUNT = 8 };
 static const char names[HYP_LAYERS][13] = {"DARK MATTER", "SUB ENGINE", "TRIBAL PERC", "GLITCH NOISE",
                                             "ACID MACHINE", "DEEP DRONE", "SHAKER DUST", "WOOD SPIRIT"};
-unsigned hyp_count(unsigned layer) { return layer < HYP_LAYERS ? COUNT : 0; }
-const char *hyp_name(unsigned layer) { return layer < HYP_LAYERS ? names[layer] : "---"; }
+unsigned hyp_count(unsigned layer) { (void)layer; return COUNT; }
+const char *hyp_name(unsigned layer) { return names[layer & 7U]; }
 
 /* Layer defaults: engine, base note, (unused), sends (reverb | delay << 4),
  * gate (0 is half a step, 15 a whole step). Volume is per preset: measured
@@ -43,8 +43,7 @@ struct recipe { uint8_t v[8], mask[2], notes[2], loop, volume; };
 /* Loop: hit mask over the first 16 steps of a `period`-step cycle, four
  * note offsets rotating per hit (15 rests; for 808 odd picks part B), and a
  * layer flag: DARK MATTER chord (0 single, 1 fifth, 2 octave), ACID MACHINE
- * and GLITCH NOISE tie, SUB ENGINE kick over quiet drums, on the other drum layers ghost
- * notes on the off sixteenths. DARK MATTER and DEEP DRONE hold their notes. */
+ * and GLITCH NOISE tie, on drum layers ghost notes on the off sixteenths. DARK MATTER and DEEP DRONE hold their notes. */
 #define NT(a, b, c, d) (a) | (b) << 4, (c) | (d) << 4
 #define L(mask, notes, period, flag) {(mask) & 255, (mask) >> 8}, {notes}, ((period) & 63) | (flag) << 6
 enum { X = 15 };
@@ -201,7 +200,7 @@ void hyp_build(unsigned layer, unsigned index, struct groove_preset *p, struct g
         unsigned n = (notes >> (4U * (hit++ & 3U))) & 15U, r = noise(i + 64U * index + 1024U * layer);
         if (n == X) continue;
         int v = (at ? (i & 3U) ? 84 : 100 : 112) + (int)(r & 15U) - 8;
-        if (alt) v -= layer != 1 ? (int)(i & 1U) * 40 : (i & 3U) ? 30 : -10; /* ghosts / kick over toms */
+        if (alt) v -= (int)(i & 1U) * 40; /* ghost notes on the off sixteenths */
         /* GLITCH NOISE and SHAKER DUST: some hits play 4/8..7/8 of the time. */
         unsigned chance = (layer == 3 || layer == 6) && r >= 22 ? 4U + (r & 3U) : 0U;
         for (unsigned j = i, last = (layer == 2 || layer == 3) && r < 5 ? i + 1U + (r < 2) : i; j <= last && j < 64; ++j, v -= 28) {

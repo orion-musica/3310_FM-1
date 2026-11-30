@@ -279,9 +279,7 @@ static void hlv_param_turn(unsigned p, int delta, uint32_t now)
         hlv_step_settings(t, 2, hlv_chance[t] == 8 ? 0U : hlv_chance[t]);
         break;
     case HLV_P_CUTOFF:
-        /* DX7: the modulator levels (operators 2 and 3) are the FM filter. */
-        if (groove_source_type(t) == GROOVE_DX7) { groove_fm_edit(t, 100, delta); groove_fm_edit(t, 79, delta); }
-        else groove_control_edit(t, 0, 0, delta);
+        groove_control_edit(t, 0, 0, delta); /* 303 cutoff; no effect on other engines */
         hlv_cut[t] = (int8_t)clamp(hlv_cut[t] + delta, -99, 99);
         break;
     case HLV_P_PUNCH: {

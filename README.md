@@ -259,7 +259,7 @@ edge. Turning PRESETS shows the layer and the new preset number for a moment.
 | **GATE** | GROOVE | 1 … 15 | Note length of every step. Melodic tracks only. |
 | **SWING** | GROOVE | engine range | Global swing of the sequencer. |
 | **CHANCE** | GROOVE | 12 % … 100 % | Probability that a step plays, in eighths. |
-| **CUTOFF** | SPACE | ±99 | Filter cutoff of the track. On DX7 tracks it moves the levels of operators 2 and 3, the FM filter. |
+| **CUTOFF** | SPACE | ±99 | Filter cutoff of the track (ACID MACHINE's 303). No effect on DX7, 808 and PSG tracks. |
 | **PUNCH** | SPACE | engine range | Decay of the amp envelope. DX7 tracks only; switches the envelope on if needed. |
 | **THROW** | SPACE | 0 … 15 | Raises the delay send while you turn; the old value comes back 1.5 s after you stop. |
 | **REVERB** | USER | 0 … 15 | Reverb send of the track. |

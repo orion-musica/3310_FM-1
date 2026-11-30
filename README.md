@@ -16,7 +16,7 @@
 [Design](#design-concepts) ·
 [License](#license)
 
-<img src="docs/assets/rhythm.png" width="360" alt="HYPNOTIC MIKE ARRANGE page in RHYTHM mode: eight tracks, each with a phone symbol and sixteen bar cells">
+<img src="docs/assets/rhythm.png" width="360" alt="HYPNOTIC MIKE ARRANGE page in RHYTHM mode: eight tracks, each with a techno symbol and sixteen bar cells">
 
 </div>
 
@@ -53,7 +53,7 @@ green on a pale LCD background, like the phone screens of the early 2000s.
 HYPNOTIC MIKE is built on **FM1 Open V14**, M-VAVE's open firmware. The sound engine and the sequencer are
 M-VAVE's own, so timing and sound are exactly as on FM1 Open. HYPNOTIC MIKE adds a new **ARRANGE** page with
 five knob modes, eight hypnotic-techno layers with their own presets, live master effects, a new look,
-a phone-style boot screen, a phone symbol for every layer and a SNAKE light show on the keys.
+a phone-style boot screen, a techno symbol for every layer, a CPU load bar and a SNAKE light show on the keys.
 Everything FM1 Open can do keeps working.
 
 No phone maker's logo or name is used anywhere.
@@ -62,11 +62,14 @@ No phone maker's logo or name is used anywhere.
 
 **ARRANGE page**
 
-- All eight layers on one screen: a phone symbol, the layer tag and up to 16 bar cells per track,
+- All eight layers on one screen: a techno symbol, the layer tag and up to 16 bar cells per track,
   grouped in four sections of four bars.
 - The bar that is playing has an outline. A zoom strip shows the playing section of the selected track.
 - Every track symbol flips to inverse on each hit. A square in the header pulses with the overall level.
   Both are two-frame animations that follow the music.
+- **CPU load bar** on the line under the header: it grows from the left with the engine's load, green,
+  and turns red from 80 %.
+- A track whose instrument could not be created shows `---` instead of its tag.
 
 **Eight layers, each with its own presets**
 
@@ -80,21 +83,22 @@ away or a sour step down, at 126 to 140 BPM. BLACK PULSE, STATIC NERVE, HOLLOW C
 RUST ALARM, GHOST STATIC, VOID NERVE, HUSH ALARM, BLACK CELL, HOLLOW DREAD, RUST GHOST, CELL ALARM,
 STATIC HUSH, GHOST PULSE, DREAD VOID and HOLLOW RUST.
 
-| Layer | Presets | What it plays |
-|---|:---:|---|
-| 1 DARK MATTER | 12 | Slow inharmonic drones: 1.5 to 3 s attack, long release, slow LFO drift; one long note (or a fifth) per bar or two |
-| 2 SUB ENGINE | 12 | Near-sine sub with a pitch drop, so it is the kick and the sub in one; four on the floor, some with quiet off-beat bass |
-| 3 METAL PULSE | 12 | Inharmonic metal hits with a short ring, on off-beats and odd 3- to 9-step cycles |
-| 4 RHYTHMIC GHOST | 12 | Clicks, rims and ticks with ghost notes, in euclidean and 5- to 12-step patterns |
-| 5 ACID MACHINE | 12 | Near-saw FM bass; the modulator envelope sweeps like a filter and accents brighten |
-| 6 HYPNOTIC LOOP | 12 | Two- to four-note plucks and bells, 16-step loops or odd cycles, slowly changing timbre |
-| 7 INDUSTRIAL GHOST | 12 | Slow machine tones in long odd cycles (19 to 53 steps); some hits play only on a chance |
-| 8 SIGNAL ERROR | 12 | Glitch bursts on extreme ratios, with seeded ratchets and chance steps |
+| Layer | Engine | Presets | What it plays |
+|---|---|:---:|---|
+| 1 DARK MATTER | DX7 | 10 | Pads, strings, voices and gongs under a slow ADSR overlay; one long note (or a fifth) per bar or two |
+| 2 SUB ENGINE | 808 | 10 | Long low kick, four on the floor; some add a low tom on the off-beats |
+| 3 METAL PULSE | 808 | 10 | Cowbell, cymbal, clave and toms, tuned and folded, on off-beats and odd 3- to 9-step cycles |
+| 4 RHYTHMIC GHOST | 808 | 10 | Rims, claves, hats and maracas with ghost notes, in euclidean and 5- to 12-step patterns |
+| 5 ACID MACHINE | 303 | 10 | Resonant acid lines with accents, drive and ties |
+| 6 HYPNOTIC LOOP | DX7 | 10 | Bells and plucks under a short ADSR overlay, two to four notes, 16-step loops or odd cycles |
+| 7 INDUSTRIAL GHOST | Pluck | 10 | Plucked metal in long odd cycles (19 to 43 steps); some hits play only on a chance |
+| 8 SIGNAL ERROR | 808 | 10 | Noise parts at extreme tunings through heavy distortion, with seeded ratchets and chance steps |
 
-Every layer is a full DX7 voice on algorithm 3 (two three-operator stacks) and stays editable in the FM
-editor. All layers but DARK MATTER play mono, so a layer never stacks its own tails, and DARK MATTER
-plays at most two notes. The envelopes are the DX7's own, so the ADSR overlay starts switched off.
-Each track keeps its own MIDI channel (SEQ 8/8 TRACK ROLE).
+The FM-1 engine creates at most a few DX7 instruments at once: with eight DX7 layers the last four
+stayed silent and their ENV and EDIT knobs did nothing. The layers therefore use the same mix of
+engines as the original firmware (two DX7, four 808, one 303, one pluck). The two DX7 layers take an
+M-VAVE factory voice and the ADSR overlay, which the ENV page edits. ACID MACHINE, the 303 and HYPNOTIC
+LOOP play mono. Each track keeps its own MIDI channel (SEQ 8/8 TRACK ROLE).
 
 **Five knob modes, picked with HOME + K1**
 
@@ -130,7 +134,7 @@ Each track keeps its own MIDI channel (SEQ 8/8 TRACK ROLE).
 - Two-tone LCD palette: background `#c7f0d8`, pixels `#43523d`.
 - Boot screen with an antenna, signal and battery bars that fill up, a large **HYPNOTIC MIKE** and **MENU** at the
   bottom.
-- Eight layer symbols: note, bell, battery, keypad, handset, signal, snake and message.
+- Eight layer symbols: sine wave, speaker, cymbal, drum pads, acid smiley, spiral, gear and lightning bolt.
 
 ## Screens
 
@@ -146,14 +150,14 @@ Screens rendered from the real firmware code in the host simulator:
 
 | Track | Layer | Symbol | What it suggests |
 |:---:|---|---|---|
-| 1 | DARK MATTER | Note | holds the drone |
-| 2 | SUB ENGINE | Bell | rings on every kick |
-| 3 | METAL PULSE | Battery | charges up with metal |
-| 4 | RHYTHMIC GHOST | Keypad | ticks like key presses |
-| 5 | ACID MACHINE | Handset | sends out sound waves |
-| 6 | HYPNOTIC LOOP | Signal | shimmers at full bars |
-| 7 | INDUSTRIAL GHOST | Snake | crawls through long cycles |
-| 8 | SIGNAL ERROR | Message | pings out of nowhere |
+| 1 | DARK MATTER | Sine wave | the held drone |
+| 2 | SUB ENGINE | Speaker | the kick that moves the cone |
+| 3 | METAL PULSE | Cymbal | metal on a stand |
+| 4 | RHYTHMIC GHOST | Drum pads | small hits on a pad grid |
+| 5 | ACID MACHINE | Acid smiley | the acid house face |
+| 6 | HYPNOTIC LOOP | Spiral | the loop that pulls you in |
+| 7 | INDUSTRIAL GHOST | Gear | the machine |
+| 8 | SIGNAL ERROR | Lightning bolt | the glitch |
 
 The symbol belongs to the track number, not to the sound: change the preset and the symbol stays.
 
@@ -348,9 +352,9 @@ $env:FM1_SOURCE_URL = 'https://github.com/orion-musica/3310_FM-1/archive/refs/he
   envelope. Nothing in the closed engine is patched.
 - **Patterns.** HITS and ROTATE compute a Euclidean pattern from a snapshot of your own steps, so ORIG
   can always bring the original back. MUTATE runs when a track wraps from its last step to its first.
-- **Layer presets** are 13-byte recipes (an 8-byte FM voice: ratios, modulator levels, envelope times,
-  pitch drop, second stack, feedback, LFO mood; and a hit mask, four notes and a cycle length) expanded
-  into a complete DX7 voice and a normal project row, with seeded velocity, ratchets and chance steps, and
+- **Layer presets** are 13-byte recipes (an 8-byte sound: a DX7 factory voice and ADSR overlay, two 808
+  kit parts with tune, decay, drive and distortion, or 303 / pluck parameters; and a hit mask, four notes
+  and a cycle length) expanded into a normal project row, with seeded velocity, ratchets and chance steps, and
   applied to one track with the engine's own timbre API, so a preset change can be undone.
 - **Live effects** run in the audio interrupt from RAM in 32-bit integer arithmetic: two one-pole
   stages per filter, a sample-and-hold crusher, and for RUMBLE a low band fed into two combs at

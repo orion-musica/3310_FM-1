@@ -83,8 +83,8 @@ of the selected layer: a sound and a pattern made for that job, all in A minor, 
 bell and clave figures or odd cycles that drift against the bar. Sixteen factory sets (SAVE → 3 LOAD
 TEMPLATE) load all eight at once.
 
-**Sixteen tribal hypnotic factory sets** at 126 to 136 BPM, most with some swing, the DARK MATTER drone
-and the WOOD SPIRIT line pulled against the A minor floor (a Phrygian half step, a fourth or a flat
+**Sixteen tribal hypnotic factory sets** at 126 to 136 BPM, most with some swing, every layer on its own preset, the
+DARK MATTER and DEEP DRONE harmony and the WOOD SPIRIT line pulled against the A minor floor (a Phrygian half step, a fourth or a flat
 seventh): FIRE DRUM, MOON RITUAL, SPIRIT DUST, BONE TRANCE, EARTH DRUM, SMOKE TRIBE, ROOT SPIRIT,
 DUST TRANCE, RITUAL FIRE, TRIBE MOON, DRUM SPIRIT, BONE RITUAL, SMOKE MOON, EARTH TRANCE, TRANCE ROOT
 and FIRE SMOKE.

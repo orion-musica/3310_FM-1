@@ -220,7 +220,7 @@ void hyp_build(unsigned layer, unsigned index, struct groove_preset *p, struct g
 
 /* ---- Factory projects: sixteen tribal hypnotic sets --------------------- */
 /* Each set has a tempo and swing, a name from two words, and shifts DARK
- * MATTER and WOOD SPIRIT against the A minor floor: +1 is the Phrygian half
+ * MATTER with DEEP DRONE, and WOOD SPIRIT, against the A minor floor: +1 is the Phrygian half
  * step, +5 the fourth, -2 the flat seventh. Layer presets follow a fixed walk,
  * so every set differs on every track. */
 enum { DRUM, TRIBE, SPIRIT, RITUAL, FIRE, TRANCE, EARTH, MOON, BONE, DUST, SMOKE, ROOT };
@@ -261,10 +261,11 @@ int groove_factory_build(unsigned index, struct groove_project *p)
     p->sequence.swing = (uint8_t)((set->tempo >> 4) * 2U);
     groove_project_arp_defaults(p);
     for (unsigned t = 0; t < GROOVE_TRACKS; ++t) {
-        hyp_build(t, (index * (2U * t + 5U) + 3U * t) % COUNT, &p->preset[t], p->step[t]);
-        if (t != 0 && t != 7) continue;
-        /* Signed nibble: DARK MATTER low, WOOD SPIRIT high. */
-        int shift = (int)((set->shift >> (t ? 4U : 0U)) & 15U);
+        /* A different preset walk per track; sets 9..16 shift it again. */
+        hyp_build(t, (index * (2U * t + 5U) + 3U * t + (index >> 3) * (t + 1U)) % COUNT, &p->preset[t], p->step[t]);
+        if (t != 0 && t != 5 && t != 7) continue;
+        /* Signed nibble: DARK MATTER and DEEP DRONE low, WOOD SPIRIT high. */
+        int shift = (int)((set->shift >> (t == 7 ? 4U : 0U)) & 15U);
         if (shift > 7) shift -= 16;
         for (unsigned i = 0; i < 64; ++i)
             if (p->step[t][i].velocity) p->step[t][i].note = (uint8_t)(p->step[t][i].note + shift);

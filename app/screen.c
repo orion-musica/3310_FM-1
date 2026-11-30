@@ -1897,7 +1897,7 @@ static int apply_controls(const struct fm1_controls *controls, uint32_t now,
         }
         goto controls_done;
     }
-    if (page != STEPS && page != ACTIONS)
+    if (page != STEPS && page != ACTIONS && page != HLV)
         octave = clamp(octave + !!(pressed & BUTTON(OCT_UP)) - !!(pressed & BUTTON(OCT_DOWN)), -2, 2);
     /* HYPNOTIC MIKE: SAVE opens the project menu (save, load project, load preset, new). */
     if ((pressed & BUTTON(SAVE)) && page != PROJECT && page != FILES &&
@@ -1926,6 +1926,7 @@ static int apply_controls(const struct fm1_controls *controls, uint32_t now,
         goto controls_done;
     }
     if (page == HLV) {
+        hlv_mute(pressed, controls->buttons);
         hlv_controls(controls, key_down & ~blocked_keys, now);
         goto controls_done;
     }

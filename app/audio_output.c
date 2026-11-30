@@ -6,6 +6,7 @@
 static unsigned output_gain;
 /* HYPNOTIC MIKE live master FX, set by the ARRANGE page (see audio_output.h). */
 volatile uint8_t fm1_fx[2];
+volatile uint32_t fm1_out_peak;
 volatile uint16_t fm1_cut[2];
 static int32_t usb_pcm[FM1_BLOCK_WORDS] __attribute__((aligned(32)));
 static int16_t bluetooth_pcm[FM1_BLOCK_WORDS] __attribute__((aligned(32)));
@@ -86,6 +87,7 @@ FM1_AUDIO_CODE void fm1_output_mix(int32_t *output)
 {
     if (!output) return;
     if (fm1_fx[0] | fm1_fx[1] | fm1_cut[0] | fm1_cut[1]) live_fx(output);
+    uint32_t peak = 0;
     unsigned target = fm1_engine_output_level();
     if (target > 127U) target = 127U;
     int delta = (int)target - (int)output_gain;
@@ -102,7 +104,10 @@ FM1_AUDIO_CODE void fm1_output_mix(int32_t *output)
         if (usb_frames == FM1_BLOCK_FRAMES)
             value += ((int64_t)usb_pcm[i] * ((i & 1U) ? right : left)) >> 7;
         output[i] = usb_frames == -2 ? 0 : limit(value);
+        uint32_t m = output[i] < 0 ? 0U - (uint32_t)output[i] : (uint32_t)output[i];
+        if (m > peak) peak = m;
     }
+    if (peak > fm1_out_peak) fm1_out_peak = peak; /* the screen reads and clears it */
     if (fm1_bluetooth_audio_read(bluetooth_pcm, FM1_BLOCK_FRAMES) == FM1_BLOCK_FRAMES) {
         /* output is already clipped to 24 bits. Adding signed 16-bit PCM
          * times at most 254 fits in 25 bits, so this stage needs no int64. */

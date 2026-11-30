@@ -10,15 +10,15 @@
  *   SELECT    track (= layer) 1..8
  *   PRESETS   layer preset: sound and pattern of the selected layer
  *   ALGORITHM track length 16/32/48/64
- *   HOME+K1   mode RHYTHM / GROOVE / SPACE / USER (a short HOME tap: projects)
+ *   HOME+K1   mode LIVE / RHYTHM / GROOVE / SPACE (a short HOME tap: PIANO ROLL)
  *   K1..K4    the mode's four parameters; K1 is a live master effect
- * USER mode: hold EDIT, turn K1..K4 to pick parameters, release EDIT to keep
+ * RHYTHM, GROOVE, SPACE: hold EDIT, turn K1..K4 to pick parameters, release EDIT to keep
  * the new map, EDIT+PLAY to cancel. A short EDIT tap opens the sound editor.
  */
 #include "hypno.h"
 #include "audio_output.h"
 
-enum { HLV_LIVE, HLV_RHYTHM, HLV_GROOVE, HLV_SPACE, HLV_USER, HLV_MODES };
+enum { HLV_LIVE, HLV_RHYTHM, HLV_GROOVE, HLV_SPACE, HLV_MODES };
 enum {
     HLV_P_HITS, HLV_P_ROTATE, HLV_P_MUTATE,
     HLV_P_GATE, HLV_P_SWING, HLV_P_CHANCE,
@@ -37,18 +37,16 @@ enum { HLV_NOTE_MODE, HLV_NOTE_SAVED, HLV_NOTE_CANCEL, HLV_NOTE_USER_ONLY, HLV_N
 static const char *const hlv_param_names[HLV_PARAMS] = {
     "HITS", "ROTATE", "MUTATE", "GATE", "SWING", "CHANCE",
     "CUTOFF", "PUNCH", "THROW", "REVERB", "VOLUME", "RUMBLE", "CRUSH", "LO/HI CUT", "BPM"};
-static const char *const hlv_mode_names[HLV_MODES] = {"LIVE", "RHYTHM", "GROOVE", "SPACE", "USER"};
-/* Red, amber, cyan and the USER mode's young-grass green (RGB565). */
+static const char *const hlv_mode_names[HLV_MODES] = {"LIVE", "RHYTHM", "GROOVE", "SPACE"};
 /* HYPNOTIC MIKE: every mode uses the LCD ink; the mode chip names the mode. */
-static const uint16_t hlv_mode_colors[HLV_MODES] = {HLV_RED, HLV_RED, HLV_RED, HLV_RED, HLV_RED};
+static const uint16_t hlv_mode_colors[HLV_MODES] = {HLV_RED, HLV_RED, HLV_RED, HLV_RED};
 /* LIVE: master effects and tempo. The other modes keep the LO/HI CUT
- * filter on K1; the last row is the starting USER map. */
+ * filter on K1; EDIT-held remaps RHYTHM, GROOVE and SPACE (hlv_maps). */
 static const uint8_t hlv_factory_map[HLV_MODES][4] = {
     {HLV_P_RUMBLE, HLV_P_CRUSH, HLV_P_FILTER, HLV_P_BPM},
     {HLV_P_FILTER, HLV_P_HITS, HLV_P_ROTATE, HLV_P_MUTATE},
     {HLV_P_FILTER, HLV_P_GATE, HLV_P_SWING, HLV_P_CHANCE},
-    {HLV_P_FILTER, HLV_P_CUTOFF, HLV_P_PUNCH, HLV_P_THROW},
-    {HLV_P_RUMBLE, HLV_P_HITS, HLV_P_REVERB, HLV_P_VOLUME}};
+    {HLV_P_FILTER, HLV_P_CUTOFF, HLV_P_PUNCH, HLV_P_THROW}};
 /* LO/HI CUT one-pole coefficients (Q12) at 15 points: left of zero a low
  * cut from 25 Hz to 1.6 kHz, right of zero a high cut from 16 kHz to 200 Hz. */
 static const uint16_t hlv_cut_table[2][15] = {
@@ -60,7 +58,7 @@ static int8_t hlv_filter; /* -100 low cut .. +100 high cut */
 static const char hlv_tags[8][4] = {"DRK", "SUB", "PRC", "GLT", "ACD", "DRN", "SHK", "WOD"};
 
 static unsigned hlv_mode;
-static uint8_t hlv_user[4], hlv_pending[4], hlv_preset[GROOVE_TRACKS];
+static uint8_t hlv_maps[HLV_MODES][4], hlv_pending[4], hlv_preset[GROOVE_TRACKS], hlv_bars_dirty;
 static unsigned hlv_edit_down, hlv_edit_used, hlv_edit_knob, hlv_home_down, hlv_home_used;
 /* PIANO ROLL (a short HOME tap): the selected track's 16 steps by 11 rows,
  * drum parts or semitones from the lowest note. ALGORITHM moves the row,
@@ -88,8 +86,7 @@ static uint8_t hlv_patch[156];
 static void hlv_init(void)
 {
     /* Called once at start; everything not set here starts at zero. */
-    memcpy(hlv_user, hlv_factory_map[HLV_USER], sizeof hlv_user);
-    memcpy(hlv_pending, hlv_user, sizeof hlv_pending);
+    memcpy(hlv_maps, hlv_factory_map, sizeof hlv_maps);
     memset(hlv_preset, 0xff, sizeof hlv_preset);
     hlv_edit_knob = 4;
     hlv_seed = 0x48c27a13U;
@@ -111,8 +108,7 @@ static void hlv_note(unsigned kind, uint32_t now)
 }
 static const uint8_t *hlv_map(void)
 {
-    if (hlv_mode == HLV_USER) return hlv_edit_down ? hlv_pending : hlv_user;
-    return hlv_factory_map[hlv_mode];
+    return hlv_edit_down && hlv_mode ? hlv_pending : hlv_maps[hlv_mode];
 }
 
 /* ---- Rhythm generator: HITS, ROTATE, MUTATE ---------------------------- */
@@ -401,23 +397,22 @@ static int hlv_edit_gesture(const struct fm1_controls *c, uint32_t pressed, uint
         hlv_edit_down = 1;
         hlv_edit_used = 0;
         hlv_edit_knob = 4;
-        memcpy(hlv_pending, hlv_user, sizeof hlv_pending);
+        memcpy(hlv_pending, hlv_maps[hlv_mode], sizeof hlv_pending);
         return 1;
     }
     if (pressed & BUTTON(PLAY)) {
         *play_handled = 1;
         hlv_edit_down = 0;
         hlv_edit_knob = 4;
-        memcpy(hlv_pending, hlv_user, sizeof hlv_pending);
-        if (hlv_mode == HLV_USER) hlv_note(HLV_NOTE_CANCEL, now);
+        if (hlv_mode) hlv_note(HLV_NOTE_CANCEL, now);
         return 1;
     }
     if (!(c->buttons & BUTTON(EDIT))) {
         hlv_edit_down = 0;
         hlv_edit_knob = 4;
         if (hlv_edit_used) {
-            if (hlv_mode == HLV_USER) {
-                memcpy(hlv_user, hlv_pending, sizeof hlv_user);
+            if (hlv_mode) {
+                memcpy(hlv_maps[hlv_mode], hlv_pending, 4);
                 hlv_note(HLV_NOTE_SAVED, now);
             }
             return 1;
@@ -434,7 +429,7 @@ static int hlv_edit_gesture(const struct fm1_controls *c, uint32_t pressed, uint
         int delta = c->encoders[2 + i];
         if (!delta) continue;
         hlv_edit_used = 1;
-        if (hlv_mode != HLV_USER) { hlv_note(HLV_NOTE_USER_ONLY, now); continue; }
+        if (!hlv_mode) { hlv_note(HLV_NOTE_USER_ONLY, now); continue; } /* LIVE stays fixed */
         int next = clamp((int)hlv_pending[i] + (delta > 0 ? 1 : -1), 0, HLV_PARAMS - 1);
         for (unsigned j = 0; j < 4; ++j)
             if (j != i && hlv_pending[j] == (uint8_t)next) hlv_pending[j] = hlv_pending[i];
@@ -488,6 +483,19 @@ static void hlv_layer_preset(unsigned t, int delta, uint32_t now)
     hlv_based[t] = 0; hlv_hits[t] = HLV_ORIG; hlv_rot[t] = 0; hlv_mut[t] = 0; hlv_cut[t] = 0;
     hlv_chance[t] = hlv_gate[t] = 8;
     hlv_note(HLV_NOTE_PRESET, now);
+}
+/* OCT- mutes the selected layer, OCT+ brings it back; both together leave
+ * only the selected layer playing. */
+static void hlv_mute(uint32_t pressed, uint32_t held)
+{
+    const uint32_t both = BUTTON(OCT_UP) | BUTTON(OCT_DOWN);
+    if (!(pressed & both)) return;
+    for (unsigned t = 0; t < GROOVE_TRACKS; ++t) {
+        struct groove_view v;
+        groove_get_view(t, 0, &v);
+        unsigned want = (held & both) == both ? t != track : t == track ? !!(pressed & BUTTON(OCT_DOWN)) : v.muted;
+        if (want != v.muted) groove_mix_toggle(t, 0);
+    }
 }
 static void hlv_controls(const struct fm1_controls *c, uint32_t key_down, uint32_t now)
 {
@@ -682,7 +690,7 @@ static void hlv_center(unsigned y, const char *s, unsigned scale, uint16_t fg, u
  * speaker, TRIBAL PERC drum and sticks, GLITCH NOISE lightning bolt, ACID
  * MACHINE acid smiley, DEEP DRONE spiral, SHAKER DUST maraca, WOOD SPIRIT
  * wooden bars. Bit 11 is the leftmost pixel. */
-static const uint16_t hlv_icons[8][12] = {
+static const uint16_t hlv_icons[9][12] = {
 {0x300, 0x480, 0x480, 0x840, 0x840, 0x841, 0x021, 0x021, 0x022, 0x012, 0x012, 0x00c} /* wave */,
 {0x3fc, 0x402, 0x462, 0x492, 0x402, 0x4f2, 0x50a, 0x56a, 0x50a, 0x4f2, 0x402, 0x3fc} /* speaker */,
 {0x801, 0x402, 0x204, 0x108, 0x7fe, 0x801, 0xfff, 0x801, 0x801, 0x801, 0x801, 0x7fe} /* toms */,
@@ -690,13 +698,14 @@ static const uint16_t hlv_icons[8][12] = {
 {0x1f8, 0x204, 0x402, 0x999, 0x999, 0x801, 0x801, 0xa05, 0x909, 0x4f2, 0x204, 0x1f8} /* smiley */,
 {0x3f8, 0x404, 0x9f2, 0xa09, 0xae5, 0xa95, 0xab5, 0xa45, 0x909, 0x4f2, 0x204, 0x1f8} /* spiral */,
 {0x0f0, 0x1f8, 0x39c, 0x36c, 0x39c, 0x1f8, 0x0f0, 0x060, 0x060, 0x060, 0x060, 0x0f0} /* shaker */,
-{0x000, 0xc00, 0xcc0, 0xccc, 0xccc, 0xccc, 0xccc, 0xccc, 0xfff, 0x801, 0x801, 0x000} /* wood */
+{0x000, 0xc00, 0xcc0, 0xccc, 0xccc, 0xccc, 0xccc, 0xccc, 0xfff, 0x801, 0x801, 0x000} /* wood */,
+{0x000, 0x040, 0x0c0, 0x1d1, 0xf8a, 0xf84, 0xf8a, 0x1d1, 0x0c0, 0x040, 0x000, 0x000} /* muted */
 };
 static void hlv_icon(unsigned x, unsigned y, unsigned t, uint16_t fg, uint16_t bg)
 {
     paint_fill(x, y, 14, 14, bg);
     for (unsigned r = 0; r < 12; ++r) {
-        uint16_t bits = hlv_icons[t & 7U][r];
+        uint16_t bits = hlv_icons[t][r];
         for (unsigned c = 0; c < 12; ) {
             if (!(bits & (0x800U >> c))) { ++c; continue; }
             unsigned start = c;
@@ -717,13 +726,13 @@ static void hlv_draw_box(uint16_t mc)
     if (!active) return; /* Rows repaint themselves when the box closes. */
     (void)k; /* The knob labels show the picks (marked *); no list, to save Flash. */
     /* Notes: a small title, a big middle line and a small hint. */
-    static const char *const tops[] = {"MODE", "USER", "USER", "USER", "PRESET"};
-    static const char *const mids[] = {"", "SAVED", "CANCELLED", "USER ONLY", ""};
-    static const char *const subs[] = {"", "", "", "HOME+K1 > USER", ""};
+    static const char *const tops[] = {"MODE", "MAP", "MAP", "LIVE", "PRESET"};
+    static const char *const mids[] = {"", "SAVED", "CANCELLED", "FIXED", ""};
+    static const char *const subs[] = {"", "", "", "EDIT MODES 1-3", ""};
     unsigned kind = hlv_home_down ? HLV_NOTE_MODE : hlv_edit_down ? HLV_NOTE_USER_ONLY : hlv_note_kind, big = 2;
     const char *top = tops[kind], *mid = mids[kind], *sub = subs[kind];
     char line[40]; /* four names and spaces, up to 30 characters */
-    if (hlv_edit_down && hlv_mode == HLV_USER) { top = "EDIT"; mid = "TURN K1-K4"; sub = "LET GO SAVE  +PLAY UNDO"; }
+    if (hlv_edit_down && hlv_mode) { top = "EDIT"; mid = "TURN K1-K4"; sub = "LET GO SAVE  +PLAY UNDO"; }
     else if (kind == HLV_NOTE_MODE) {
         mid = hlv_mode_names[hlv_mode];
         line[0] = 0;
@@ -743,7 +752,7 @@ static void hlv_draw_box(uint16_t mc)
         paint_fill(36, 76, 168, 8, bg);
         paint_fill(40, 129, 160, 1, fg);
         for (unsigned i = 0; i < HLV_MODES; ++i) {
-            unsigned x = 40 + i * 40, on = i == hlv_mode;
+            unsigned x = 40 + i * 52, on = i == hlv_mode;
             if (x > 196) x = 196;
             paint_fill(on ? x - 4 : x - 2, on ? 124 : 127, on ? 9 : 5, on ? 11 : 5, fg);
         }
@@ -785,6 +794,7 @@ static void hlv_draw(const struct groove_view v[8])
                                  cells + hlv_sec * 16U, 16 * sizeof *cells);
         if (!(paint_rendering && (paint_top >= 176 || paint_top + PAINT_ROWS <= 30)) && sig != cache->hlv[HLV_C_ROW]) {
             cache->hlv[HLV_C_ROW] = sig;
+            hlv_bars_dirty = 1;
             paint_fill(0, 31, 240, 145, BACK);
             for (unsigned r = 0; r < 11; ++r) {
                 unsigned y = 52 + r * 11;
@@ -815,15 +825,16 @@ static void hlv_draw(const struct groove_view v[8])
             if (sig == cache->hlv[HLV_C_ROW + t]) continue;
             cache->hlv[HLV_C_ROW + t] = sig;
             paint_fill(0, t ? y : 30, 240, t ? 14 : 30, BACK); /* row 0 also clears the gap above */
+        if (!t) hlv_bars_dirty = 1;
             if (t == track) paint_fill(0, y, 3, 14, mc);
             uint16_t bg = lit ? mc : PANEL;
-            hlv_icon(6, y, t, lit ? BACK : TEXT, bg); /* 2-frame: inverts on hits */
+            hlv_icon(6, y, v[t].muted ? 8 : t, lit ? BACK : TEXT, bg); /* 2-frame: inverts on hits; muted: crossed speaker */
             text(24, y + 4, hlv_tags[t], 1, t == track ? mc : v[t].muted ? DIM : TEXT, BACK);
             for (unsigned b = 0; b < 16; ++b) {
                 unsigned x = 46 + (b / 4) * 42 + (b % 4) * 10;
                 if (b * 4 >= length) { frame(x, y + 2, 8, 10, HLV_OFF); continue; }
                 /* One ink: the playing bar is drawn as an outline around its fill. */
-                uint16_t color = (bars >> b) & 1U ? mc : PANEL;
+                uint16_t color = (bars >> b) & 1U ? v[t].muted ? HLV_OFF : mc : PANEL; /* muted rows go pale */
                 if (b == playing_bar) {
                     paint_fill(x, y + 2, 8, 10, TEXT);
                     paint_fill(x + 2, y + 4, 4, 6, (bars >> b) & 1U ? DIM : BACK);
@@ -836,22 +847,35 @@ static void hlv_draw(const struct groove_view v[8])
             text(216, y + 4, value, 1, DIM, BACK);
         }
     }
-    /* CPU load on the header line (y 29-30): a bar from the left, green, red
-     * from 80 %. Drawn after the rows, whose first clear starts at y 30. */
-    static uint8_t load; /* measured once per frame, in the marking pass */
+    /* Two meters on the header line: CPU load (y 29-30, green, red from 80 %)
+     * and the output level after MASTER (y 31-32, yellow over 54 dB, red from
+     * about -4 dBFS). Drawn after the rows, which clear from y 30. */
+    static uint8_t load, level; /* measured once per frame, in the marking pass */
     if (!paint_rendering) {
         struct fm1_render_stats a;
         groove_audio_stats(&a);
-        unsigned pct = a.deadline_ticks ? a.render_ticks * 100U / a.deadline_ticks : 0U;
+        unsigned pct = a.deadline_ticks ? a.render_ticks * 100U / a.deadline_ticks : 0U, peak = fm1_out_peak;
         load = (uint8_t)((load * 3U + (pct > 100U ? 100U : pct)) / 4U);
+        fm1_out_peak = 0;
+        int w = 0;
+        if (peak) { /* log2 in eighths: full scale (Q23) is 183, 8 octaves below 112 */
+            unsigned z = (unsigned)__builtin_clz(peak);
+            w = ((int)(8U * (31U - z) + (((peak << z) >> 28) & 7U)) - 112) * 10 / 3;
+        }
+        w = w > 240 ? 240 : w;
+        level = (uint8_t)(w > level ? w : level > 6 ? level - 6 : 0);
     }
-    if (!(paint_rendering && (paint_top >= 31 || paint_top + PAINT_ROWS <= 29))) {
+    if (!(paint_rendering && (paint_top >= 33 || paint_top + PAINT_ROWS <= 29))) {
         unsigned w = load * 12U / 5U, hot = load >= 80U;
-        if ((w | hot << 9) != cache->hlv[HLV_C_LOAD]) {
-            cache->hlv[HLV_C_LOAD] = w | hot << 9;
+        uint32_t sig = w | hot << 9 | (uint32_t)level << 10;
+        if (sig != cache->hlv[HLV_C_LOAD] || hlv_bars_dirty) {
+            cache->hlv[HLV_C_LOAD] = sig;
+            hlv_bars_dirty = 0;
             paint_fill(0, 29, 240, 1, PANEL);
-            paint_fill(0, 30, 240, 1, BACK);
+            paint_fill(0, 30, 240, 3, BACK);
             paint_fill(0, 29, w, 2, hot ? 0xd985U : 0x2d49U);
+            paint_fill(0, 31, level < 224 ? level : 224U, 2, 0xee04U);
+            if (level > 224) paint_fill(224, 31, level - 224U, 2, 0xd985U);
         }
     }
     /* Zoom: the sixteen steps of the section the selected track plays. */
@@ -882,7 +906,7 @@ static void hlv_draw(const struct groove_view v[8])
     for (unsigned i = 0; i < 4; ++i) {
         char label[12], value[12];
         strcpy(label, hlv_param_names[map[i]]);
-        if (mode == HLV_USER && hlv_edit_down && hlv_pending[i] != hlv_user[i]) strcat(label, "*");
+        if (mode && hlv_edit_down && hlv_pending[i] != hlv_maps[mode][i]) strcat(label, "*");
         hlv_param_value(map[i], sel, value);
         knob(i, label, value, mc);
     }

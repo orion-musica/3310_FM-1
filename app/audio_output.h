@@ -11,4 +11,6 @@ FM1_AUDIO_CODE void fm1_output_mix(int32_t *output);
  * LO CUT / HI CUT one-pole coefficients in Q12 (0 is off). */
 extern volatile uint8_t fm1_fx[2];
 extern volatile uint16_t fm1_cut[2];
+/* Peak of the output after MASTER since the screen last cleared it (Q23). */
+extern volatile uint32_t fm1_out_peak;
 #endif

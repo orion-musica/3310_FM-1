@@ -161,7 +161,8 @@ static void drums(struct groove_preset *p, const uint8_t *v)
                 const fm1_param_t *d = drum808_param((int)part, i);
                 p->data[at++] = (uint8_t)(strcmp(d->name, "Sound") ? d->def : variant);
             }
-    for (unsigned part = 0; part < D8_NUM; ++part) kv(p, part, 0, 0); /* only A and B sound */
+    /* Every part keeps its default level, so all 27 keys play the kit; the
+     * loop uses A and B, which sit louder. */
     kv(p, KIT, 0, 110);
     for (unsigned k = 0; k < 2; ++k) {
         unsigned part = v[k] & 15U;

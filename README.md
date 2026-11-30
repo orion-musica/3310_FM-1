@@ -97,7 +97,8 @@ and FIRE SMOKE.
 | 8 WOOD SPIRIT | DX7 | 10 | Log drum, kalimba, timbali, block and bells on the A minor pentatonic |
 
 Two layers are DX7 (an M-VAVE factory voice under the ADSR overlay, which the ENV page edits) and six
-are 808 kits. All layers but DARK MATTER play mono. Each track keeps its own MIDI channel (SEQ 8/8
+are 808 kits. All layers but DARK MATTER play mono. Every key plays: on an 808 layer the 27 keys play
+the whole kit (the loop uses two parts, which sit louder), on a DX7 layer they play notes. Each track keeps its own MIDI channel (SEQ 8/8
 TRACK ROLE).
 
 **All eight tracks on.** Other FM-1 apps can leave tracks switched off: TIMER TOM, for example, turns

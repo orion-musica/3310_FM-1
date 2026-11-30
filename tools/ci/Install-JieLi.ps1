@@ -48,10 +48,18 @@ if ($c = Find-Pi32) { Done $c }
 
 # 2. Inno Setup: innoextract reads it without running it.
 if ($kind -eq 'inno') {
-    choco install innoextract -y --no-progress | Out-Null
+    $inno = 'innoextract'
+    try { choco install innoextract -y --no-progress | Out-Null } catch {}
+    if (!(Get-Command innoextract -ErrorAction SilentlyContinue)) {
+        # Chocolatey can fail on fresh runner images: fetch the official build.
+        $zip = Join-Path $tmp 'innoextract.zip'
+        curl.exe -fL --retry 5 --retry-delay 10 -o $zip 'https://github.com/dscharrer/innoextract/releases/download/1.9/innoextract-1.9-windows.zip'
+        Expand-Archive $zip -DestinationPath (Join-Path $tmp 'innoextract') -Force
+        $inno = (Get-ChildItem (Join-Path $tmp 'innoextract') -Recurse -Filter innoextract.exe | Select-Object -First 1).FullName
+    }
     $i = Join-Path $tmp 'jl-inno'
     $roots.Add($i)
-    innoextract -s -e -d $i $exe
+    & $inno -s -e -d $i $exe
     if ($c = Find-Pi32) { Done $c }
 }
 

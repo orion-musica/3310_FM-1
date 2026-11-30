@@ -447,19 +447,39 @@ static void hlv_layer_preset(unsigned t, int delta, uint32_t now)
 }
 /* OCT- mutes the selected layer, OCT+ brings it back; both together leave
  * only the selected layer playing. */
-static void hlv_mute(uint32_t pressed, uint32_t held)
+/* OCT- tap: mute the selected layer (tap again: back). OCT+ tap: mute all but
+ * the selected one (tap again: all back). Held longer than 0.4 s, either one
+ * only lasts while held. OCT- and OCT+ held together: everything quiet while
+ * held. The wanted mask is kept here and pushed to the engine for 0.4 s after
+ * every change, so a late or missed toggle is corrected. */
+static uint8_t hlv_latch, hlv_want, hlv_held, hlv_both;
+static uint32_t hlv_oct_ms, hlv_sync_until, hlv_sync_at;
+static unsigned hlv_engine_mask(void)
 {
-    const uint32_t both = BUTTON(OCT_UP) | BUTTON(OCT_DOWN);
-    if (!(pressed & both)) return;
+    unsigned m = 0;
+    for (unsigned t = 0; t < GROOVE_TRACKS; ++t) { struct groove_view v; groove_get_view(t, 0, &v); m |= (unsigned)v.muted << t; }
+    return m;
+}
+static void hlv_mute(uint32_t pressed, uint32_t held, uint32_t now)
+{
+    const unsigned down = BUTTON(OCT_DOWN), up = BUTTON(OCT_UP), both = down | up, sel = 1U << track;
     if (hlv_roll) { /* PIANO ROLL: OCT moves the view an octave */
-        hlv_oct = (int8_t)clamp(hlv_oct + !!(pressed & BUTTON(OCT_UP)) - !!(pressed & BUTTON(OCT_DOWN)), -4, 4);
+        hlv_oct = (int8_t)clamp(hlv_oct + !!(pressed & up) - !!(pressed & down), -4, 4);
         return;
     }
-    for (unsigned t = 0; t < GROOVE_TRACKS; ++t) {
-        struct groove_view v;
-        groove_get_view(t, 0, &v);
-        unsigned want = (held & both) == both ? t != track : t == track ? !!(pressed & BUTTON(OCT_DOWN)) : v.muted;
-        if (want != v.muted) groove_mix_toggle(t, 0);
+    unsigned h = held & both;
+    if (h && !hlv_held) { hlv_latch = (uint8_t)hlv_engine_mask(); hlv_oct_ms = now; hlv_both = 0; }
+    if (h == both) hlv_both = 1;
+    if (!h && hlv_held && !hlv_both && now - hlv_oct_ms < 400U)
+        hlv_latch = (uint8_t)(hlv_held == down ? hlv_latch ^ sel : hlv_latch == (uint8_t)~sel ? 0 : ~sel);
+    hlv_held = (uint8_t)h;
+    unsigned want = h == both ? 0xffU : h == down ? hlv_latch | sel : h == up ? hlv_latch | (~sel & 0xffU) : hlv_latch;
+    if (want != hlv_want) { hlv_want = (uint8_t)want; hlv_sync_until = now + 400U; }
+    /* At most every 40 ms, so a toggle the engine has not shown yet is not repeated. */
+    if ((int32_t)(hlv_sync_until - now) > 0 && now - hlv_sync_at >= 40U) {
+        hlv_sync_at = now;
+        unsigned diff = hlv_engine_mask() ^ hlv_want;
+        for (unsigned t = 0; t < GROOVE_TRACKS; ++t) if ((diff >> t) & 1U) groove_mix_toggle(t, 0);
     }
 }
 static void hlv_controls(const struct fm1_controls *c, uint32_t key_down, uint32_t now)

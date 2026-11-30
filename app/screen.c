@@ -1926,7 +1926,7 @@ static int apply_controls(const struct fm1_controls *controls, uint32_t now,
         goto controls_done;
     }
     if (page == HLV) {
-        hlv_mute(pressed, controls->buttons);
+        hlv_mute(pressed, controls->buttons, now);
         hlv_controls(controls, key_down & ~blocked_keys, now);
         goto controls_done;
     }

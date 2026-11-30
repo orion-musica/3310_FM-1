@@ -24,12 +24,13 @@
 ---
 
 > [!NOTE]
-> **HYPNOTIC MIKE 1.0.0 passed its tests on the M-VAVE FM-1 (FCC ID: 2ARCP-FM1).** As with any firmware update,
+> **HYPNOTIC MIKE 1.2. Version 1.0.0 passed its tests on the M-VAVE FM-1 (FCC ID: 2ARCP-FM1).** As with any firmware update,
 > back up your FM-1 before you install it. The web installer can always put the stock V15 back.
 
 ## Contents
 
 - [What is HYPNOTIC MIKE](#what-is-hypnotic-mike)
+- [Version 1.2](#version-12)
 - [Version 1.0.0](#version-100)
 - [Features](#features)
 - [Screens](#screens)
@@ -55,11 +56,24 @@ green on a pale LCD background, like the phone screens of the early 2000s.
 
 HYPNOTIC MIKE is built on **FM1 Open V14**, M-VAVE's open firmware. The sound engine and the sequencer are
 M-VAVE's own, so timing and sound are exactly as on FM1 Open. HYPNOTIC MIKE adds a new **ARRANGE** page with
-five knob modes, eight hypnotic-techno layers with their own presets, live master effects, a new look,
+four knob modes, eight hypnotic-techno layers with their own presets, live master effects, a new look,
 a PIANO ROLL for every layer, a symbol for every layer, a CPU load bar and a SNAKE light show on the keys.
 Everything FM1 Open can do keeps working.
 
 No phone maker's logo or name is used anywhere.
+
+## Version 1.2
+
+Changes since 1.0.0:
+
+- **Mute keys rebuilt.** OCT− and OCT+ mute layers on the ARRANGE page, as a tap (stays) or a hold (only
+  while held); see the table below.
+- **Output meter:** a yellow bar under the CPU load bar shows the output level after MASTER; its red end
+  lights when the output is too hot.
+- **Editable modes:** the USER mode is gone. Hold EDIT in RHYTHM, GROOVE or SPACE to put any parameter on
+  any knob. LIVE stays fixed.
+- **RHYTHM:** K4 is now CHANCE. MUTATE was removed to make room in the FM-1's program memory.
+- **PIANO ROLL:** OCT− and OCT+ move the view an octave down or up.
 
 ## Version 1.0.0
 
@@ -162,8 +176,15 @@ turns every OFF track back on at start-up.
 
 **Mute and solo with OCT− / OCT+**
 
-- A short press of **OCT−** mutes the selected layer, a short press of **OCT+** brings it back.
-- Holding **OCT− and OCT+ together** solos the selected layer: all the others go quiet.
+| Press | What goes quiet |
+|---|---|
+| **OCT−** (tap) | The selected layer. Tap again to bring it back. |
+| **OCT−** (hold) | The selected layer, only while you hold. |
+| **OCT+** (tap) | Every layer except the selected one. Tap again to bring them back. |
+| **OCT+** (hold) | Every layer except the selected one, only while you hold. |
+| **OCT− + OCT+** (hold) | Every layer, only while you hold. |
+
+- A hold is longer than 0.4 s. When you let go, everything returns to how it was before the hold.
 - A muted layer is drawn pale and shows a crossed-out speaker instead of its symbol.
 
 ## Screens
@@ -173,9 +194,9 @@ Screens rendered from the real firmware code in the host simulator:
 | LIVE | RHYTHM | GROOVE |
 |:---:|:---:|:---:|
 | <img src="docs/assets/live.png" width="240" alt="ARRANGE in LIVE mode"> | <img src="docs/assets/rhythm.png" width="240" alt="ARRANGE in RHYTHM mode"> | <img src="docs/assets/groove.png" width="240" alt="ARRANGE in GROOVE mode"> |
-| **SPACE** | **EDIT: changing a knob** | **OCT−: PRC muted** |
+| **SPACE** | **EDIT: changing a knob** | **OCT− tap: PRC muted** |
 | <img src="docs/assets/space.png" width="240" alt="ARRANGE in SPACE mode"> | <img src="docs/assets/map-edit.png" width="240" alt="Knob map being edited with EDIT held"> | <img src="docs/assets/mute.png" width="240" alt="PRC layer muted, drawn pale with a mute icon"> |
-| **OCT− + OCT+: ACD solo** | | |
+| **OCT+ tap: only ACD plays** | | |
 | <img src="docs/assets/solo.png" width="240" alt="Only ACD playing, all other layers muted"> | | |
 
 ### Layer symbols
@@ -248,8 +269,9 @@ buttons work as in FM1 Open.
 | **ALGORITHM** | Track length: 16, 32, 48 or 64 steps. |
 | **HOME (hold) + K1** | Mode slider: LIVE, RHYTHM, GROOVE or SPACE. The name shows inverted in the header. |
 | **K1 – K4** | The four parameters of the current mode. |
-| **OCT− / OCT+ (short)** | Mute / unmute the selected layer. |
-| **OCT− + OCT+ (hold both)** | Solo the selected layer. |
+| **OCT− (tap / hold)** | Mute the selected layer (stays / while held). |
+| **OCT+ (tap / hold)** | Mute all other layers (stays / while held). |
+| **OCT− + OCT+ (hold)** | Mute everything while held. |
 | **EDIT + PRESETS** | Change the selected track's engine (DX7, 303, 808, PSG, Pluck, Sampler). |
 
 Each row shows the layer's symbol, its tag and its length; the selected layer has a bar at the left
@@ -257,11 +279,11 @@ edge. Turning PRESETS shows the layer and the new preset number for a moment.
 
 ### Playing live
 
-1. Load a factory set (SAVE → 3 LOAD TEMPLATE), select DARK MATTER and hold OCT− + OCT+ to solo it.
+1. Load a factory set (SAVE → 3 LOAD TEMPLATE), select DARK MATTER and tap OCT+: only it plays.
 2. Bring the layers in from top to bottom, one every 8 or 16 bars.
-   Select each layer and press OCT+ to bring it in.
+   Select a muted layer and tap OCT− twice to bring it in, or tap OCT+ again for all at once.
 3. Change presets on muted layers, then unmute them.
-4. Ride LO/HI CUT, RUMBLE and CRUSH in LIVE mode; select SUB ENGINE and hold OCT− + OCT+ for a breakdown.
+4. Ride LO/HI CUT, RUMBLE and CRUSH in LIVE mode; select SUB ENGINE and hold OCT+ for a breakdown; hold OCT− + OCT+ for a full stop.
 
 ### Changing the knob map of a mode
 

@@ -14,7 +14,7 @@
  * M-VAVE factory voice and the ADSR overlay (attack, decay, sustain, release,
  * editable on the ENV page). For 808 it names two kit parts (A and B) with
  * their tune and decay and a shared drive and distortion. */
-enum { COUNT = 10 };
+enum { COUNT = 8 };
 static const char names[HYP_LAYERS][17] = {"DARK MATTER", "SUB ENGINE", "METAL PULSE", "RHYTHMIC GHOST",
                                             "CONGA CIRCLE", "RITUAL TOMS", "SHAKER DUST", "WOOD SPIRIT"};
 unsigned hyp_count(unsigned layer) { return layer < HYP_LAYERS ? COUNT : 0; }
@@ -55,9 +55,7 @@ static const struct recipe bank[HYP_LAYERS][COUNT] = {
      {{101, 90, 100, 70, 100}, L(1, NT(0, 6, 0, 6), 32, 0), 80},
      {{79, 100, 80, 100, 85}, L(1, NT(0, X, X, X), 64, 1), 28},
      {{95, 85, 70, 90, 100}, L(1, NT(0, X, 1, X), 16, 0), 33},
-     {{83, 95, 90, 80, 90}, L(1, NT(0, 10, 0, 8), 16, 0), 55},
-     {{124, 100, 100, 75, 100}, L(1, NT(0, 5, 0, 5), 32, 2), 43},
-     {{87, 90, 80, 95, 95}, L(1, NT(0, X, X, 13), 16, 0), 29}},
+     {{83, 95, 90, 80, 90}, L(1, NT(0, 10, 0, 8), 16, 0), 55}},
     { /* SUB ENGINE: deep round 808 kick; B is a low conga or tom tumbling between the beats */
      {{BD, LT | V, 58, 105, 40, 70, 0, 0}, L(0x1111, NT(0, 0, 0, 0), 16, 0), 84},
      {{BD, LT | V, 54, 115, 36, 80, 10, 0}, L(0x5555, NT(0, 1, 0, 1), 16, 1), 41},
@@ -66,9 +64,7 @@ static const struct recipe bank[HYP_LAYERS][COUNT] = {
      {{BD, MT | V, 56, 108, 50, 55, 0, 0}, L(0x9999, NT(0, 1, 0, 1), 16, 1), 75},
      {{BD, LT, 62, 96, 28, 110, 30, 1}, L(0x1111, NT(0, 0, 0, 0), 16, 0), 78},
      {{BD, LT | V, 52, 112, 38, 75, 0, 0}, L(0x1515, NT(0, 0, 1, 0), 16, 1), 85},
-     {{BD, LT, 48, 124, 26, 120, 40, 2}, L(0x1111, NT(0, 0, 0, 0), 16, 0), 85},
-     {{BD, MT | V, 58, 102, 46, 60, 0, 0}, L(0x3333, NT(0, 1, 0, 1), 16, 1), 75},
-     {{BD, LT | V, 64, 90, 40, 70, 10, 1}, L(0x1111, NT(0, 0, 0, 0), 16, 0), 105}},
+     {{BD, LT, 48, 124, 26, 120, 40, 2}, L(0x1111, NT(0, 0, 0, 0), 16, 0), 85}},
     { /* METAL PULSE: 808 cowbells as agogo, bells and claves: 12/8 bell, son and rumba clave, tresillo */
      {{CB, HT, 70, 50, 100, 40, 20, 5}, L(0xab5, NT(0, 0, 1, 0), 12, 0), 44},
      {{CB, RS | V, 80, 45, 90, 30, 0, 0}, L(0x1449, NT(0, 1, 0, 0), 16, 0), 96},
@@ -77,9 +73,7 @@ static const struct recipe bank[HYP_LAYERS][COUNT] = {
      {{HT, CB, 105, 40, 64, 55, 50, 5}, L(0x925, NT(0, 1, 1, 0), 12, 0), 29},
      {{CB, RS | V, 90, 35, 70, 40, 0, 0}, L(0x1489, NT(0, 1, 0, 1), 16, 0), 106},
      {{CB, HT, 55, 70, 95, 40, 60, 6}, L(0x2d, NT(0, 1, 0, 0), 6, 0), 40},
-     {{CB, CY, 65, 50, 30, 30, 20, 4}, L(0x2424, NT(0, 0, 1, 0), 16, 0), 114},
-     {{CB, HT, 72, 45, 100, 35, 30, 5}, L(5, NT(0, 1, 1, 0), 3, 0), 27},
-     {{CB, RS | V, 50, 80, 80, 30, 70, 5}, L(0x6db, NT(0, 0, 1, 0), 12, 0), 38}},
+     {{CB, CY, 65, 50, 30, 30, 20, 4}, L(0x2424, NT(0, 0, 1, 0), 16, 0), 114}},
     { /* RHYTHMIC GHOST: claves and rims (son and rumba clave, 12/8 bell), hats, ghost notes */
      {{RS | V, RS, 80, 25, 60, 30, 0, 0}, L(0x1449, NT(0, 0, 0, 0), 16, 0), 117},
      {{RS | V, CH, 76, 30, 70, 20, 0, 0}, L(0x1489, NT(0, 1, 0, 0), 16, 1), 127},
@@ -88,9 +82,7 @@ static const struct recipe bank[HYP_LAYERS][COUNT] = {
      {{RS | V, CP | V, 90, 20, 64, 35, 0, 0}, L(0x25, NT(0, 1, 0, 0), 6, 0), 97},
      {{RS, RS | V, 50, 40, 90, 25, 20, 1}, L(0x4a95, NT(0, 1, 1, 0), 16, 1), 127},
      {{CH, CP | V, 80, 20, 60, 40, 0, 0}, L(0xeeee, NT(0, 0, 1, 0), 16, 1), 106},
-     {{RS | V, CH, 70, 30, 64, 25, 0, 0}, L(5, NT(0, 1, 0, 1), 5, 0), 90},
-     {{RS, CH, 58, 40, 76, 20, 30, 4}, L(0x5ab5, NT(0, 0, 1, 0), 16, 1), 76},
-     {{RS | V, RS, 84, 25, 44, 40, 0, 0}, L(0x15, NT(0, 1, 0, 0), 7, 0), 92}},
+     {{RS | V, CH, 70, 30, 64, 25, 0, 0}, L(5, NT(0, 1, 0, 1), 5, 0), 90}},
     { /* CONGA CIRCLE: 808 congas (low, mid, high), 12/8 and polymeter figures */
      {{MT | V, HT | V, 60, 60, 70, 50, 0, 0}, L(0x9249, NT(0, 1, 1, 0), 16, 1), 111},
      {{LT | V, HT | V, 55, 70, 75, 45, 0, 0}, L(0x5b5b, NT(0, 0, 1, 1), 16, 1), 79},
@@ -99,9 +91,7 @@ static const struct recipe bank[HYP_LAYERS][COUNT] = {
      {{MT | V, HT | V, 58, 65, 72, 55, 0, 0}, L(0xa96a, NT(0, 1, 1, 0), 16, 1), 112},
      {{HT | V, MT | V, 76, 45, 60, 60, 0, 0}, L(3, NT(0, 1, 1, 1), 3, 0), 63},
      {{LT | V, HT | V, 52, 75, 78, 50, 20, 2}, L(0x6d6d, NT(1, 0, 1, 0), 16, 1), 89},
-     {{MT | V, LT | V, 64, 60, 48, 85, 0, 0}, L(0xb6d, NT(0, 0, 1, 1), 12, 0), 60},
-     {{HT | V, LT | V, 70, 50, 54, 70, 0, 0}, L(0x4925, NT(0, 1, 0, 0), 16, 1), 104},
-     {{MT | V, HT | V, 60, 70, 84, 40, 30, 1}, L(0x15, NT(0, 1, 1, 0), 5, 0), 65}},
+     {{MT | V, LT | V, 64, 60, 48, 85, 0, 0}, L(0xb6d, NT(0, 0, 1, 1), 12, 0), 60}},
     { /* RITUAL TOMS: 808 toms, deep and driven, triplets and rolls */
      {{LT, MT, 30, 90, 45, 80, 20, 0}, L(0x2222, NT(0, 1, 0, 1), 16, 0), 26},
      {{LT, HT, 25, 100, 50, 70, 0, 0}, L(0x249, NT(0, 0, 1, 0), 12, 0), 41},
@@ -110,9 +100,7 @@ static const struct recipe bank[HYP_LAYERS][COUNT] = {
      {{LT, HT, 32, 95, 55, 75, 30, 1}, L(0x8a8a, NT(1, 0, 0, 1), 16, 1), 86},
      {{LT, MT, 28, 100, 44, 85, 0, 0}, L(1, NT(0, 1, 1, 0), 3, 0), 34},
      {{HT, LT, 52, 70, 30, 110, 50, 2}, L(0xf000, NT(1, 1, 0, 0), 16, 0), 30},
-     {{LT, MT, 36, 95, 48, 80, 20, 0}, L(0x2424, NT(0, 1, 0, 1), 16, 1), 30},
-     {{MT, HT, 40, 90, 56, 70, 0, 0}, L(9, NT(0, 1, 1, 0), 7, 0), 40},
-     {{LT, HT, 26, 120, 50, 80, 60, 3}, L(0x4848, NT(0, 0, 1, 1), 16, 0), 39}},
+     {{LT, MT, 36, 95, 48, 80, 20, 0}, L(0x2424, NT(0, 1, 0, 1), 16, 1), 30}},
     { /* SHAKER DUST: maracas, hats and claves, sixteenths with ghosts */
      {{CP | V, CH, 64, 40, 70, 25, 0, 0}, L(0xffff, NT(0, 0, 0, 0), 16, 1), 76},
      {{CP | V, CH, 70, 30, 60, 30, 0, 0}, L(0xeeee, NT(0, 0, 0, 1), 16, 1), 119},
@@ -121,9 +109,7 @@ static const struct recipe bank[HYP_LAYERS][COUNT] = {
      {{CP | V, CH, 50, 50, 80, 20, 10, 3}, L(0xbbbb, NT(0, 0, 1, 0), 16, 1), 126},
      {{CH, CP | V, 64, 30, 64, 30, 0, 0}, L(0x3f, NT(0, 1, 0, 0), 6, 1), 61},
      {{CP | V, OH, 70, 35, 60, 40, 0, 0}, L(0xffff, NT(0, 0, 0, 1), 16, 1), 61},
-     {{CP | V, CH, 60, 45, 50, 30, 0, 0}, L(0x7777, NT(0, 1, 0, 0), 16, 1), 73},
-     {{RS | V, CP | V, 80, 25, 64, 40, 0, 0}, L(3, NT(1, 0, 0, 0), 3, 0), 72},
-     {{CP | V, CH, 75, 30, 85, 20, 20, 1}, L(0xdddd, NT(0, 0, 1, 0), 16, 1), 92}},
+     {{CP | V, CH, 60, 45, 50, 30, 0, 0}, L(0x7777, NT(0, 1, 0, 0), 16, 1), 73}},
     { /* WOOD SPIRIT: DX7 log drum, kalimba, conga, timbali, block; A minor pentatonic */
      {{105, 0, 40, 15, 15}, L(1, NT(0, 7, 3, X), 3, 0), 63},
      {{117, 0, 50, 20, 20}, L(0x4924, NT(0, 3, 7, 10), 16, 0), 77},
@@ -132,9 +118,7 @@ static const struct recipe bank[HYP_LAYERS][COUNT] = {
      {{125, 0, 35, 10, 15}, L(5, NT(0, 3, 0, 10), 5, 0), 85},
      {{126, 0, 40, 15, 15}, L(0x0909, NT(7, 0, 3, 0), 16, 0), 114},
      {{98, 0, 25, 10, 10}, L(0x249, NT(0, 5, 7, 3), 12, 0), 127},
-     {{113, 0, 50, 20, 20}, L(0x1212, NT(0, 3, 5, 7), 16, 0), 81},
-     {{118, 0, 55, 25, 25}, L(0x13, NT(0, 10, 7, X), 7, 0), 77},
-     {{102, 0, 40, 15, 15}, L(0xa4a4, NT(0, 0, 12, 0), 16, 0), 50}}};
+     {{113, 0, 50, 20, 20}, L(0x1212, NT(0, 3, 5, 7), 16, 0), 81}}};
 
 /* Deterministic 0..31 from a step position: same preset, same variation. */
 static unsigned noise(unsigned x)

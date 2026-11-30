@@ -1196,7 +1196,6 @@ static __attribute__((noinline, cold, minsize)) void boot_draw(void)
         cache->title_cache = 0;
         text(48, 94, "HYPNOTIC", 3, TEXT, BACK);
         text(84, 122, "MIKE", 3, TEXT, BACK);
-        text((240 - 6 * (sizeof "FM1 OPEN " FM1_RELEASE_VERSION - 1)) / 2, 226, "FM1 OPEN " FM1_RELEASE_VERSION, 1, DIM, BACK);
     }
 }
 static void draw_page_body(const struct fm1_ble_status *ble)

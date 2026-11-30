@@ -483,7 +483,7 @@ static void hlv_layer_preset(unsigned t, int delta, uint32_t now)
         hyp_build(t, (unsigned)i, &p->preset[t], p->step[t]);
         r = groove_timbre_apply(t, p);
     }
-    if (r) { notice = r == GROOVE_PROJECT_MEMORY ? "NO MEMORY FOR SOUND" : "PRESET FAILED"; notice_until = now + 1500U; return; }
+    if (r) { notice = r == GROOVE_PROJECT_MEMORY ? "NO MEMORY" : "FAILED"; notice_until = now + 1500U; return; }
     unsigned pages = p->preset[t].sequence_pages;
     groove_sequence_length_set(t, pages ? pages * 16U : 64U);
     hlv_preset[t] = (uint8_t)i;
@@ -559,7 +559,7 @@ static void hlv_menu_controls(uint32_t pressed, uint32_t key_down, uint32_t now,
         if (!ok || !release_keys()) return;
         hlv_menu_confirm = 0;
         int r = groove_project_new();
-        notice = r ? "NEW PROJECT FAILED" : "NEW PROJECT"; notice_until = now + 2000U;
+        notice = r ? "FAILED" : "NEW PROJECT"; notice_until = now + 2000U;
         if (!r) { preset_loaded = 0; memset(hlv_preset, 0xff, sizeof hlv_preset); memset(hlv_based, 0, sizeof hlv_based); }
         page = music_page = HLV;
         return;
@@ -788,8 +788,6 @@ static void hlv_draw(const struct groove_view v[8])
         if (!(paint_rendering && (paint_top >= 176 || paint_top + PAINT_ROWS <= 30)) && sig != cache->hlv[HLV_C_ROW]) {
             cache->hlv[HLV_C_ROW] = sig;
             paint_fill(0, 31, 240, 145, BACK);
-            hlv_icon(6, 34, track, TEXT, PANEL);
-            text(24, 38, hlv_tags[track], 1, mc, BACK);
             for (unsigned r = 0; r < 11; ++r) {
                 unsigned y = 52 + r * 11;
                 if (r == hlv_row) paint_fill(34, y, 6, 10, mc);

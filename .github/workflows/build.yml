@@ -43,6 +43,18 @@ jobs:
           Write-Host '--- HYPNOTIC MIKE / screen symbols ---'
           $all | Select-String 'hlv|boot_draw|screen|paint|draw|text|glyph|font' | Select-Object -Last 80 | ForEach-Object { Write-Host $_ }
 
+      - name: App size and heap report
+        if: always()
+        shell: pwsh
+        run: |
+          $nm = Join-Path $env:FM1_PI32_TOOLCHAIN 'bin\llvm-nm.exe'
+          $map = 'build\dx7\sdk.map'
+          if (Test-Path $map) { Select-String -Path $map -Pattern '_MALLOC_SIZE|_HEAP_BEGIN|_HEAP_END' | ForEach-Object { Write-Host $_.Line.Trim() } }
+          Get-ChildItem 'build\dx7\obj' -Filter '*.obj' -ErrorAction SilentlyContinue | Where-Object { $_.Name -match 'app' } | ForEach-Object {
+            Write-Host "--- $($_.Name)"
+            & $nm --print-size --size-sort --radix=d $_.FullName | Where-Object { $_ -match '^\S+ \S+ [TtRrDd] ' } | Select-Object -Last 25 | ForEach-Object { Write-Host $_ }
+          }
+
       - uses: actions/upload-artifact@v4
         with:
           name: 'HYPNOTIC-MIKE'

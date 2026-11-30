@@ -752,6 +752,9 @@ static int session_settings_load(unsigned before_project)
     struct session_settings c;
     if (!r) r = fm1_flash_read(address + offsetof(struct tuning_sector,session),&c,sizeof c);
     if (r || !session_settings_valid(&c)) return r;
+    /* HYPNOTIC MIKE plays all eight layers: an OFF role left by another
+     * FM-1 app (TIMER TOM switches tracks 5-8 off) comes back as NORMAL. */
+    for (unsigned t=0;t<8;++t) if (c.role[t]==GROOVE_TRACK_OFF) c.role[t]=GROOVE_TRACK_NORMAL;
     for (unsigned t=0;t<8;++t) {
         /* Off must release resources before loading the project. Play is
          * initialized afterwards so its starting timbre comes from that slot. */

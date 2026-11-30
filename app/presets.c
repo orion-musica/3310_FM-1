@@ -5,21 +5,18 @@
 #include "fm_patch.h"
 #include <string.h>
 
-/* HYPNOTIC MIKE layers, one per track:
+/* HYPNOTIC MIKE layers, one per track: four dark hypnotic, four tribal.
  *   1 DARK MATTER    DX7 drone pad      2 SUB ENGINE     808 kick and low tom
  *   3 METAL PULSE    808 metal          4 RHYTHMIC GHOST 808 rims and ticks
- *   5 ACID MACHINE   303 acid line      6 HYPNOTIC LOOP  DX7 plucks and bells
- *   7 INDUSTRIAL GHOST plucked metal    8 SIGNAL ERROR   808 noise and glitches
- * The FM-1 engine runs two DX7 tracks next to 808, 303 and pluck tracks (the
- * mix the original layers used); eight DX7 tracks leave the last four silent.
+ *   5 CONGA CIRCLE   808 congas         6 RITUAL TOMS    808 toms and rolls
+ *   7 SHAKER DUST    808 maracas        8 WOOD SPIRIT    DX7 log drum, kalimba
  * A preset is an 8-byte sound and a 5-byte loop. For DX7 the sound is an
  * M-VAVE factory voice and the ADSR overlay (attack, decay, sustain, release,
  * editable on the ENV page). For 808 it names two kit parts (A and B) with
- * their tune and decay and a shared drive and distortion; for 303 and pluck
- * it holds the engine parameters. */
+ * their tune and decay and a shared drive and distortion. */
 enum { COUNT = 10 };
 static const char names[HYP_LAYERS][17] = {"DARK MATTER", "SUB ENGINE", "METAL PULSE", "RHYTHMIC GHOST",
-                                            "ACID MACHINE", "HYPNOTIC LOOP", "INDUSTRIAL GHOST", "SIGNAL ERROR"};
+                                            "CONGA CIRCLE", "RITUAL TOMS", "SHAKER DUST", "WOOD SPIRIT"};
 unsigned hyp_count(unsigned layer) { return layer < HYP_LAYERS ? COUNT : 0; }
 const char *hyp_name(unsigned layer) { return layer < HYP_LAYERS ? names[layer] : "---"; }
 
@@ -27,9 +24,9 @@ const char *hyp_name(unsigned layer) { return layer < HYP_LAYERS ? names[layer] 
  * gate (0 is half a step, 15 a whole step). */
 static const uint8_t layers[HYP_LAYERS][5] = {
     {GROOVE_DX7, 57, 74, 10 | 2 << 4, 15},    {GROOVE_808, 0, 112, 0, 0},
-    {GROOVE_808, 0, 92, 3 | 3 << 4, 0},       {GROOVE_808, 0, 96, 1 | 1 << 4, 0},
-    {GROOVE_303, 33, 44, 1 | 3 << 4, 7},      {GROOVE_DX7, 57, 84, 4 | 5 << 4, 6},
-    {GROOVE_PLUCK, 45, 127, 8 | 4 << 4, 15},   {GROOVE_808, 0, 88, 2 | 6 << 4, 0}};
+    {GROOVE_808, 0, 72, 3 | 3 << 4, 0},       {GROOVE_808, 0, 96, 1 | 1 << 4, 0},
+    {GROOVE_808, 0, 100, 2 | 1 << 4, 0},       {GROOVE_808, 0, 80, 3 | 2 << 4, 0},
+    {GROOVE_808, 0, 84, 1 | 1 << 4, 0},        {GROOVE_DX7, 57, 92, 4 | 4 << 4, 4}};
 /* 808 parts, the variant flag (clave, maracas, conga) and, per part, where
  * its tune, decay and drive sit (distortion follows drive). */
 enum { BD, SD, LT, MT, HT, RS, CP, CB, CY, OH, CH, KIT, SET = 99, V = 16 };
@@ -39,101 +36,102 @@ static const uint8_t slots[11][3] = {{3, 2, 5}, {3, 4, 5}, {1, 2, 4}, {1, 2, 4},
 
 struct recipe { uint8_t v[8], mask[2], notes[2], loop; };
 /* Loop: hit mask over the first 16 steps of a `period`-step cycle, four
- * note offsets rotating per hit (15 rests), and a layer flag: DARK MATTER
- * chord (0 single, 1 fifth, 2 octave), SUB ENGINE kick over quiet bass,
- * RHYTHMIC GHOST ghost notes, ACID MACHINE and INDUSTRIAL GHOST tie. */
+ * note offsets rotating per hit (15 rests; for 808 odd picks part B), and a
+ * layer flag: DARK MATTER chord (0 single, 1 fifth, 2 octave), SUB ENGINE
+ * kick over quiet toms, on the other drum layers ghost notes on the off
+ * sixteenths. */
 #define NT(a, b, c, d) (a) | (b) << 4, (c) | (d) << 4
 #define L(mask, notes, period, flag) {(mask) & 255, (mask) >> 8}, {notes}, ((period) & 63) | (flag) << 6
 enum { X = 15 };
 static const struct recipe bank[HYP_LAYERS][COUNT] = {
-    { /* DARK MATTER: DX7 pads, strings, voices and gongs; slow ADSR overlay. */
-     {{3, 90, 80, 90, 90}, L(1, NT(0, X, X, 1), 16, 0)},
-     {{7, 100, 70, 85, 95}, L(1, NT(0, 8, 0, 8), 32, 0)},
-     {{11, 80, 90, 95, 100}, L(1, NT(0, 0, 0, 0), 64, 1)},
-     {{99, 100, 60, 80, 90}, L(1, NT(0, X, 3, X), 16, 2)},
-     {{104, 90, 100, 70, 100}, L(1, NT(0, 6, 0, 6), 32, 0)},
-     {{66, 100, 80, 100, 85}, L(1, NT(0, X, X, X), 64, 1)},
-     {{124, 85, 70, 90, 100}, L(1, NT(0, X, 1, X), 16, 0)},
-     {{19, 95, 90, 80, 90}, L(1, NT(0, 10, 0, 8), 16, 0)},
-     {{111, 100, 100, 75, 100}, L(1, NT(0, 5, 0, 5), 32, 2)},
-     {{127, 90, 80, 95, 95}, L(1, NT(0, X, X, 13), 16, 0)}},
-    { /* SUB ENGINE: 808 kick with a long low decay; B is a low tom for rolling off-beats */
-     {{BD, LT, 60, 100, 30, 90, 0, 0}, L(0x1111, NT(0, 0, 0, 0), 16, 0)},
-     {{BD, LT, 52, 118, 28, 100, 20, 2}, L(0x1111, NT(0, 0, 0, 0), 16, 0)},
-     {{BD, LT, 64, 90, 34, 96, 0, 0}, L(0x5555, NT(0, 1, 0, 1), 16, 1)},
-     {{BD, LT, 48, 122, 30, 90, 40, 0}, L(0x1111, NT(0, 0, 0, 0), 16, 0)},
-     {{BD, LT, 58, 104, 26, 110, 10, 1}, L(0xffff, NT(0, 1, 1, 1), 16, 1)},
-     {{BD, LT, 66, 80, 32, 80, 60, 5}, L(0x1111, NT(0, 0, 0, 0), 16, 0)},
-     {{BD, LT, 56, 110, 30, 96, 0, 0}, L(0x1191, NT(0, 0, 0, 0), 16, 0)},
-     {{BD, LT, 50, 96, 24, 120, 30, 2}, L(0x1111, NT(0, 0, 0, 0), 16, 0)},
-     {{BD, LT, 62, 112, 36, 90, 0, 0}, L(0x5555, NT(0, 1, 0, 1), 16, 1)},
-     {{BD, LT, 54, 100, 28, 100, 50, 6}, L(0x1111, NT(0, 0, 0, 0), 16, 0)}},
-    { /* METAL PULSE: 808 cowbell, cymbal, clave and toms, tuned and folded */
-     {{CB, CY, 40, 50, 70, 40, 30, 5}, L(0x0404, NT(0, 0, 0, 1), 16, 0)},
-     {{CB, RS | V, 64, 62, 90, 30, 0, 0}, L(0x4444, NT(0, 1, 0, 0), 16, 0)},
-     {{CB, CY, 30, 80, 50, 60, 60, 4}, L(1, NT(0, 1, 0, 0), 3, 0)},
-     {{CY, CB, 90, 30, 20, 90, 80, 5}, L(0x0808, NT(0, 1, 0, 0), 16, 0)},
-     {{HT, CB, 100, 40, 50, 50, 40, 3}, L(0x2424, NT(0, 1, 1, 0), 16, 0)},
-     {{CB, CY, 80, 40, 30, 30, 100, 6}, L(1, NT(0, 0, 1, 0), 5, 0)},
-     {{CB, OH, 50, 70, 60, 40, 20, 1}, L(0x0420, NT(0, 1, 0, 1), 16, 0)},
-     {{RS | V, CB, 30, 60, 70, 40, 70, 5}, L(5, NT(0, 1, 1, 0), 7, 0)},
-     {{CB, CY, 20, 100, 90, 50, 50, 4}, L(0x8888, NT(0, 0, 1, 0), 16, 0)},
-     {{CY, HT, 40, 60, 110, 30, 90, 2}, L(5, NT(1, 0, 1, 1), 6, 0)}},
-    { /* RHYTHMIC GHOST: rims, claves, hats and maracas with ghost notes */
-     {{CH, RS, 70, 30, 64, 30, 0, 0}, L(0xffff, NT(0, 0, 0, 1), 16, 1)},
-     {{RS, CH, 64, 40, 80, 20, 0, 0}, L(0x4a95, NT(0, 1, 1, 0), 16, 1)},
-     {{RS | V, CH, 50, 30, 60, 40, 0, 0}, L(0x249, NT(0, 1, 0, 0), 12, 0)},
-     {{CP | V, RS, 64, 30, 90, 20, 20, 6}, L(0x1249, NT(0, 0, 0, 1), 16, 0)},
-     {{CH, RS | V, 90, 20, 70, 40, 0, 0}, L(0x5ab5, NT(0, 0, 1, 0), 16, 1)},
-     {{RS, CH, 40, 50, 100, 20, 30, 1}, L(0x125, NT(0, 1, 1, 0), 10, 0)},
-     {{CH, CP | V, 64, 40, 64, 40, 0, 0}, L(0xeeee, NT(0, 0, 1, 0), 16, 1)},
-     {{RS | V, RS, 90, 20, 40, 40, 0, 0}, L(0x15, NT(0, 1, 0, 0), 7, 0)},
-     {{CH, RS, 50, 60, 64, 30, 40, 4}, L(0x4949, NT(0, 0, 1, 0), 16, 1)},
-     {{CP | V, CH, 80, 30, 70, 30, 0, 0}, L(0xdddd, NT(1, 0, 1, 1), 16, 1)}},
-    { /* ACID MACHINE: 303: cutoff, reso, env mod, decay, accent, wave, drive, drive type */
-     {{40, 90, 70, 40, 90, 0, 20, 1}, L(0x6db6, NT(0, 0, 12, 3), 16, 0)},
-     {{30, 100, 90, 30, 100, 0, 0, 0}, L(0xffff, NT(0, 12, 0, 10), 16, 0)},
-     {{50, 80, 60, 50, 80, 1, 20, 2}, L(0x5ad6, NT(0, 3, 0, 7), 16, 0)},
-     {{35, 110, 80, 35, 110, 0, 60, 1}, L(3, NT(0, 12, 1, 0), 3, 0)},
-     {{45, 95, 75, 45, 70, 1, 0, 0}, L(0x7777, NT(0, 0, 13, 10), 16, 0)},
-     {{25, 120, 100, 25, 120, 0, 40, 2}, L(0x5b, NT(0, 3, 7, 12), 7, 0)},
-     {{55, 70, 50, 60, 60, 0, 30, 1}, L(0xadad, NT(0, 1, 0, 12), 16, 0)},
-     {{38, 105, 85, 40, 100, 1, 20, 2}, L(0xeeee, NT(0, 0, 10, 12), 16, 1)},
-     {{42, 90, 65, 30, 90, 0, 0, 0}, L(0xd, NT(12, 0, 7, 0), 5, 0)},
-     {{33, 115, 95, 45, 115, 1, 70, 1}, L(0x9696, NT(0, 5, 0, 3), 16, 0)}},
-    { /* HYPNOTIC LOOP: DX7 bells and plucks; short ADSR overlay. */
-     {{112, 0, 40, 20, 20}, L(1, NT(0, 12, 0, 12), 3, 0)},
-     {{117, 0, 30, 25, 15}, L(0x4924, NT(0, 3, 0, 3), 16, 0)},
-     {{100, 1, 50, 30, 25}, L(5, NT(0, 7, 0, 10), 5, 0)},
-     {{105, 0, 25, 10, 10}, L(0x2222, NT(0, 0, 3, 0), 16, 0)},
-     {{118, 0, 45, 20, 20}, L(0x13, NT(0, 12, 7, X), 7, 0)},
-     {{120, 2, 60, 35, 30}, L(0x0909, NT(0, 10, 0, 7), 16, 0)},
-     {{113, 0, 35, 15, 15}, L(2, NT(12, 0, 3, 0), 3, 0)},
-     {{101, 1, 55, 40, 30}, L(0x5555, NT(0, 0, 0, 1), 16, 0)},
-     {{98, 0, 20, 10, 10}, L(9, NT(0, 7, 0, 12), 6, 0)},
-     {{116, 0, 50, 25, 25}, L(0x1212, NT(0, 3, 7, 3), 16, 0)}},
-    { /* INDUSTRIAL GHOST: plucked metal: decay, brightness, tune (24 = 0), release */
-     {{120, 40, 24, 100}, L(1, NT(0, 1, 6, 0), 23, 0)},
-     {{100, 70, 23, 90}, L(0x11, NT(0, 0, 6, 0), 37, 0)},
-     {{127, 30, 25, 127}, L(1, NT(0, 6, 0, 13), 29, 0)},
-     {{90, 90, 12, 70}, L(9, NT(0, 1, 0, 0), 41, 0)},
-     {{115, 55, 31, 110}, L(1, NT(0, 12, 6, 0), 19, 0)},
-     {{127, 20, 24, 120}, L(0x101, NT(0, 1, 0, 6), 31, 0)},
-     {{80, 100, 18, 60}, L(3, NT(0, 0, 1, 1), 47, 0)},
-     {{110, 45, 30, 100}, L(1, NT(0, 6, 0, 1), 27, 0)},
-     {{95, 80, 17, 90}, L(0x15, NT(0, 0, 0, 13), 43, 0)},
-     {{125, 35, 24, 127}, L(1, NT(0, 13, 0, 6), 33, 0)}},
-    { /* SIGNAL ERROR: 808 noise parts at extreme tunings through heavy distortion */
-     {{CP, CH, 127, 10, 0, 20, 127, 6}, L(0x0820, NT(0, 1, 0, 0), 16, 0)},
-     {{RS, SD, 127, 5, 20, 30, 110, 5}, L(0x2104, NT(0, 0, 1, 0), 16, 0)},
-     {{CH, CB, 0, 30, 127, 10, 127, 3}, L(1, NT(0, 1, 1, 0), 7, 0)},
-     {{SD, CP, 127, 20, 10, 10, 100, 6}, L(0x4010, NT(0, 0, 0, 1), 16, 0)},
-     {{CB, RS, 127, 5, 0, 40, 127, 5}, L(5, NT(1, 0, 1, 0), 11, 0)},
-     {{CP | V, CH, 127, 8, 127, 8, 90, 6}, L(0x0a00, NT(0, 1, 0, 0), 16, 0)},
-     {{HT, CP, 127, 15, 0, 20, 120, 4}, L(9, NT(0, 1, 0, 1), 13, 0)},
-     {{RS, CH, 0, 10, 127, 5, 127, 6}, L(0x8202, NT(0, 0, 1, 0), 16, 0)},
-     {{SD, CB, 0, 40, 127, 10, 110, 5}, L(1, NT(0, 1, 0, 1), 5, 0)},
-     {{CH, RS | V, 10, 10, 127, 15, 127, 3}, L(0x1040, NT(0, 0, 0, 1), 16, 0)}}};
+    { /* DARK MATTER: DX7 voices, chants and gongs; slow ADSR overlay. */
+     {{67, 90, 80, 90, 90}, L(1, NT(0, X, X, 1), 16, 0)},
+     {{91, 100, 70, 85, 95}, L(1, NT(0, 8, 0, 8), 32, 0)},
+     {{71, 80, 90, 95, 100}, L(1, NT(0, 0, 0, 0), 64, 1)},
+     {{75, 100, 60, 80, 90}, L(1, NT(0, X, 3, X), 16, 2)},
+     {{101, 90, 100, 70, 100}, L(1, NT(0, 6, 0, 6), 32, 0)},
+     {{79, 100, 80, 100, 85}, L(1, NT(0, X, X, X), 64, 1)},
+     {{95, 85, 70, 90, 100}, L(1, NT(0, X, 1, X), 16, 0)},
+     {{83, 95, 90, 80, 90}, L(1, NT(0, 10, 0, 8), 16, 0)},
+     {{124, 100, 100, 75, 100}, L(1, NT(0, 5, 0, 5), 32, 2)},
+     {{87, 90, 80, 95, 95}, L(1, NT(0, X, X, 13), 16, 0)}},
+    { /* SUB ENGINE: deep round 808 kick; B is a low conga or tom tumbling between the beats */
+     {{BD, LT | V, 58, 105, 40, 70, 0, 0}, L(0x1111, NT(0, 0, 0, 0), 16, 0)},
+     {{BD, LT | V, 54, 115, 36, 80, 10, 0}, L(0x5555, NT(0, 1, 0, 1), 16, 1)},
+     {{BD, LT, 60, 100, 30, 95, 0, 0}, L(0x1191, NT(0, 0, 0, 1), 16, 1)},
+     {{BD, LT | V, 50, 120, 44, 60, 20, 2}, L(0x1111, NT(0, 0, 0, 0), 16, 0)},
+     {{BD, MT | V, 56, 108, 50, 55, 0, 0}, L(0x9999, NT(0, 1, 0, 1), 16, 1)},
+     {{BD, LT, 62, 96, 28, 110, 30, 1}, L(0x1111, NT(0, 0, 0, 0), 16, 0)},
+     {{BD, LT | V, 52, 112, 38, 75, 0, 0}, L(0x1515, NT(0, 0, 1, 0), 16, 1)},
+     {{BD, LT, 48, 124, 26, 120, 40, 2}, L(0x1111, NT(0, 0, 0, 0), 16, 0)},
+     {{BD, MT | V, 58, 102, 46, 60, 0, 0}, L(0x3333, NT(0, 1, 0, 1), 16, 1)},
+     {{BD, LT | V, 64, 90, 40, 70, 10, 1}, L(0x1111, NT(0, 0, 0, 0), 16, 0)}},
+    { /* METAL PULSE: 808 cowbells as agogo, bells and claves: 12/8 bell, son and rumba clave, tresillo */
+     {{CB, HT, 70, 50, 100, 40, 20, 5}, L(0xab5, NT(0, 0, 1, 0), 12, 0)},
+     {{CB, RS | V, 80, 45, 90, 30, 0, 0}, L(0x1449, NT(0, 1, 0, 0), 16, 0)},
+     {{CB, HT, 60, 60, 110, 35, 40, 4}, L(0x49, NT(0, 1, 0, 1), 8, 0)},
+     {{CB, CY, 75, 40, 60, 40, 30, 5}, L(0x4444, NT(0, 0, 0, 1), 16, 0)},
+     {{HT, CB, 105, 40, 64, 55, 50, 5}, L(0x925, NT(0, 1, 1, 0), 12, 0)},
+     {{CB, RS | V, 90, 35, 70, 40, 0, 0}, L(0x1489, NT(0, 1, 0, 1), 16, 0)},
+     {{CB, HT, 55, 70, 95, 40, 60, 6}, L(0x2d, NT(0, 1, 0, 0), 6, 0)},
+     {{CB, CY, 65, 50, 30, 30, 20, 4}, L(0x2424, NT(0, 0, 1, 0), 16, 0)},
+     {{CB, HT, 72, 45, 100, 35, 30, 5}, L(5, NT(0, 1, 1, 0), 3, 0)},
+     {{CB, RS | V, 50, 80, 80, 30, 70, 5}, L(0x6db, NT(0, 0, 1, 0), 12, 0)}},
+    { /* RHYTHMIC GHOST: claves and rims (son and rumba clave, 12/8 bell), hats, ghost notes */
+     {{RS | V, RS, 80, 25, 60, 30, 0, 0}, L(0x1449, NT(0, 0, 0, 0), 16, 0)},
+     {{RS | V, CH, 76, 30, 70, 20, 0, 0}, L(0x1489, NT(0, 1, 0, 0), 16, 1)},
+     {{RS, CH, 64, 35, 80, 20, 0, 0}, L(0xab5, NT(0, 1, 1, 0), 12, 1)},
+     {{CH, RS | V, 70, 25, 84, 25, 0, 0}, L(0xffff, NT(0, 0, 0, 1), 16, 1)},
+     {{RS | V, CP | V, 90, 20, 64, 35, 0, 0}, L(0x25, NT(0, 1, 0, 0), 6, 0)},
+     {{RS, RS | V, 50, 40, 90, 25, 20, 1}, L(0x4a95, NT(0, 1, 1, 0), 16, 1)},
+     {{CH, CP | V, 80, 20, 60, 40, 0, 0}, L(0xeeee, NT(0, 0, 1, 0), 16, 1)},
+     {{RS | V, CH, 70, 30, 64, 25, 0, 0}, L(5, NT(0, 1, 0, 1), 5, 0)},
+     {{RS, CH, 58, 40, 76, 20, 30, 4}, L(0x5ab5, NT(0, 0, 1, 0), 16, 1)},
+     {{RS | V, RS, 84, 25, 44, 40, 0, 0}, L(0x15, NT(0, 1, 0, 0), 7, 0)}},
+    { /* CONGA CIRCLE: 808 congas (low, mid, high), 12/8 and polymeter figures */
+     {{MT | V, HT | V, 60, 60, 70, 50, 0, 0}, L(0x9249, NT(0, 1, 1, 0), 16, 1)},
+     {{LT | V, HT | V, 55, 70, 75, 45, 0, 0}, L(0x5b5b, NT(0, 0, 1, 1), 16, 1)},
+     {{MT | V, HT | V, 62, 55, 80, 40, 10, 1}, L(0x925, NT(0, 1, 0, 1), 12, 0)},
+     {{LT | V, MT | V, 50, 80, 64, 60, 0, 0}, L(0x2d, NT(1, 0, 0, 1), 6, 0)},
+     {{MT | V, HT | V, 58, 65, 72, 55, 0, 0}, L(0xa96a, NT(0, 1, 1, 0), 16, 1)},
+     {{HT | V, MT | V, 76, 45, 60, 60, 0, 0}, L(3, NT(0, 1, 1, 1), 3, 0)},
+     {{LT | V, HT | V, 52, 75, 78, 50, 20, 2}, L(0x6d6d, NT(1, 0, 1, 0), 16, 1)},
+     {{MT | V, LT | V, 64, 60, 48, 85, 0, 0}, L(0xb6d, NT(0, 0, 1, 1), 12, 0)},
+     {{HT | V, LT | V, 70, 50, 54, 70, 0, 0}, L(0x4925, NT(0, 1, 0, 0), 16, 1)},
+     {{MT | V, HT | V, 60, 70, 84, 40, 30, 1}, L(0x15, NT(0, 1, 1, 0), 5, 0)}},
+    { /* RITUAL TOMS: 808 toms, deep and driven, triplets and rolls */
+     {{LT, MT, 30, 90, 45, 80, 20, 0}, L(0x2222, NT(0, 1, 0, 1), 16, 0)},
+     {{LT, HT, 25, 100, 50, 70, 0, 0}, L(0x249, NT(0, 0, 1, 0), 12, 0)},
+     {{LT, MT, 35, 110, 40, 90, 40, 2}, L(0x0c0c, NT(0, 1, 1, 0), 16, 0)},
+     {{MT, LT, 42, 85, 28, 105, 10, 0}, L(9, NT(0, 1, 0, 1), 6, 0)},
+     {{LT, HT, 32, 95, 55, 75, 30, 1}, L(0x8a8a, NT(1, 0, 0, 1), 16, 1)},
+     {{LT, MT, 28, 100, 44, 85, 0, 0}, L(1, NT(0, 1, 1, 0), 3, 0)},
+     {{HT, LT, 52, 70, 30, 110, 50, 2}, L(0xf000, NT(1, 1, 0, 0), 16, 0)},
+     {{LT, MT, 36, 95, 48, 80, 20, 0}, L(0x2424, NT(0, 1, 0, 1), 16, 1)},
+     {{MT, HT, 40, 90, 56, 70, 0, 0}, L(9, NT(0, 1, 1, 0), 7, 0)},
+     {{LT, HT, 26, 120, 50, 80, 60, 3}, L(0x4848, NT(0, 0, 1, 1), 16, 0)}},
+    { /* SHAKER DUST: maracas, hats and claves, sixteenths with ghosts */
+     {{CP | V, CH, 64, 40, 70, 25, 0, 0}, L(0xffff, NT(0, 0, 0, 0), 16, 1)},
+     {{CP | V, CH, 70, 30, 60, 30, 0, 0}, L(0xeeee, NT(0, 0, 0, 1), 16, 1)},
+     {{CH, CP | V, 80, 20, 60, 50, 0, 0}, L(0xfff, NT(0, 1, 1, 1), 12, 1)},
+     {{CP | V, RS | V, 64, 35, 90, 20, 0, 0}, L(0x5555, NT(0, 0, 0, 1), 16, 0)},
+     {{CP | V, CH, 50, 50, 80, 20, 10, 3}, L(0xbbbb, NT(0, 0, 1, 0), 16, 1)},
+     {{CH, CP | V, 64, 30, 64, 30, 0, 0}, L(0x3f, NT(0, 1, 0, 0), 6, 1)},
+     {{CP | V, OH, 70, 35, 60, 40, 0, 0}, L(0xffff, NT(0, 0, 0, 1), 16, 1)},
+     {{CP | V, CH, 60, 45, 50, 30, 0, 0}, L(0x7777, NT(0, 1, 0, 0), 16, 1)},
+     {{RS | V, CP | V, 80, 25, 64, 40, 0, 0}, L(3, NT(1, 0, 0, 0), 3, 0)},
+     {{CP | V, CH, 75, 30, 85, 20, 20, 1}, L(0xdddd, NT(0, 0, 1, 0), 16, 1)}},
+    { /* WOOD SPIRIT: DX7 log drum, kalimba, conga, timbali, block; A minor pentatonic */
+     {{105, 0, 40, 15, 15}, L(1, NT(0, 7, 3, X), 3, 0)},
+     {{117, 0, 50, 20, 20}, L(0x4924, NT(0, 3, 7, 10), 16, 0)},
+     {{120, 0, 30, 10, 10}, L(9, NT(0, 0, 7, 5), 6, 0)},
+     {{122, 0, 45, 15, 15}, L(0x2222, NT(0, 12, 7, 0), 16, 0)},
+     {{125, 0, 35, 10, 15}, L(5, NT(0, 3, 0, 10), 5, 0)},
+     {{126, 0, 40, 15, 15}, L(0x0909, NT(7, 0, 3, 0), 16, 0)},
+     {{98, 0, 25, 10, 10}, L(0x249, NT(0, 5, 7, 3), 12, 0)},
+     {{113, 0, 50, 20, 20}, L(0x1212, NT(0, 3, 5, 7), 16, 0)},
+     {{118, 0, 55, 25, 25}, L(0x13, NT(0, 10, 7, X), 7, 0)},
+     {{102, 0, 40, 15, 15}, L(0xa4a4, NT(0, 0, 12, 0), 16, 0)}}};
 
 /* Deterministic 0..31 from a step position: same preset, same variation. */
 static unsigned noise(unsigned x)
@@ -183,7 +181,7 @@ void hyp_build(unsigned layer, unsigned index, struct groove_preset *p, struct g
     unsigned type = k[0], kit = type == GROOVE_808;
     unsigned mask = h->mask[0] | h->mask[1] << 8U, notes = h->notes[0] | h->notes[1] << 8U;
     unsigned flag = h->loop >> 6, period = h->loop & 63U, hit = 0;
-    unsigned alt = (layer == 1 || layer == 3) && flag, tie = !layer || (layer == 4 && flag);
+    unsigned alt = layer && flag, tie = !layer;
     unsigned cell = (layer ? 0U : chords[flag]) | k[4] << 5 | tie << 12;
     if (!period) period = 64;
     memset(p, 0, sizeof *p);
@@ -198,13 +196,7 @@ void hyp_build(unsigned layer, unsigned index, struct groove_preset *p, struct g
         p->controls.enabled = 1;
         memcpy(p->controls.envelope, h->v + 1, 4);
     }
-    else if (kit) drums(p, h->v);
-    else if (type == GROOVE_303) {
-        static const uint8_t tail[6] = {64, 110, 0, 0, 10, 7}; /* tune, volume, -, -, slide, accent decay */
-        memcpy(p->data, h->v, 6); memcpy(p->data + 6, tail, 6);
-        p->data[BASS303_DRIVE] = h->v[6]; p->data[BASS303_DRVTYPE] = h->v[7];
-        p->program = h->v[5]; /* the 303 program is its wave */
-    } else memcpy(p->data, h->v, 4);
+    else drums(p, h->v);
     p->data[209] = k[3];
     for (unsigned i = 0; i < 64; ++i) {
         unsigned at = i % period;
@@ -212,11 +204,11 @@ void hyp_build(unsigned layer, unsigned index, struct groove_preset *p, struct g
         unsigned n = (notes >> (4U * (hit++ & 3U))) & 15U, r = noise(i + 64U * index + 1024U * layer);
         if (n == X) continue;
         int v = (at ? (i & 3U) ? 84 : 100 : 112) + (int)(r & 15U) - 8;
-        if (alt) v -= layer == 3 ? (int)(i & 1U) * 40 : (i & 3U) ? 30 : -10; /* ghosts / kick over toms */
-        /* INDUSTRIAL GHOST and SIGNAL ERROR: some hits play 4/8..7/8 of the time. */
-        unsigned chance = layer >= 6 && r >= 22 ? 4U + (r & 3U) : 0U;
-        for (unsigned j = i, last = layer == 7 && r < 7 ? i + 1U + (r < 3) : i; j <= last && j < 64; ++j, v -= 28) {
-            /* SIGNAL ERROR ratchets: one or two quieter repeats; a later hit overwrites. */
+        if (alt) v -= layer != 1 ? (int)(i & 1U) * 40 : (i & 3U) ? 30 : -10; /* ghosts / kick over toms */
+        /* SHAKER DUST: some hits play 4/8..7/8 of the time, like a hand. */
+        unsigned chance = layer == 6 && r >= 22 ? 4U + (r & 3U) : 0U;
+        for (unsigned j = i, last = layer == 5 && r < 5 ? i + 1U + (r < 2) : i; j <= last && j < 64; ++j, v -= 28) {
+            /* RITUAL TOMS rolls: one or two quieter repeats; a later hit overwrites. */
             if (j > i && s[j].velocity) break;
             if (kit) {
                 s[j].drums = (uint16_t)(1U << (h->v[n & 1U] & 15U));
@@ -230,25 +222,25 @@ void hyp_build(unsigned layer, unsigned index, struct groove_preset *p, struct g
     if (memcmp(s, s + 16, 48 * sizeof *s)) p->sequence_pages = 0;
 }
 
-/* ---- Factory projects: sixteen unsettling hypnotic sets ----------------- */
-/* Each set has a tempo, a name from two words, and shifts DARK MATTER and
- * HYPNOTIC LOOP against the A minor floor: +1 is the Phrygian half step, +6
- * the tritone, -1 a sour leading tone. Layer presets follow a fixed walk, so
- * every set differs on every track. */
-enum { BLACK, PULSE, STATIC, NERVE, HOLLOW, CELL, DREAD, RUST, ALARM, GHOST, VOID, HUSH };
-static const char words[12][7] = {"BLACK", "PULSE", "STATIC", "NERVE", "HOLLOW", "CELL",
-                                   "DREAD", "RUST", "ALARM", "GHOST", "VOID", "HUSH"};
+/* ---- Factory projects: sixteen tribal hypnotic sets --------------------- */
+/* Each set has a tempo and swing, a name from two words, and shifts DARK
+ * MATTER and WOOD SPIRIT against the A minor floor: +1 is the Phrygian half
+ * step, +5 the fourth, -2 the flat seventh. Layer presets follow a fixed walk,
+ * so every set differs on every track. */
+enum { DRUM, TRIBE, SPIRIT, RITUAL, FIRE, TRANCE, EARTH, MOON, BONE, DUST, SMOKE, ROOT };
+static const char words[12][7] = {"DRUM", "TRIBE", "SPIRIT", "RITUAL", "FIRE", "TRANCE",
+                                   "EARTH", "MOON", "BONE", "DUST", "SMOKE", "ROOT"};
 struct set { uint8_t tempo, name, shift; }; /* tempo: bpm - 126 | swing / 2 << 4 */
 #define SHIFT(a, s) (uint8_t)(((a) & 15) | ((s) & 15) << 4)
 static const struct set sets[GROOVE_FACTORY_PROJECTS] = {
-    {6, BLACK << 4 | PULSE, SHIFT(1, 0)},   {42, STATIC << 4 | NERVE, SHIFT(0, 6)},
-    {2, HOLLOW << 4 | CELL, SHIFT(6, 1)},   {56, DREAD << 4 | PULSE, SHIFT(-1, 0)},
-    {12, RUST << 4 | ALARM, SHIFT(1, 1)},   {32, GHOST << 4 | STATIC, SHIFT(0, -1)},
-    {4, VOID << 4 | NERVE, SHIFT(6, 6)},    {49, HUSH << 4 | ALARM, SHIFT(1, 6)},
-    {9, BLACK << 4 | CELL, SHIFT(-1, 1)},   {37, HOLLOW << 4 | DREAD, SHIFT(6, 0)},
-    {11, RUST << 4 | GHOST, SHIFT(0, 1)},   {55, CELL << 4 | ALARM, SHIFT(1, -2)},
-    {3, STATIC << 4 | HUSH, SHIFT(-1, 6)},  {40, GHOST << 4 | PULSE, SHIFT(6, 1)},
-    {14, DREAD << 4 | VOID, SHIFT(1, 1)},   {50, HOLLOW << 4 | RUST, SHIFT(-1, -1)}};
+    {0x62, FIRE << 4 | DRUM, SHIFT(0, 0)},     {0x84, MOON << 4 | RITUAL, SHIFT(1, 0)},
+    {0x51, SPIRIT << 4 | DUST, SHIFT(0, 5)},   {0xa6, BONE << 4 | TRANCE, SHIFT(-2, 0)},
+    {0x73, EARTH << 4 | DRUM, SHIFT(0, -2)},   {0x45, SMOKE << 4 | TRIBE, SHIFT(5, 1)},
+    {0x92, ROOT << 4 | SPIRIT, SHIFT(1, 1)},   {0x67, DUST << 4 | TRANCE, SHIFT(0, 5)},
+    {0x83, RITUAL << 4 | FIRE, SHIFT(-2, -2)}, {0x54, TRIBE << 4 | MOON, SHIFT(5, 0)},
+    {0x71, DRUM << 4 | SPIRIT, SHIFT(0, 1)},   {0x96, BONE << 4 | RITUAL, SHIFT(1, 5)},
+    {0x62, SMOKE << 4 | MOON, SHIFT(-2, 0)},   {0xa8, EARTH << 4 | TRANCE, SHIFT(0, -2)},
+    {0x74, TRANCE << 4 | ROOT, SHIFT(5, 5)},   {0x85, FIRE << 4 | SMOKE, SHIFT(1, 0)}};
 const char *groove_factory_name(unsigned index)
 {
     static char name[13];
@@ -274,8 +266,8 @@ int groove_factory_build(unsigned index, struct groove_project *p)
     groove_project_arp_defaults(p);
     for (unsigned t = 0; t < GROOVE_TRACKS; ++t) {
         hyp_build(t, (index * (2U * t + 5U) + 3U * t) % COUNT, &p->preset[t], p->step[t]);
-        if (t != 0 && t != 5) continue;
-        /* Signed nibble: DARK MATTER low, HYPNOTIC LOOP high. */
+        if (t != 0 && t != 7) continue;
+        /* Signed nibble: DARK MATTER low, WOOD SPIRIT high. */
         int shift = (int)((set->shift >> (t ? 4U : 0U)) & 15U);
         if (shift > 7) shift -= 16;
         for (unsigned i = 0; i < 64; ++i)

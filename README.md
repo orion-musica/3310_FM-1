@@ -2,7 +2,7 @@
 
 # HYPNOTIC MIKE
 
-**Hypnotic techno firmware for the M-VAVE FM-1, styled after a two-tone phone screen.**
+**Tribal hypnotic techno firmware for the M-VAVE FM-1, styled after a two-tone phone screen.**
 
 [![build](https://github.com/orion-musica/3310_FM-1/actions/workflows/build.yml/badge.svg)](https://github.com/orion-musica/3310_FM-1/actions/workflows/build.yml)
 ![license](https://img.shields.io/badge/license-GPL--3.0%20%2B%20SDK%20exception-43523d)
@@ -47,7 +47,8 @@
 ## What is HYPNOTIC MIKE
 
 HYPNOTIC MIKE is a free, open-source firmware for the **M-VAVE FM-1** pocket FM synthesizer. It turns the FM-1
-into an eight-layer arranger for hypnotic, looping techno. Everything is drawn in two shades of
+into an eight-layer arranger for tribal hypnotic techno: deep kicks, bells, claves, congas, toms,
+shakers and wood over a dark drone. Everything is drawn in two shades of
 green on a pale LCD background, like the phone screens of the early 2000s.
 
 HYPNOTIC MIKE is built on **FM1 Open V14**, M-VAVE's open firmware. The sound engine and the sequencer are
@@ -73,32 +74,35 @@ No phone maker's logo or name is used anywhere.
 
 **Eight layers, each with its own presets**
 
-The tracks are eight FM layers of a dark hypnotic and industrial techno track. **PRESETS** loads the
-next preset of the selected layer: a DX7 voice and a pattern made for that job, all in A minor.
-Sixteen factory sets (SAVE → 3 LOAD TEMPLATE) load all eight at once.
+The tracks are the eight layers of a tribal hypnotic techno track. **PRESETS** loads the next preset
+of the selected layer: a sound and a pattern made for that job, all in A minor, many of them in 12/8
+bell and clave figures or odd cycles that drift against the bar. Sixteen factory sets (SAVE → 3 LOAD
+TEMPLATE) load all eight at once.
 
-**Sixteen unsettling factory sets.** All FM: sub kicks, metal, acid, machine hum and glitches, and in
-every set the DARK MATTER drone and the HYPNOTIC LOOP line pulled against the A minor floor: a half step up (Phrygian), a tritone
-away or a sour step down, at 126 to 140 BPM. BLACK PULSE, STATIC NERVE, HOLLOW CELL, DREAD PULSE,
-RUST ALARM, GHOST STATIC, VOID NERVE, HUSH ALARM, BLACK CELL, HOLLOW DREAD, RUST GHOST, CELL ALARM,
-STATIC HUSH, GHOST PULSE, DREAD VOID and HOLLOW RUST.
+**Sixteen tribal hypnotic factory sets** at 126 to 136 BPM, most with some swing, the DARK MATTER drone
+and the WOOD SPIRIT line pulled against the A minor floor (a Phrygian half step, a fourth or a flat
+seventh): FIRE DRUM, MOON RITUAL, SPIRIT DUST, BONE TRANCE, EARTH DRUM, SMOKE TRIBE, ROOT SPIRIT,
+DUST TRANCE, RITUAL FIRE, TRIBE MOON, DRUM SPIRIT, BONE RITUAL, SMOKE MOON, EARTH TRANCE, TRANCE ROOT
+and FIRE SMOKE.
 
 | Layer | Engine | Presets | What it plays |
 |---|---|:---:|---|
-| 1 DARK MATTER | DX7 | 10 | Pads, strings, voices and gongs under a slow ADSR overlay; one long note (or a fifth) per bar or two |
-| 2 SUB ENGINE | 808 | 10 | Long low kick, four on the floor; some add a low tom on the off-beats |
-| 3 METAL PULSE | 808 | 10 | Cowbell, cymbal, clave and toms, tuned and folded, on off-beats and odd 3- to 9-step cycles |
-| 4 RHYTHMIC GHOST | 808 | 10 | Rims, claves, hats and maracas with ghost notes, in euclidean and 5- to 12-step patterns |
-| 5 ACID MACHINE | 303 | 10 | Resonant acid lines with accents, drive and ties |
-| 6 HYPNOTIC LOOP | DX7 | 10 | Bells and plucks under a short ADSR overlay, two to four notes, 16-step loops or odd cycles |
-| 7 INDUSTRIAL GHOST | Pluck | 10 | Plucked metal in long odd cycles (19 to 43 steps); some hits play only on a chance |
-| 8 SIGNAL ERROR | 808 | 10 | Noise parts at extreme tunings through heavy distortion, with seeded ratchets and chance steps |
+| 1 DARK MATTER | DX7 | 10 | Voices, chants and gongs under a slow ADSR overlay; one long note (or a fifth) per bar or two |
+| 2 SUB ENGINE | 808 | 10 | Deep round kick, four on the floor; some add a low conga or tom tumbling between the beats |
+| 3 METAL PULSE | 808 | 10 | Cowbells as agogo, bells and claves: 12/8 bell, son and rumba clave, tresillo |
+| 4 RHYTHMIC GHOST | 808 | 10 | Claves, rims and hats with ghost notes, clave and euclidean figures |
+| 5 CONGA CIRCLE | 808 | 10 | Low, mid and high congas in 12/8 and polymeter figures |
+| 6 RITUAL TOMS | 808 | 10 | Deep driven toms, triplets and rolls |
+| 7 SHAKER DUST | 808 | 10 | Maracas, hats and claves in sixteenths with ghosts; some hits play only on a chance, like a hand |
+| 8 WOOD SPIRIT | DX7 | 10 | Log drum, kalimba, timbali, block and bells on the A minor pentatonic |
 
-The FM-1 engine creates at most a few DX7 instruments at once: with eight DX7 layers the last four
-stayed silent and their ENV and EDIT knobs did nothing. The layers therefore use the same mix of
-engines as the original firmware (two DX7, four 808, one 303, one pluck). The two DX7 layers take an
-M-VAVE factory voice and the ADSR overlay, which the ENV page edits. ACID MACHINE, the 303 and HYPNOTIC
-LOOP play mono. Each track keeps its own MIDI channel (SEQ 8/8 TRACK ROLE).
+Two layers are DX7 (an M-VAVE factory voice under the ADSR overlay, which the ENV page edits) and six
+are 808 kits. All layers but DARK MATTER play mono. Each track keeps its own MIDI channel (SEQ 8/8
+TRACK ROLE).
+
+**All eight tracks on.** Other FM-1 apps can leave tracks switched off: TIMER TOM, for example, turns
+tracks 5 to 8 OFF in SEQ 8/8 TRACK ROLE, and that setting stays in the FM-1's memory. HYPNOTIC MIKE
+turns every OFF track back on at start-up. A track that still has no instrument shows `---` as its tag.
 
 **Five knob modes, picked with HOME + K1**
 
@@ -126,7 +130,7 @@ LOOP play mono. Each track keeps its own MIDI channel (SEQ 8/8 TRACK ROLE).
 **Lights**
 
 - While ARRANGE plays, the 27 key LEDs play SNAKE: a snake crawls one key per sixteenth and hunts a
-  blinking dot. Every SUB ENGINE hit inverts the keyboard, every SIGNAL ERROR hit moves the dot, each layer flashes its own
+  blinking dot. Every SUB ENGINE hit inverts the keyboard, every WOOD SPIRIT hit moves the dot, each layer flashes its own
   panel button on its hits, and the remaining buttons run a ring that turns round every bar.
 
 **Look**
@@ -134,7 +138,7 @@ LOOP play mono. Each track keeps its own MIDI channel (SEQ 8/8 TRACK ROLE).
 - Two-tone LCD palette: background `#c7f0d8`, pixels `#43523d`.
 - Boot screen with an antenna, signal and battery bars that fill up, a large **HYPNOTIC MIKE** and **MENU** at the
   bottom.
-- Eight layer symbols: sine wave, speaker, cymbal, drum pads, acid smiley, spiral, gear and lightning bolt.
+- Eight layer symbols: sine wave, speaker, bell, drum pads, conga, drum and sticks, maraca and wooden bars.
 
 ## Screens
 
@@ -152,12 +156,12 @@ Screens rendered from the real firmware code in the host simulator:
 |:---:|---|---|---|
 | 1 | DARK MATTER | Sine wave | the held drone |
 | 2 | SUB ENGINE | Speaker | the kick that moves the cone |
-| 3 | METAL PULSE | Cymbal | metal on a stand |
+| 3 | METAL PULSE | Bell | the agogo bell |
 | 4 | RHYTHMIC GHOST | Drum pads | small hits on a pad grid |
-| 5 | ACID MACHINE | Acid smiley | the acid house face |
-| 6 | HYPNOTIC LOOP | Spiral | the loop that pulls you in |
-| 7 | INDUSTRIAL GHOST | Gear | the machine |
-| 8 | SIGNAL ERROR | Lightning bolt | the glitch |
+| 5 | CONGA CIRCLE | Conga | the tall hand drum |
+| 6 | RITUAL TOMS | Drum and sticks | the toms |
+| 7 | SHAKER DUST | Maraca | the shaker |
+| 8 | WOOD SPIRIT | Wooden bars | log drum and kalimba |
 
 The symbol belongs to the track number, not to the sound: change the preset and the symbol stays.
 
@@ -331,7 +335,7 @@ $env:FM1_SOURCE_URL = 'https://github.com/orion-musica/3310_FM-1/archive/refs/he
 | Path | Contents |
 |---|---|
 | `app/hlv.inc` | **The ARRANGE module:** modes, parameters, USER editing, mutation, layer symbols, the mode slider, the SNAKE light show and drawing. |
-| `app/presets.c`, `app/hypno.h` | The eight hypnotic layers, their preset recipes and the sixteen factory sets. |
+| `app/presets.c`, `app/hypno.h` | The eight tribal hypnotic layers, their preset recipes and the sixteen factory sets. |
 | `app/audio_output.c` | Output stage with the live master effects (RUMBLE, CRUSH, LO/HI CUT). |
 | `app/screen.c` | FM1 Open's panel code with small hooks: the LCD palette, the ARRANGE page, the boot screen and button routing. |
 | `app/` (rest) | FM1 Open application code: audio, MIDI, projects, samples, presets. |
@@ -353,7 +357,7 @@ $env:FM1_SOURCE_URL = 'https://github.com/orion-musica/3310_FM-1/archive/refs/he
 - **Patterns.** HITS and ROTATE compute a Euclidean pattern from a snapshot of your own steps, so ORIG
   can always bring the original back. MUTATE runs when a track wraps from its last step to its first.
 - **Layer presets** are 13-byte recipes (an 8-byte sound: a DX7 factory voice and ADSR overlay, two 808
-  kit parts with tune, decay, drive and distortion, or 303 / pluck parameters; and a hit mask, four notes
+  kit parts with tune, decay, drive and distortion; and a hit mask, four notes
   and a cycle length) expanded into a normal project row, with seeded velocity, ratchets and chance steps, and
   applied to one track with the engine's own timbre API, so a preset change can be undone.
 - **Live effects** run in the audio interrupt from RAM in 32-bit integer arithmetic: two one-pole

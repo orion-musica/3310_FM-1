@@ -7,7 +7,7 @@
 [![build](https://github.com/orion-musica/3310_FM-1/actions/workflows/build.yml/badge.svg)](https://github.com/orion-musica/3310_FM-1/actions/workflows/build.yml)
 ![license](https://img.shields.io/badge/license-GPL--3.0%20%2B%20SDK%20exception-43523d)
 ![device](https://img.shields.io/badge/device-M--VAVE%20FM--1-43523d)
-![version](https://img.shields.io/badge/version-1.2-43523d)
+![version](https://img.shields.io/badge/version-1.3.1-43523d)
 ![status](https://img.shields.io/badge/status-tested%20on%20FM--1-43523d)
 
 [**Website & web installer**](https://orion-musica.github.io/3310_FM-1/) ·
@@ -24,12 +24,13 @@
 ---
 
 > [!NOTE]
-> **HYPNOTIC MIKE 1.2. Version 1.0.0 passed its tests on the M-VAVE FM-1 (FCC ID: 2ARCP-FM1).** As with any firmware update,
+> **HYPNOTIC MIKE 1.3.1. Version 1.0.0 passed its tests on the M-VAVE FM-1 (FCC ID: 2ARCP-FM1).** As with any firmware update,
 > back up your FM-1 before you install it. The web installer can always put the stock V15 back.
 
 ## Contents
 
 - [What is HYPNOTIC MIKE](#what-is-hypnotic-mike)
+- [Version 1.3.1](#version-131)
 - [Version 1.2](#version-12)
 - [Version 1.0.0](#version-100)
 - [Features](#features)
@@ -62,6 +63,16 @@ Everything FM1 Open can do keeps working.
 
 No phone maker's logo or name is used anywhere.
 
+## Version 1.3.1
+
+Changes since 1.2:
+
+- **ACCENT** on RHYTHM K1: louder quarter notes, softer steps in between, for the selected layer.
+- **TONE ONE** on SPACE K1: darker or brighter for the selected layer only.
+- **LO/HI CUT is now LO/HI ALL**, to tell it apart from TONE ONE: it still filters the whole mix.
+- **Smoother playhead:** the playing bar and step carry a small square instead of a frame, and only the
+  cells it moves between are redrawn, so the rows no longer drift apart while the music plays.
+
 ## Version 1.2
 
 Changes since 1.0.0:
@@ -72,12 +83,7 @@ Changes since 1.0.0:
   lights when the output is too hot.
 - **Editable modes:** the USER mode is gone. Hold EDIT in RHYTHM, GROOVE or SPACE to put any parameter on
   any knob. LIVE stays fixed.
-- **RHYTHM:** K1 is the new **ACCENT** (louder quarter notes, softer steps in between, per layer) and
-  K4 is CHANCE. MUTATE was removed to make room in the FM-1's program memory.
-- **SPACE:** K1 is the new **TONE ONE**: darker or brighter for the selected layer only.
-- **LO/HI CUT is now LO/HI ALL**, to tell it apart from TONE ONE: it still filters the whole mix.
-- **Smoother playhead:** the playing bar and step carry a small square instead of a frame, and only the
-  cells it moves between are redrawn, so the rows no longer drift apart while the music plays.
+- **RHYTHM:** K4 is now CHANCE. MUTATE was removed to make room in the FM-1's program memory.
 - **PIANO ROLL:** OCT− and OCT+ move the view an octave down or up.
 
 ## Version 1.0.0

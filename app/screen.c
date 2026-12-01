@@ -1149,13 +1149,28 @@ static __attribute__((noinline, cold, minsize)) void boot_tri(int cx, int y, int
         paint_fill((unsigned)(cx - span / 2), (unsigned)(y + r), (unsigned)span, 1, c);
     }
 }
+/* Mesh vertex: a 40 px grid, every other row shifted, jittered by a hash and
+ * wobbling 2 px over a 4-frame loop. */
+static int boot_vx(int i, int j, unsigned f, int axis)
+{
+    unsigned h = (unsigned)(i * 37 + j * 91 + axis * 53) * 2654435761U;
+    static const int8_t wob[4] = {-2, 0, 2, 0};
+    return (axis ? j * 40 - 20 : i * 40 - 20 + (j & 1) * 20) + (int)(h >> 28) - 8 + wob[(unsigned)(i + 2 * j + axis + (int)f) & 3U];
+}
+/* Triangle a,b,c scaled toward its centroid by n/6 (n = 6: the triangle itself). */
+static __attribute__((noinline, cold, minsize)) void boot_outline(const int *p, int n, uint16_t c)
+{
+    int gx = (p[0] + p[2] + p[4]) / 3, gy = (p[1] + p[3] + p[5]) / 3, q[6];
+    for (unsigned k = 0; k < 6; k += 2) { q[k] = gx + (p[k] - gx) * n / 6; q[k + 1] = gy + (p[k + 1] - gy) * n / 6; }
+    line(q[0], q[1], q[2], q[3], c); line(q[2], q[3], q[4], q[5], c); line(q[4], q[5], q[0], q[1], c);
+}
 static __attribute__((noinline, cold, minsize)) void boot_draw(void)
 {
     uint32_t t = frame_time - boot_started;
-    unsigned id = t < 800U ? t / 80U : t < 2600U ? 10U + ((t - 800U) / 240U & 1U) : 12U + (t - 2600U) / 80U;
+    unsigned id = t < 800U ? t / 80U : t < 2600U ? 10U + ((t - 800U) / 160U & 3U) : 14U + (t - 2600U) / 80U;
     if (cache->title_cache == id + 1U) return;
     cache->title_cache = id + 1U;
-    uint16_t ink = id < 13 ? TEXT : id == 13 ? DIM : id == 14 ? PANEL : BACK;
+    uint16_t ink = id < 15 ? TEXT : id == 15 ? DIM : id == 16 ? PANEL : BACK;
     paint_fill(0, 0, 240, 240, id ? BACK : TEXT); /* frame 0: inverted flash */
     if (id < 5) {
         for (unsigned k = 0; k < 16; ++k) {
@@ -1165,25 +1180,29 @@ static __attribute__((noinline, cold, minsize)) void boot_draw(void)
         }
         return;
     }
-    unsigned reach = id < 9 ? (id - 4U) * 26U : 240U; /* spreads from the middle row */
-    for (int row = 0; row < 10; ++row) {
-        int y = row * 26 - 10, mid = y - 107;
-        if ((unsigned)(mid < 0 ? -mid : mid) > reach) continue;
-        for (int col = 0; col < 16; ++col) {
-            int cx = col * 16, up = (col + row) & 1;
-            unsigned kind = ((unsigned)(col * 7 + row * 11 + col * row) + (id & 1U)) & 3U;
-            boot_tri(cx, y, 32, 26, up, 1, ink);
-            boot_tri(cx, y + 3, 24, 20, up, 1, BACK);
-            if (kind) boot_tri(cx, y + 8, 14, 12, up, kind, ink); /* solid, hatched or striped core */
-        }
-    }
+    unsigned f = id >= 10 && id < 14 ? id - 10U : 0, reach = id < 9 ? (id - 4U) * 30U : 240U;
+    for (int j = 0; j < 7; ++j)
+        for (int i = 0; i < 7; ++i)
+            for (int s2 = 0; s2 < 2; ++s2) {
+                int p[6] = {boot_vx(i + s2, j, f, 0), boot_vx(i + s2, j, f, 1), boot_vx(i, j + 1, f, 0), boot_vx(i, j + 1, f, 1),
+                            boot_vx(s2 ? i + 1 : i + 1, j + s2, f, 0), boot_vx(i + 1, j + s2, f, 1)};
+                int gy = (p[1] + p[3] + p[5]) / 3 - 120, gx = (p[0] + p[2] + p[4]) / 3;
+                if ((unsigned)(gy < 0 ? -gy : gy) > reach) continue; /* spreads from the middle */
+                unsigned kind = ((unsigned)(i * 5 + j * 3 + s2 * 7 + i * j)) % 5U;
+                boot_outline(p, 6, ink);
+                if (kind == 1) { boot_outline(p, 4, ink); boot_outline(p, 2, ink); }      /* nested */
+                else if (kind == 2) for (int n = 1; n < 4; ++n) boot_outline(p, n, ink); /* solid core */
+                else if (kind == 3) for (int n = 1; n < 6; ++n) /* hatch */
+                    line(p[0] + (p[4] - p[0]) * n / 6, p[1] + (p[5] - p[1]) * n / 6, p[2] + (p[4] - p[2]) * n / 6, p[3] + (p[5] - p[3]) * n / 6, ink);
+                else if (kind == 4) for (int n = -1; n < 2; ++n) paint_fill((unsigned)(gx + n * 5 - 1), (unsigned)(gy + 119), 3, 3, ink); /* dots */
+            }
     if (id < 9) return;
     unsigned s = id == 9 ? 4U : 3U; /* the name pops in one size bigger */
     paint_fill(120 - 26 * s, 120 - 14 * s, 52 * s, 28 * s, ink);
     frame(122 - 26 * s, 122 - 14 * s, 52 * s - 4, 28 * s - 4, BACK);
     text(120 - 18 * s, 120 - 11 * s, "TRIBAL", s, BACK, ink);
     text(120 - 12 * s, 122 - 2 * s, "MIKE", s, BACK, ink);
-    if (s == 3 && id < 13) text(66, 148, "1.3.2 ORION-MUSICA", 1, PANEL, ink);
+    if (s == 3 && id < 15) text(66, 148, "1.3.2 ORION-MUSICA", 1, PANEL, ink);
 }
 static void draw_page_body(const struct fm1_ble_status *ble)
 {

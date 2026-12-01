@@ -20,7 +20,7 @@
 
 enum { HLV_LIVE, HLV_RHYTHM, HLV_GROOVE, HLV_SPACE, HLV_MODES };
 enum {
-    HLV_P_HITS, HLV_P_ROTATE,
+    HLV_P_HITS, HLV_P_ROTATE, HLV_P_ACCENT,
     HLV_P_GATE, HLV_P_SWING, HLV_P_CHANCE,
     HLV_P_CUTOFF, HLV_P_TONE, HLV_P_PUNCH,
     HLV_P_THROW, HLV_P_REVERB, HLV_P_VOLUME,
@@ -35,16 +35,16 @@ enum { HLV_NOTE_MODE, HLV_NOTE_SAVED, HLV_NOTE_CANCEL, HLV_NOTE_USER_ONLY, HLV_N
 #define HLV_OFF 0x8531U
 
 static const char *const hlv_param_names[HLV_PARAMS] = {
-    "HITS", "ROTATE", "GATE", "SWING", "CHANCE",
+    "HITS", "ROTATE", "ACCENT", "GATE", "SWING", "CHANCE",
     "CUTOFF", "TONE ONE", "PUNCH", "THROW", "REVERB", "VOLUME", "RUMBLE", "CRUSH", "LO/HI ALL", "BPM"};
 static const char *const hlv_mode_names[HLV_MODES] = {"LIVE", "RHYTHM", "GROOVE", "SPACE"};
 /* HYPNOTIC MIKE: every mode uses the LCD ink; the mode chip names the mode. */
 static const uint16_t hlv_mode_colors[HLV_MODES] = {HLV_RED, HLV_RED, HLV_RED, HLV_RED};
-/* LIVE: master effects and tempo. RHYTHM and GROOVE keep the LO/HI ALL
+/* LIVE: master effects and tempo. GROOVE keeps the LO/HI ALL
  * filter on K1; EDIT-held remaps RHYTHM, GROOVE and SPACE (hlv_maps). */
 static const uint8_t hlv_factory_map[HLV_MODES][4] = {
     {HLV_P_RUMBLE, HLV_P_CRUSH, HLV_P_FILTER, HLV_P_BPM},
-    {HLV_P_FILTER, HLV_P_HITS, HLV_P_ROTATE, HLV_P_CHANCE},
+    {HLV_P_ACCENT, HLV_P_HITS, HLV_P_ROTATE, HLV_P_CHANCE},
     {HLV_P_FILTER, HLV_P_GATE, HLV_P_SWING, HLV_P_CHANCE},
     {HLV_P_TONE, HLV_P_CUTOFF, HLV_P_PUNCH, HLV_P_THROW}};
 /* LO/HI ALL one-pole coefficients (Q12) at 15 points: left of zero a low
@@ -75,7 +75,7 @@ static uint32_t hlv_seed;
 static struct groove_step hlv_base[GROOVE_TRACKS][GROOVE_STEPS];
 static struct groove_step hlv_out[GROOVE_STEPS], hlv_scratch[GROOVE_STEPS];
 static uint8_t hlv_based[GROOVE_TRACKS], hlv_lane[GROOVE_TRACKS];
-static uint8_t hlv_hits[GROOVE_TRACKS], hlv_rot[GROOVE_TRACKS];
+static uint8_t hlv_hits[GROOVE_TRACKS], hlv_rot[GROOVE_TRACKS], hlv_acc[GROOVE_TRACKS];
 /* DX7 carriers per algorithm, bit n = operator n+1. TONE ONE moves the others. */
 static const uint8_t hlv_carriers[32] = {5, 5, 9, 9, 21, 21, 5, 5, 5, 9, 9, 5, 5, 5, 5, 1, 1, 1, 25, 11, 27, 29, 27, 31, 31, 11, 11, 37, 23, 39, 31, 63};
 static int8_t hlv_cut[GROOVE_TRACKS], hlv_tone[GROOVE_TRACKS];
@@ -123,7 +123,7 @@ static unsigned hlv_is_hit(unsigned t, const struct groove_step *cell)
 }
 static unsigned hlv_neutral(unsigned t)
 {
-    return hlv_hits[t] == HLV_ORIG && !hlv_rot[t];
+    return hlv_hits[t] == HLV_ORIG && !hlv_rot[t] && !hlv_acc[t];
 }
 static void hlv_snapshot(unsigned t)
 {
@@ -177,6 +177,11 @@ static void hlv_generate(unsigned t)
         memcpy(hlv_scratch, hlv_out, sizeof hlv_scratch);
         for (unsigned s = 0; s < length; ++s) hlv_out[(s + hlv_rot[t]) % length] = hlv_scratch[s];
     }
+    /* ACCENT: louder on the quarter notes, softer in between, fixed to the grid. */
+    for (unsigned s = 0, a = hlv_acc[t]; a && s < length; ++s) {
+        int v = hlv_out[s].velocity;
+        if (v) hlv_out[s].velocity = (uint8_t)clamp(s % 4U ? v - v * (int)a / 12 : v + (int)a * 5, 1, 127);
+    }
 }
 static void hlv_set_hit(unsigned t, struct groove_step *cell, unsigned on)
 {
@@ -226,6 +231,11 @@ static void hlv_param_turn(unsigned p, int delta, uint32_t now)
         hlv_apply(t);
         break;
     }
+    case HLV_P_ACCENT:
+        hlv_rhythm_touch(t);
+        hlv_acc[t] = (uint8_t)clamp(hlv_acc[t] + step, 0, 8);
+        hlv_apply(t);
+        break;
     case HLV_P_ROTATE:
         hlv_rhythm_touch(t);
         hlv_rot[t] = (uint8_t)(((int)hlv_rot[t] + delta % (int)length + (int)length) % (int)length);
@@ -328,6 +338,7 @@ static void hlv_param_value(unsigned p, const struct groove_view *v, char out[12
         else value = hlv_hits[t];
         break;
     case HLV_P_ROTATE: value = hlv_rot[t]; break;
+    case HLV_P_ACCENT: value = hlv_acc[t]; if (!value) word = "OFF"; break;
     case HLV_P_GATE:
         if (groove_pad_count(t)) word = "--";
         else pct = hlv_gate[t] == 15 ? 100 : (hlv_gate[t] * 100 + 8) / 16;
@@ -371,7 +382,7 @@ static void hlv_param_value(unsigned p, const struct groove_view *v, char out[12
     if (word) { strcpy(out, word); return; }
     if (pct >= 0) { decimal(out, pct, 1); strcat(out, "%"); return; }
     out[0] = 0;
-    if (value > 0 && p != HLV_P_HITS && p != HLV_P_VOLUME && p != HLV_P_PUNCH && p != HLV_P_BPM) strcpy(out, "+");
+    if (value > 0 && p != HLV_P_HITS && p != HLV_P_ACCENT && p != HLV_P_VOLUME && p != HLV_P_PUNCH && p != HLV_P_BPM) strcpy(out, "+");
     decimal(out + strlen(out), value, 1);
 }
 
@@ -470,7 +481,7 @@ static void hlv_layer_preset(unsigned t, int delta, uint32_t now)
     unsigned pages = p->preset[t].sequence_pages;
     groove_sequence_length_set(t, pages ? pages * 16U : 64U);
     hlv_preset[t] = (uint8_t)i;
-    hlv_based[t] = 0; hlv_hits[t] = HLV_ORIG; hlv_rot[t] = 0; hlv_cut[t] = hlv_tone[t] = 0;
+    hlv_based[t] = 0; hlv_hits[t] = HLV_ORIG; hlv_rot[t] = hlv_acc[t] = 0; hlv_cut[t] = hlv_tone[t] = 0;
     hlv_chance[t] = hlv_gate[t] = 8;
     hlv_note(HLV_NOTE_PRESET, now);
 }

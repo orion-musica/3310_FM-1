@@ -1,4 +1,4 @@
-# Jak opublikować HYPNOTIC MIKE (GitHub + GitHub Pages)
+# Jak opublikować TRIBAL MIKE (GitHub + GitHub Pages)
 
 > **Najpierw lokalnie:** kliknij dwa razy `INSTALL-HYPNOTIC-MIKE.bat`. Zbuduje firmware,
 > uruchomi lokalny serwer i otworzy instalator w Chrome/Edge (`http://localhost:8766`).
@@ -17,9 +17,9 @@ Robisz to raz. Później każda nowa wersja to tylko kroki 4–6.
 
 Najprościej przez **GitHub Desktop** (desktop.github.com):
 1. File → **Add local repository** → wskaż folder
-   `C:\Music Files\M-Vave\Firmware\26 11 21 HYPNOTIC MIKE Firmware 01\fm1_open-main\HYPNOTIC MIKE`.
+   `C:\Music Files\M-Vave\Firmware\26 11 21 TRIBAL MIKE Firmware 01\fm1_open-main\TRIBAL MIKE`.
 2. Jeśli zapyta, kliknij **create a repository** w tym folderze.
-3. Wpisz opis zmian (np. „HYPNOTIC MIKE 0.1”), **Commit to main**, potem **Publish repository**
+3. Wpisz opis zmian (np. „TRIBAL MIKE 0.1”), **Commit to main**, potem **Publish repository**
    – wybierz konto i nazwę z kroku 1, odznacz „Keep this code private”.
 
 Plik `.gitignore` już pomija folder `build/` i klucze, więc nie wyślesz śmieci ani haseł.

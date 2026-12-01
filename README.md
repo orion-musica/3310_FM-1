@@ -1,42 +1,43 @@
 <div align="center">
 
-# HYPNOTIC MIKE
+# TRIBAL MIKE
 
 **Tribal hypnotic techno firmware for the M-VAVE FM-1, styled after a two-tone phone screen.**
 
 [![build](https://github.com/orion-musica/3310_FM-1/actions/workflows/build.yml/badge.svg)](https://github.com/orion-musica/3310_FM-1/actions/workflows/build.yml)
 ![license](https://img.shields.io/badge/license-GPL--3.0%20%2B%20SDK%20exception-43523d)
 ![device](https://img.shields.io/badge/device-M--VAVE%20FM--1-43523d)
-![version](https://img.shields.io/badge/version-1.3.1-43523d)
+![version](https://img.shields.io/badge/version-1.3.2-43523d)
 ![status](https://img.shields.io/badge/status-tested%20on%20FM--1-43523d)
 
 [**Website & web installer**](https://orion-musica.github.io/3310_FM-1/) ·
 [Install](#installation) ·
-[Manual](#using-hypnotic-mike) ·
+[Manual](#using-tribal-mike) ·
 [Build](#building-from-source) ·
 [Design](#design-concepts) ·
 [License](#license)
 
-<img src="docs/assets/rhythm.png" width="360" alt="HYPNOTIC MIKE ARRANGE page in RHYTHM mode: eight tracks, each with a techno symbol and sixteen bar cells">
+<img src="docs/assets/rhythm.png" width="360" alt="TRIBAL MIKE ARRANGE page in RHYTHM mode: eight tracks, each with a techno symbol and sixteen bar cells">
 
 </div>
 
 ---
 
 > [!NOTE]
-> **HYPNOTIC MIKE 1.3.1. Version 1.0.0 passed its tests on the M-VAVE FM-1 (FCC ID: 2ARCP-FM1).** As with any firmware update,
+> **TRIBAL MIKE 1.3.2. Version 1.0.0 passed its tests on the M-VAVE FM-1 (FCC ID: 2ARCP-FM1).** As with any firmware update,
 > back up your FM-1 before you install it. The web installer can always put the stock V15 back.
 
 ## Contents
 
-- [What is HYPNOTIC MIKE](#what-is-hypnotic-mike)
+- [What is TRIBAL MIKE](#what-is-tribal-mike)
+- [Version 1.3.2](#version-132)
 - [Version 1.3.1](#version-131)
 - [Version 1.2](#version-12)
 - [Version 1.0.0](#version-100)
 - [Features](#features)
 - [Screens](#screens)
 - [Installation](#installation)
-- [Using HYPNOTIC MIKE](#using-hypnotic-mike)
+- [Using TRIBAL MIKE](#using-tribal-mike)
 - [Parameter reference](#parameter-reference)
 - [What is not (yet) possible](#what-is-not-yet-possible)
 - [Building from source](#building-from-source)
@@ -48,20 +49,26 @@
 - [Credits](#credits)
 - [License](#license)
 
-## What is HYPNOTIC MIKE
+## What is TRIBAL MIKE
 
-HYPNOTIC MIKE is a free, open-source firmware for the **M-VAVE FM-1** pocket FM synthesizer. It turns the FM-1
+TRIBAL MIKE is a free, open-source firmware for the **M-VAVE FM-1** pocket FM synthesizer. It turns the FM-1
 into an eight-layer arranger for tribal hypnotic techno: deep kicks, tribal percussion, glitches,
 acid, shakers and wood over dark drones. Everything is drawn in two shades of
 green on a pale LCD background, like the phone screens of the early 2000s.
 
-HYPNOTIC MIKE is built on **FM1 Open V14**, M-VAVE's open firmware. The sound engine and the sequencer are
-M-VAVE's own, so timing and sound are exactly as on FM1 Open. HYPNOTIC MIKE adds a new **ARRANGE** page with
+TRIBAL MIKE is built on **FM1 Open V14**, M-VAVE's open firmware. The sound engine and the sequencer are
+M-VAVE's own, so timing and sound are exactly as on FM1 Open. TRIBAL MIKE adds a new **ARRANGE** page with
 four knob modes, eight hypnotic-techno layers with their own presets, live master effects, a new look,
 a PIANO ROLL for every layer, a symbol for every layer, a CPU load bar and a SNAKE light show on the keys.
 Everything FM1 Open can do keeps working.
 
 No phone maker's logo or name is used anywhere.
+
+## Version 1.3.2
+
+- **New name: TRIBAL MIKE** (formerly HYPNOTIC MIKE). The download files keep their old names
+  (`HYPNOTIC-MIKE.fwsc`, `INSTALL-HYPNOTIC-MIKE.bat`) so existing links keep working.
+- The boot screen shows the new name and the version.
 
 ## Version 1.3.1
 
@@ -148,7 +155,7 @@ the whole kit (the loop uses two parts, which sit louder), on a DX7 layer they p
 TRACK ROLE).
 
 **All eight tracks on.** Other FM-1 apps can leave tracks switched off: TIMER TOM, for example, turns
-tracks 5 to 8 OFF in SEQ 8/8 TRACK ROLE, and that setting stays in the FM-1's memory. HYPNOTIC MIKE
+tracks 5 to 8 OFF in SEQ 8/8 TRACK ROLE, and that setting stays in the FM-1's memory. TRIBAL MIKE
 turns every OFF track back on at start-up.
 
 **Four knob modes, picked with HOME + K1**
@@ -185,7 +192,7 @@ turns every OFF track back on at start-up.
 **Look**
 
 - Two-tone LCD palette: background `#c7f0d8`, pixels `#43523d`.
-- Boot screen with a large **HYPNOTIC MIKE**.
+- Boot screen with a large **TRIBAL MIKE**.
 - Eight layer symbols: sine wave, speaker, drum and sticks, lightning bolt, acid smiley, spiral, maraca and wooden bars.
 - **Meters under the header:** the green bar is the CPU load (red from 80 %). The yellow bar under it is
   the output level after the MASTER knob; its last part is red and lights when the output gets too hot.
@@ -255,7 +262,7 @@ The symbol belongs to the track number, not to the sound: change the preset and 
    This only reconnects; nothing is written yet. Coming from FM1 Open? Skip this step.
 4. Tick the backup confirmation, click **Force flash** (or **Install**) and accept the warning. Do not
    unplug or switch off while it writes.
-5. Wait for the sample check to finish. The FM-1 restarts into the HYPNOTIC MIKE boot screen.
+5. Wait for the sample check to finish. The FM-1 restarts into the TRIBAL MIKE boot screen.
 
 Each build also comes as a single offline HTML installer (`flasher.html`) and as a bare firmware
 package (`HYPNOTIC-MIKE.fwsc`) with its SHA-256 checksum. You find them in the
@@ -264,10 +271,10 @@ package (`HYPNOTIC-MIKE.fwsc`) with its SHA-256 checksum. You find them in the
 ### Going back to stock
 
 Open the installer and click **Restore original V15**. It installs the original firmware and restores
-all 128 factory voices across the four banks. HYPNOTIC MIKE projects and samples do not work on stock firmware,
+all 128 factory voices across the four banks. TRIBAL MIKE projects and samples do not work on stock firmware,
 so export them first.
 
-## Using HYPNOTIC MIKE
+## Using TRIBAL MIKE
 
 The FM-1 starts on the ARRANGE page. **SEQ** switches between ARRANGE and FM1 Open's own step editor.
 **HOME** brings you back to ARRANGE from any page; on ARRANGE, holding it and turning K1 opens the
@@ -340,12 +347,12 @@ When a parameter does not apply to the selected track, a short notice explains w
 
 ## What is not (yet) possible
 
-HYPNOTIC MIKE works within FM1 Open's closed sequencer. That sets a few limits:
+TRIBAL MIKE works within FM1 Open's closed sequencer. That sets a few limits:
 
 - **Track length** is 16, 32, 48 or 64 steps. Free lengths from 1 to 128 would need a new sequencer.
 - **Ratchets and nudge** are not available, so GROOVE uses GATE and SWING instead.
 - **The FM-1's program memory is full.** FM1 Open alone leaves only a few hundred bytes free. To make room
-  for ARRANGE, HYPNOTIC MIKE drops FM1 Open's old overview page (ARRANGE replaces it) and its Bluetooth settings
+  for ARRANGE, TRIBAL MIKE drops FM1 Open's old overview page (ARRANGE replaces it) and its Bluetooth settings
   page, uses shorter help texts and stores the original DX7 factory bank with a tighter, lossless
   encoding. Bluetooth MIDI itself still works with its saved settings.
 - **HITS, ROTATE, the preset numbers, the live effects and the edited knob maps live in memory.** They
@@ -356,12 +363,12 @@ HYPNOTIC MIKE works within FM1 Open's closed sequencer. That sets a few limits:
 
 ### In the cloud (recommended)
 
-Every push to `main` builds HYPNOTIC MIKE on GitHub's own Windows machines. The workflow is
+Every push to `main` builds TRIBAL MIKE on GitHub's own Windows machines. The workflow is
 [`.github/workflows/build.yml`](.github/workflows/build.yml). It:
 
 1. downloads JieLi's Windows toolchain 2.5.3 and unpacks or installs it;
 2. builds the firmware, the web installer and the website with `tools/Make-Site.ps1`;
-3. uploads the firmware, the installer and `SHA256SUMS.txt` as the **HYPNOTIC MIKE** artifact;
+3. uploads the firmware, the installer and `SHA256SUMS.txt` as the **TRIBAL MIKE** artifact;
 4. publishes `docs/` to GitHub Pages, with an installer that is ready to use.
 
 To run it by hand: **Actions → build → Run workflow**. For the website, set
@@ -441,7 +448,7 @@ $env:FM1_SOURCE_URL = 'https://github.com/orion-musica/3310_FM-1/archive/refs/he
 
 ## Design concepts
 
-`docs/design/` holds a concept image for every screen of the full HYPNOTIC MIKE interface. They show
+`docs/design/` holds a concept image for every screen of the full TRIBAL MIKE interface. They show
 where the project is heading. **Only the boot screen and the ARRANGE pages (images 01 and 03–08) are
 in the firmware today.** The other screens use FM1 Open's own pages for now.
 
@@ -486,17 +493,17 @@ with a cloud build before opening the pull request.
 
 ## Credits
 
-- **HYPNOTIC MIKE:** BULØKE. The code was written together with Claude.
+- **TRIBAL MIKE:** BULØKE. The code was written together with Claude.
 - **FM1 Open:** M-VAVE (珠海笙科智能科技有限公司), the base firmware, SDK and web installer.
 - **Third-party components** (Open303, DaisySP, stmlib, MSFA / Dexed, emu2149, SEA codec, jl-misctools
   and others): see [THIRD_PARTY.md](THIRD_PARTY.md).
 
 ## License
 
-HYPNOTIC MIKE's application code is licensed under **GPL-3.0-only with the FM1 SDK linking exception**, like
+TRIBAL MIKE's application code is licensed under **GPL-3.0-only with the FM1 SDK linking exception**, like
 FM1 Open; see [LICENSE.md](LICENSE.md). The engine in `sdk/lib/libfm1_engine.a` is M-VAVE's binary SDK
 under its own terms, and the boot and recovery resources are Apache-2.0; see
 [THIRD_PARTY.md](THIRD_PARTY.md). If you share a firmware built from this code, share its source too.
 
-HYPNOTIC MIKE is a community project. It is not affiliated with or endorsed by M-VAVE or any phone maker.
+TRIBAL MIKE is a community project. It is not affiliated with or endorsed by M-VAVE or any phone maker.
 Installing custom firmware is at your own risk.

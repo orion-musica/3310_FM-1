@@ -1137,14 +1137,50 @@ static void (*const ble_keep[])(void) = {
     (void (*)(void))fm1_bluetooth_configure, (void (*)(void))fm1_bluetooth_get_status};
 static void (*const *volatile ble_keep_ref)(void);
 #endif
+/* TRIBAL MIKE boot: tribal teeth bands, totems and the name. */
+static __attribute__((noinline, cold, minsize)) void boot_teeth(unsigned y, unsigned shift, unsigned up)
+{
+    for (int x = (int)(shift % 16U) - 16; x < 240; x += 16) {
+        for (unsigned r = 0; r < 8; ++r) {
+            int w = (int)(up ? 2 * r + 2 : 16 - 2 * r), l = x + (16 - w) / 2;
+            if (l < 0) { w += l; l = 0; }
+            if (w > 0) paint_fill((unsigned)l, y + r, (unsigned)w, 1, TEXT);
+        }
+        if (x >= 0) paint_fill((unsigned)x + 7, up ? y - 5 : y + 11, 2, 2, TEXT); /* dot row */
+    }
+}
+static __attribute__((noinline, cold, minsize)) void boot_diamond(unsigned cx, unsigned y, uint16_t c)
+{
+    for (unsigned r = 0; r < 6; ++r) { /* hollow diamond, 12 high */
+        paint_fill(cx - r, y + r, 2 * r + 2, 1, c); paint_fill(cx - r, y + 11 - r, 2 * r + 2, 1, c);
+    }
+    paint_fill(cx - 1, y + 4, 4, 4, BACK);
+}
 static __attribute__((noinline, cold, minsize)) void boot_draw(void)
 {
-    /* HYPNOTIC MIKE boot: the name, no animation (its Flash went to PIANO ROLL). */
-    if (cache->title_cache != 0) {
-        cache->title_cache = 0;
-        text(48, 94, "HYPNOTIC", 3, TEXT, BACK);
-        text(84, 122, "MIKE", 3, TEXT, BACK);
+#ifndef BOOT
+#define BOOT 2
+#endif
+    unsigned phase = BOOT == 1 ? 0 : boot_phase;
+    if (cache->title_cache == phase + 1U) return;
+    cache->title_cache = phase + 1U;
+    paint_fill(0, 0, 240, 240, BACK);
+    unsigned shift = BOOT == 3 ? phase * 4U : 0;
+    paint_fill(0, 26, 240, 3, TEXT); boot_teeth(30, shift, 0);
+    paint_fill(0, 211, 240, 3, TEXT); boot_teeth(203, 256U - shift, 1);
+    for (unsigned k = 0; k < 6; ++k) { /* totems; in C they light one by one */
+        uint16_t c = BOOT != 3 || k <= phase ? TEXT : DIM;
+        boot_diamond(17, 60 + k * 20, c); boot_diamond(222, 60 + k * 20, c);
     }
+#if BOOT == 2
+    if (phase) { /* drum hit: a square wave around the name */
+        unsigned d = phase * 5U;
+        frame(60 - d, 86 - d / 2, 120 + 2 * d, 80 + d, phase & 1U ? TEXT : DIM);
+    }
+#endif
+    text(66, 94, "TRIBAL", 3, TEXT, BACK);
+    text(84, 122, "MIKE", 3, TEXT, BACK);
+    text(105, 152, "1.3.2", 1, DIM, BACK);
 }
 static void draw_page_body(const struct fm1_ble_status *ble)
 {

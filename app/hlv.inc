@@ -40,13 +40,13 @@ static const char *const hlv_param_names[HLV_PARAMS] = {
 static const char *const hlv_mode_names[HLV_MODES] = {"LIVE", "RHYTHM", "GROOVE", "SPACE"};
 /* HYPNOTIC MIKE: every mode uses the LCD ink; the mode chip names the mode. */
 static const uint16_t hlv_mode_colors[HLV_MODES] = {HLV_RED, HLV_RED, HLV_RED, HLV_RED};
-/* LIVE: master effects and tempo. GROOVE and SPACE keep the LO/HI ALL
+/* LIVE: master effects and tempo. RHYTHM and GROOVE keep the LO/HI ALL
  * filter on K1; EDIT-held remaps RHYTHM, GROOVE and SPACE (hlv_maps). */
 static const uint8_t hlv_factory_map[HLV_MODES][4] = {
     {HLV_P_RUMBLE, HLV_P_CRUSH, HLV_P_FILTER, HLV_P_BPM},
-    {HLV_P_TONE, HLV_P_HITS, HLV_P_ROTATE, HLV_P_CHANCE},
+    {HLV_P_FILTER, HLV_P_HITS, HLV_P_ROTATE, HLV_P_CHANCE},
     {HLV_P_FILTER, HLV_P_GATE, HLV_P_SWING, HLV_P_CHANCE},
-    {HLV_P_FILTER, HLV_P_CUTOFF, HLV_P_PUNCH, HLV_P_THROW}};
+    {HLV_P_TONE, HLV_P_CUTOFF, HLV_P_PUNCH, HLV_P_THROW}};
 /* LO/HI ALL one-pole coefficients (Q12) at 15 points: left of zero a low
  * cut from 25 Hz to 1.6 kHz, right of zero a high cut from 16 kHz to 200 Hz. */
 static const uint16_t hlv_cut_table[2][15] = {

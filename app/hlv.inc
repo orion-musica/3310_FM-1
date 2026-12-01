@@ -619,7 +619,7 @@ static void hlv_menu_draw(void)
         paint_fill(13, 147, 98, 34, TEXT);
         text(44, 156, "YES", 2, BACK, TEXT);
         text(164, 156, "NO", 2, TEXT, BACK);
-        text(6, 224, "KEY1/SAVE YES  KEY2/HOME NO", 1, DIM, BACK);
+        text(6, 224, "KEY1 YES  KEY2 NO", 1, DIM, BACK);
         return;
     }
     static const char *const items[4] = {"SAVE PROJECT", "LOAD SAVED", "LOAD TEMPLATE", "NEW PROJECT"};

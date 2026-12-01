@@ -660,7 +660,7 @@ static __attribute__((noinline, cold, minsize)) void fm_draw(const uint8_t patch
         } else if (page == FM_EDIT &&
                    (fm_group == 1 || fm_group == 2 || fm_group == 6 || fm_group == 7)) {
             unsigned offset = op == 6 ? 126 : (5 - op) * 21;
-            text(8, 80, "RATE / LEVEL PREVIEW", 1, DIM, BACK);
+            text(8, 80, "RATE/LEVEL", 1, DIM, BACK);
             text(8, 94, "HIGH RATE = FAST", 1, DIM, BACK);
             if (op == 6)
                 paint_fill(20, 134, 201, 1, PANEL);
@@ -911,7 +911,7 @@ static __attribute__((noinline)) void name_draw(void)
         text(8, 40, "DX7 PATCH NAME", 1, TEXT, BACK);
         text(8, 120, "SEL CURSOR", 1, TEXT, BACK);
         text(8, 145, "SAVED IN PROJECT", 1, DIM, BACK);
-        text(8, 171, "WEB IMPORT / EXPORT .SYX", 1, DIM, BACK);
+        text(8, 171, "WEB .SYX", 1, DIM, BACK);
         text(8, 225, "HOME EXIT  EDIT SOUND", 1, DIM, BACK);
     }
     paint_fill(8, 76, 120, 19, BACK);
@@ -1059,15 +1059,15 @@ static __attribute__((noinline)) void edit_page_draw(unsigned visible)
     paint_fill(0, 32, 240, 208, BACK);
     memset(cache->foot_cache, 0xff, sizeof cache->foot_cache);
     if (visible == SOURCE) {
-        text(8, 42, "SELECT SOUND SOURCE", 1, TEXT, BACK);
+        text(8, 42, "SOUND SOURCE", 1, TEXT, BACK);
         text(8, 78, source_names[source_preview], 2, ACCENT, BACK);
         text(8, 120, "SAVE APPLY  HOME X", 1, TEXT, BACK);
         text(8, 148, "RESETS TIMBRE", 1, DIM, BACK);
         text(8, 165, "CLEARS STEPS", 1, AMBER, BACK);
-        text(8, 196, source_result ? "MEMORY FULL" : "UNDO IN HOLD SEQ MENU", 1, source_result ? AMBER : DIM, BACK);
+        text(8, 196, source_result ? "MEMORY FULL" : "UNDO: SEQ MENU", 1, source_result ? AMBER : DIM, BACK);
         text(8, 231, "ALGO PICK  SAVE OK", 1, DIM, BACK);
     } else if (visible == ACTIONS) {
-        if (action_confirm) text(8, 38, "REPLACE PATTERN DATA?", 1, AMBER, BACK);
+        if (action_confirm) text(8, 38, "REPLACE PATTERN?", 1, AMBER, BACK);
         else {
             text(8, 38, "T", 1, DIM, BACK); number(16, 38, track + 1, 1, 1, TEXT, BACK);
             text(36, 38, "STEP", 1, DIM, BACK); number(68, 38, cursor + 1, 2, 1, ACCENT, BACK);
@@ -1091,7 +1091,7 @@ static __attribute__((noinline)) void edit_page_draw(unsigned visible)
         text(8, 72, !groove_arp_enabled(track) ? "OFF" : groove_arp_setting(track, 5) ? "ON - LATCH" : "ON", 1, TEXT, BACK);
         text(8, 96, "SEL TRACK  K1-K4 ADJUST", 1, DIM, BACK);
         text(8, 118, "RATE = BPM", 1, DIM, BACK);
-        text(8, 140, arp_page ? "RELEASE KEYS" : groove_pad_count(track) ? "DRUMS: N/A" : "UP / DOWN / UP-DOWN / RANDOM", 1, DIM, BACK);
+        text(8, 140, arp_page ? "RELEASE KEYS" : groove_pad_count(track) ? "DRUMS: N/A" : "UP DOWN RANDOM", 1, DIM, BACK);
         text(8, 162, "SAVED IN PROJECT", 1, DIM, BACK);
         text(8, 180, arp_page ? "2/2  ALGO PAGE" : "1/2 NOTES  ALGO PAGE", 1, ACCENT, BACK);
         static const char *const rates[] = {"1/4", "1/8", "1/16", "1/32"};
@@ -1163,7 +1163,6 @@ static __attribute__((noinline, cold, minsize)) void boot_draw(void)
             paint_fill((unsigned)(120 + dx * (d - 18) / 64), (unsigned)(120 + dy * (d - 18) / 64), 2, 8, DIM); /* speed line */
             boot_tri(120 + dx * d / 64, 114 + dy * d / 64, 14 + (int)(k & 3U) * 4, 12, (int)(k & 1U), 1, id ? TEXT : BACK);
         }
-        frame(110 - id * 6U, 110 - id * 6U, 20 + id * 12U, 20 + id * 12U, id ? TEXT : BACK);
         return;
     }
     unsigned reach = id < 9 ? (id - 4U) * 26U : 240U; /* spreads from the middle row */
@@ -1770,7 +1769,7 @@ static int apply_controls(const struct fm1_controls *controls, uint32_t now,
     if ((controls->buttons & (BUTTON(HOME) | BUTTON(SAVE))) == (BUTTON(HOME) | BUTTON(SAVE)) &&
         (pressed & (BUTTON(HOME) | BUTTON(SAVE)))) {
         int r = groove_edit_undo();
-        notice = r ? "NO UNDO" : "UNDO / REDO APPLIED";
+        notice = r ? "NO UNDO" : "UNDO / REDO";
         notice_until = now + 2000U;
         page = music_page;
         goto controls_done;
@@ -2008,7 +2007,7 @@ static int apply_controls(const struct fm1_controls *controls, uint32_t now,
                 memset(key_note, 0xff, sizeof key_note); project_keys = 0; writing = 0; page = HLV;
             }
             notice = r == -3 ? "COPY FIRST"
-                : r == -2 ? "CHORD / LOCK TABLE FULL" : r ? "UNAVAILABLE"
+                : r == -2 ? "CHORD LIMIT" : r ? "UNAVAILABLE"
                 : operation == 2 ? "STEP COPIED"
                 : operation == 3 ? "PAGE COPIED"
                 : operation == 4 ? "TRACK COPIED"
@@ -2118,7 +2117,7 @@ static int apply_controls(const struct fm1_controls *controls, uint32_t now,
                         if (controls->encoders[2] || controls->encoders[3]) { blocked_keys |= controls->keys; if (!release_keys()) return 0; }
                         for (unsigned i=0;i<2;++i) if (controls->encoders[2+i]) {
                             int r=groove_settings_track(track,i,controls->encoders[2+i]);
-                            notice=r ? "TRACK SETTING FAILED" : "NOTES RELEASED";
+                            notice=r ? "SETTING FAILED" : "NOTES RELEASED";
                             notice_until=now+1500U;
                         }
                     } else if (seq_page >= 5) {

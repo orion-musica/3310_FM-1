@@ -160,7 +160,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .n12-cells{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px}
 .n12-cells i{height:14px;background:#b5e2c4}
 .n12-cells i.on{background:var(--ink)}
-.n12-cells i.ph{outline:2px solid var(--ink);outline-offset:-2px;background:var(--bg)}
+.n12-cells i{position:relative}.n12-cells i.ph::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2px 0 0 -2px;background:var(--ink)}.n12-cells i.on.ph::after{background:var(--bg)}
 .n12-row.muted .n12-cells i.on{background:#80a488}
 .n12-row.muted .tag{color:#80a488}
 .n12-row.muted{animation:n12mute .25s steps(2)}
@@ -291,7 +291,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="wrap">
     <h2>Menu</h2>
     <p class="sub">Screens from the real firmware, rendered by its own drawing code.</p>
-    <div class="gal"><figure><img src="assets/live.png?v=00bf2291" width="240" height="240" alt="2-1 LIVE screen" loading="lazy"><figcaption><b>2-1 LIVE</b><span>RUMBLE, CRUSH, LO/HI CUT and BPM on K1 to K4.</span></figcaption></figure><figure><img src="assets/rhythm.png?v=c0cbd0c9" width="240" height="240" alt="2-2 RHYTHM screen" loading="lazy"><figcaption><b>2-2 RHYTHM</b><span>Euclidean HITS, ROTATE and CHANCE.</span></figcaption></figure><figure><img src="assets/groove.png?v=a534b86d" width="240" height="240" alt="2-3 GROOVE screen" loading="lazy"><figcaption><b>2-3 GROOVE</b><span>GATE, SWING and CHANCE: the feel of the loop.</span></figcaption></figure><figure><img src="assets/space.png?v=cf2326da" width="240" height="240" alt="2-4 SPACE screen" loading="lazy"><figcaption><b>2-4 SPACE</b><span>CUTOFF, PUNCH and a dub delay THROW.</span></figcaption></figure><figure><img src="assets/map-edit.png?v=e7059e9c" width="240" height="240" alt="2-5 EDIT screen" loading="lazy"><figcaption><b>2-5 EDIT</b><span>Hold EDIT, turn a knob, release to keep your own map.</span></figcaption></figure><figure><img src="assets/solo.png?v=5870a314" width="240" height="240" alt="2-6 SOLO screen" loading="lazy"><figcaption><b>2-6 SOLO</b><span>Hold OCT− and OCT+: only the selected layer plays.</span></figcaption></figure><figure><img src="assets/boot.png?v=c789f600" width="240" height="240" alt="1-1 BOOT screen" loading="lazy"><figcaption><b>1-1 BOOT</b><span>Signal and battery bars fill while the engine starts.</span></figcaption></figure><figure><img src="assets/menu.png?v=7cce2e0c" width="240" height="240" alt="1-2 PROJECT screen" loading="lazy"><figcaption><b>1-2 PROJECT</b><span>SAVE opens the menu: save, load project, load preset, new.</span></figcaption></figure></div>
+    <div class="gal"><figure><img src="assets/live.png?v=5a9ed59e" width="240" height="240" alt="2-1 LIVE screen" loading="lazy"><figcaption><b>2-1 LIVE</b><span>RUMBLE, CRUSH, LO/HI CUT and BPM on K1 to K4.</span></figcaption></figure><figure><img src="assets/rhythm.png?v=4ec203e9" width="240" height="240" alt="2-2 RHYTHM screen" loading="lazy"><figcaption><b>2-2 RHYTHM</b><span>Euclidean HITS, ROTATE and CHANCE.</span></figcaption></figure><figure><img src="assets/groove.png?v=9bedc355" width="240" height="240" alt="2-3 GROOVE screen" loading="lazy"><figcaption><b>2-3 GROOVE</b><span>GATE, SWING and CHANCE: the feel of the loop.</span></figcaption></figure><figure><img src="assets/space.png?v=dfd3961c" width="240" height="240" alt="2-4 SPACE screen" loading="lazy"><figcaption><b>2-4 SPACE</b><span>CUTOFF, PUNCH and a dub delay THROW.</span></figcaption></figure><figure><img src="assets/map-edit.png?v=804c901f" width="240" height="240" alt="2-5 EDIT screen" loading="lazy"><figcaption><b>2-5 EDIT</b><span>Hold EDIT, turn a knob, release to keep your own map.</span></figcaption></figure><figure><img src="assets/solo.png?v=0288b6e8" width="240" height="240" alt="2-6 SOLO screen" loading="lazy"><figcaption><b>2-6 SOLO</b><span>OCT+ tap: only the selected layer plays.</span></figcaption></figure><figure><img src="assets/boot.png?v=c789f600" width="240" height="240" alt="1-1 BOOT screen" loading="lazy"><figcaption><b>1-1 BOOT</b><span>Signal and battery bars fill while the engine starts.</span></figcaption></figure><figure><img src="assets/menu.png?v=7cce2e0c" width="240" height="240" alt="1-2 PROJECT screen" loading="lazy"><figcaption><b>1-2 PROJECT</b><span>SAVE opens the menu: save, load project, load preset, new.</span></figcaption></figure></div>
   </div>
 </section>
 
@@ -308,16 +308,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="chapter" id="m-screen">
       <h3 class="ch">1 · The ARRANGE screen</h3>
       <div class="split">
-        <figure class="shot"><img src="assets/m-arrange.png?v=00bf2291" width="320" height="320" alt="ARRANGE screen in LIVE mode with eight layers" loading="lazy"><figcaption>ARRANGE in LIVE mode, all eight layers playing.</figcaption></figure>
+        <figure class="shot"><img src="assets/m-arrange.png?v=5a9ed59e" width="320" height="320" alt="ARRANGE screen in LIVE mode with eight layers" loading="lazy"><figcaption>ARRANGE in LIVE mode, all eight layers playing.</figcaption></figure>
         <ol class="callouts">
           <li><b>Header.</b> Mode name (inverted box), tempo in BPM, and a square that lights up whenever any track is loud.</li>
           <li><b>Layer symbol.</b> One per layer. It flips to inverse on every hit, so you can see which layers are firing.</li>
           <li><b>CPU load bar.</b> The line under the header fills from the left with the engine's load: green, red from 80 %.</li>
           <li><b>PIANO ROLL.</b> A short HOME tap swaps the overview for the selected layer's piano roll: 16 steps of the playing section by 11 rows (kit parts on 808 layers, semitones on DX7 layers). ALGORITHM moves the row marker, the 16 white keys switch steps on that row, SELECT changes the layer, HOME goes back.</li>
           <li><b>Layer tag.</b> <code>DRK</code>, <code>SUB</code>, <code>MTL</code>, <code>GHO</code>, <code>ACD</code>, <code>LOP</code>, <code>IND</code>, <code>ERR</code>. The selected layer has a bar on the left edge.</li>
-          <li><b>Bars.</b> 16 cells = 16 bars of 4 steps, grouped in 4 sections. Filled: the bar has notes. Light: empty bar. Outlined: the bar playing now. Thin frame: beyond the track's length.</li>
+          <li><b>Bars.</b> 16 cells = 16 bars of 4 steps, grouped in 4 sections. Filled: the bar has notes. Light: empty bar. A small square in the middle: the bar playing now. Thin frame: beyond the track's length.</li>
           <li><b>Right column.</b> Track length in steps. In GROOVE mode it shows the track's CHANCE instead.</li>
-          <li><b>Zoom strip.</b> The 16 steps of the section the selected track is playing, one cell per step. The playhead is outlined.</li>
+          <li><b>Zoom strip.</b> The 16 steps of the section the selected track is playing, one cell per step. The playing step carries a small square in its middle.</li>
           <li><b>Knob row.</b> K1 to K4: the four parameters of the mode, names and values.</li>
           <li><b>Hint line.</b> Short reminders and warnings, for example <code>NOT ON DX7</code>.</li>
         </ol>
@@ -337,9 +337,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         </tbody>
       </table>
       <div class="split two">
-        <figure class="shot"><img src="assets/m-mode.png?v=25907cc4" width="240" height="240" alt="Mode slider showing RHYTHM: LO/HI CUT HITS ROTATE CHANCE" loading="lazy"><figcaption>HOME held, K1 turned: the slider names the mode and its four knobs.</figcaption></figure>
-        <figure class="shot"><img src="assets/m-preset.png?v=e2d6dabf" width="240" height="240" alt="Preset pop-up showing SUB ENGINE 04" loading="lazy"><figcaption>PRESETS turned: layer and preset number.</figcaption></figure>
-        <figure class="shot"><img src="assets/m-roll.png?v=3da88e37" width="240" height="240" alt="PIANO ROLL of a percussion layer: 16 steps by 11 rows" loading="lazy"><figcaption>HOME tap: the PIANO ROLL of the selected layer.</figcaption></figure>
+        <figure class="shot"><img src="assets/m-mode.png?v=0ca429bb" width="240" height="240" alt="Mode slider showing RHYTHM: LO/HI CUT HITS ROTATE CHANCE" loading="lazy"><figcaption>HOME held, K1 turned: the slider names the mode and its four knobs.</figcaption></figure>
+        <figure class="shot"><img src="assets/m-preset.png?v=35c10822" width="240" height="240" alt="Preset pop-up showing SUB ENGINE 03" loading="lazy"><figcaption>PRESETS turned: layer and preset number.</figcaption></figure>
+        <figure class="shot"><img src="assets/m-roll.png?v=be0278fc" width="240" height="240" alt="PIANO ROLL of the ACID MACHINE layer: 16 steps by 11 rows, octave shown above the grid" loading="lazy"><figcaption>HOME tap: the PIANO ROLL of the selected layer.</figcaption></figure>
       </div>
     </div>
 
@@ -425,7 +425,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       </ul>
       <p class="note">The live effects act on the whole mix, are not saved and start OFF after power-on.</p>
       <div class="split">
-        <figure class="shot"><img src="assets/m-rhythm.png?v=b9fe2775" width="320" height="320" alt="RHYTHM mode: LO/HI CUT, HITS, ROTATE, CHANCE" loading="lazy"><figcaption>RHYTHM: LO/HI CUT, HITS, ROTATE and CHANCE.</figcaption></figure>
+        <figure class="shot"><img src="assets/m-rhythm.png?v=b9aec3cc" width="320" height="320" alt="RHYTHM mode: LO/HI CUT, HITS, ROTATE, CHANCE" loading="lazy"><figcaption>RHYTHM: LO/HI CUT, HITS, ROTATE and CHANCE.</figcaption></figure>
         <div>
           <h4>RHYTHM · pattern</h4>
           <ul class="tight">
@@ -437,7 +437,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         </div>
       </div>
       <div class="split">
-        <figure class="shot"><img src="assets/m-chance.png?v=a534b86d" width="320" height="320" alt="GROOVE mode with CHANCE values in the right column" loading="lazy"><figcaption>GROOVE: CHANCE per track in the right column.</figcaption></figure>
+        <figure class="shot"><img src="assets/m-chance.png?v=9bedc355" width="320" height="320" alt="GROOVE mode with CHANCE values in the right column" loading="lazy"><figcaption>GROOVE: CHANCE per track in the right column.</figcaption></figure>
         <div>
           <h4>GROOVE · feel</h4>
           <ul class="tight">
@@ -453,13 +453,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           </ul>
         </div>
       </div>
-      <figure class="shot inline"><img src="assets/m-space.png?v=cf2326da" width="240" height="240" alt="SPACE mode on the ARRANGE page" loading="lazy"><figcaption>SPACE: CUTOFF for the 303, PUNCH for DX7 envelopes, THROW for dub throws.</figcaption></figure>
+      <figure class="shot inline"><img src="assets/m-space.png?v=dfd3961c" width="240" height="240" alt="SPACE mode on the ARRANGE page" loading="lazy"><figcaption>SPACE: CUTOFF for the 303, PUNCH for DX7 envelopes, THROW for dub throws.</figcaption></figure>
     </div>
 
     <div class="chapter" id="m-user">
       <h3 class="ch">6 · Your own knob map</h3>
       <div class="split">
-        <figure class="shot"><img src="assets/m-map-edit.png?v=48b1580d" width="320" height="320" alt="EDIT held: changed knobs marked with stars" loading="lazy"><figcaption>EDIT held: changed knobs carry a <code>*</code>.</figcaption></figure>
+        <figure class="shot"><img src="assets/m-map-edit.png?v=439dd1d3" width="320" height="320" alt="EDIT held: changed knobs marked with stars" loading="lazy"><figcaption>EDIT held: changed knobs carry a <code>*</code>.</figcaption></figure>
         <ol class="tight">
           <li>Hold <b>HOME</b> and turn <b>K1</b> to <b>RHYTHM</b>, <b>GROOVE</b> or <b>SPACE</b>.</li>
           <li><b>Hold EDIT</b> and turn <b>K1</b>, <b>K2</b>, <b>K3</b> or <b>K4</b>. Each click steps to the next of the fourteen parameters; the knob label at the bottom shows the pick with a <code>*</code>.</li>

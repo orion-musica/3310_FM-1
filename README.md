@@ -94,7 +94,7 @@ The first stable release, tested on the M-VAVE FM-1 (FCC ID: 2ARCP-FM1). It cont
 
 - All eight layers on one screen: a techno symbol, the layer tag and up to 16 bar cells per track,
   grouped in four sections of four bars.
-- The bar that is playing has an outline. A zoom strip shows the playing section of the selected track.
+- The bar that is playing carries a small square in its middle (light on a full cell, dark on an empty one). A zoom strip shows the playing section of the selected track.
 - Every track symbol flips to inverse on each hit. A square in the header pulses with the overall level.
   Both are two-frame animations that follow the music.
 - **CPU load bar** on the line under the header: it grows from the left with the engine's load, green,

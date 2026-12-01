@@ -2311,6 +2311,12 @@ controls_done:
      * the next poll. Entering sequence editing finishes the recording take. */
     if (page == ACTIONS || page == STEP_EDIT || (page == STEPS && (seq_page == 1 || seq_page == 3))) writing = 0;
     groove_edit_record(writing, track, cursor);
+    /* TRIBAL MIKE: REC from a stopped sequencer counts four metronome beats in
+     * and then starts from the top. */
+    if ((pressed & BUTTON(REC)) && writing && !transport_seen) {
+        if (!groove_sequence_setting(2)) groove_sequence_setting_edit(2, 1);
+        if (!post(0xfa, 0, 0, 1)) return 0;
+    }
     if ((pressed & BUTTON(PLAY)) && !play_handled) {
         struct groove_view view = {0};
         groove_get_view(track, cursor, &view);

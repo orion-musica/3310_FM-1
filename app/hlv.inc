@@ -630,7 +630,7 @@ static void hlv_menu_draw(void)
         text(40, y + 9, items[i], 2, on ? BACK : TEXT, on ? TEXT : PANEL);
     }
     text(6, 210, "SELECT / KEYS 1-4", 1, DIM, BACK);
-    text(6, 224, "SAVE OPEN  HOME BACK", 1, DIM, BACK);
+    text(6, 224, "SAVE OPEN  HOME X", 1, DIM, BACK);
 }
 
 /* ---- LED show: SNAKE on the keyboard ------------------------------------ */

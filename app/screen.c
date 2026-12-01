@@ -806,7 +806,7 @@ static __attribute__((noinline)) void tone_draw(const uint8_t values[GROOVE_TONE
         text(8, 181,
              page == FM_ENV ? (groove_pad_count(track) ? "PRE PART  KEYS PLAY" : "KEYS PLAY  SEL TRACK")
              : type == GROOVE_PSG     ? "KEYS PLAY  PRE MODE"
-             : type == GROOVE_PLUCK ? "KEYS PLAY  KNOBS EDIT"
+             : type == GROOVE_PLUCK ? "KEYS PLAY"
              : type == GROOVE_303
                  ? (view.mono ? "MONO SLIDE" : "POLY 4")
              : type == GROOVE_SAMPLE ? "KEYS PLAY"
@@ -1083,13 +1083,13 @@ static __attribute__((noinline)) void edit_page_draw(unsigned visible)
             text(10, y + 5, actions[at], 1, at == action ? ACCENT : DIM, bg);
         }
         text(8, 213, notice ? notice : "SEL  SAVE DO", 1, TEXT, BACK);
-        text(8, 231, action_confirm ? "SAVE OK  HOME X" : "PRE STEP  OCT PAGE  SAVE DO", 1, DIM, BACK);
+        text(8, 231, action_confirm ? "SAVE OK  HOME X" : "PRE STEP  SAVE DO", 1, DIM, BACK);
     } else if (visible == ARP_EDIT) {
         text(8, 40, "ARPEGGIATOR", 2, ACCENT, BACK);
         text(184, 40, "T", 2, colors[track], BACK);
         number(198, 40, track + 1, 1, 2, colors[track], BACK);
         text(8, 72, !groove_arp_enabled(track) ? "OFF" : groove_arp_setting(track, 5) ? "ON - LATCH" : "ON", 1, TEXT, BACK);
-        text(8, 96, "SEL TRACK  K1-K4 ADJUST", 1, DIM, BACK);
+        text(8, 96, "SEL TRACK  K1-K4", 1, DIM, BACK);
         text(8, 118, "RATE = BPM", 1, DIM, BACK);
         text(8, 140, arp_page ? "RELEASE KEYS" : groove_pad_count(track) ? "DRUMS: N/A" : "UP DOWN RANDOM", 1, DIM, BACK);
         text(8, 162, "SAVED IN PROJECT", 1, DIM, BACK);
@@ -1110,7 +1110,7 @@ static __attribute__((noinline)) void edit_page_draw(unsigned visible)
             knob(1, "HOLD", groove_arp_setting(track, 5) ? "ON" : "OFF", colors[1]);
             knob(2, "-", "--", colors[2]); knob(3, "-", "--", colors[3]);
         }
-        text(8, 231, notice ? notice : "ARP ON/OFF   HOME BACK", 1, DIM, BACK);
+        text(8, 231, notice ? notice : "ARP  HOME X", 1, DIM, BACK);
     } else {
         text(8, 40, "DX7 QUICK EDIT", 2, ACCENT, BACK);
         char name[11]; memcpy(name, frame_patch + 145, 10); name[10] = 0;
@@ -2314,7 +2314,7 @@ controls_done:
     /* TRIBAL MIKE: REC from a stopped sequencer counts four metronome beats in
      * and then starts from the top. */
     if ((pressed & BUTTON(REC)) && writing && !transport_seen) {
-        if (!groove_sequence_setting(2)) groove_sequence_setting_edit(2, 1);
+        groove_sequence_setting_edit(2, 1); /* COUNT IN on */
         if (!post(0xfa, 0, 0, 1)) return 0;
     }
     if ((pressed & BUTTON(PLAY)) && !play_handled) {

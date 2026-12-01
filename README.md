@@ -68,7 +68,8 @@ No phone maker's logo or name is used anywhere.
 
 - **New name: TRIBAL MIKE** (formerly HYPNOTIC MIKE). The download files keep their old names
   (`HYPNOTIC-MIKE.fwsc`, `INSTALL-HYPNOTIC-MIKE.bat`) so existing links keep working.
-- The boot screen shows the new name and the version.
+- **New boot screen** with a tribal motif: teeth bands that march and totem diamonds that light up one
+  by one, the name, the version and Orion-Musica.
 
 ## Version 1.3.1
 
@@ -192,7 +193,8 @@ turns every OFF track back on at start-up.
 **Look**
 
 - Two-tone LCD palette: background `#c7f0d8`, pixels `#43523d`.
-- Boot screen with a large **TRIBAL MIKE**.
+- Boot screen: **TRIBAL MIKE** with its version and Orion-Musica, framed by marching tribal teeth and
+  totems that light up one by one.
 - Eight layer symbols: sine wave, speaker, drum and sticks, lightning bolt, acid smiley, spiral, maraca and wooden bars.
 - **Meters under the header:** the green bar is the CPU load (red from 80 %). The yellow bar under it is
   the output level after the MASTER knob; its last part is red and lights when the output gets too hot.

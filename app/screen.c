@@ -756,7 +756,7 @@ static __attribute__((noinline)) void track_lfo_draw(void)
         else strcpy(value, i == 2 ? (v[i] ? "PAN" : "VOLUME") : waves[v[i]]);
         knob(i, labels[i], value, colors[i]);
     }
-    text(8, 231, "LFO BACK  HOME TRACKS", 1, DIM, BACK);
+    text(8, 231, "LFO BACK  HOME X", 1, DIM, BACK);
 }
 static void tone_label(unsigned parameter, unsigned value, const fm1_param_t *p, char out[12])
 {
@@ -912,7 +912,7 @@ static __attribute__((noinline)) void name_draw(void)
         text(8, 120, "SEL CURSOR", 1, TEXT, BACK);
         text(8, 145, "SAVED IN PROJECT", 1, DIM, BACK);
         text(8, 171, "WEB .SYX", 1, DIM, BACK);
-        text(8, 225, "HOME EXIT  EDIT SOUND", 1, DIM, BACK);
+        text(8, 225, "HOME X  EDIT SOUND", 1, DIM, BACK);
     }
     paint_fill(8, 76, 120, 19, BACK);
     char name[11];
@@ -1083,7 +1083,7 @@ static __attribute__((noinline)) void edit_page_draw(unsigned visible)
             text(10, y + 5, actions[at], 1, at == action ? ACCENT : DIM, bg);
         }
         text(8, 213, notice ? notice : "SEL  SAVE DO", 1, TEXT, BACK);
-        text(8, 231, action_confirm ? "SAVE CONFIRM   HOME X" : "PRE STEP  OCT PAGE  SAVE DO", 1, DIM, BACK);
+        text(8, 231, action_confirm ? "SAVE OK  HOME X" : "PRE STEP  OCT PAGE  SAVE DO", 1, DIM, BACK);
     } else if (visible == ARP_EDIT) {
         text(8, 40, "ARPEGGIATOR", 2, ACCENT, BACK);
         text(184, 40, "T", 2, colors[track], BACK);
@@ -1398,7 +1398,7 @@ static void draw_page_body(const struct fm1_ble_status *ble)
                        : visible == FM_ENV   ? "PRE ENV  HOME TRK"
                        : visible == TONE_EDIT && !advanced_edit
                            ? "HOLD EDIT MORE"
-                           : "SEL PAGE  HOME TRACKS";
+                           : "SEL PAGE  HOME X";
     uint32_t hint_sig = signature(0, hint, (unsigned)strlen(hint));
     if (hint_sig != cache->hint_cache) {
         cache->hint_cache = hint_sig;
@@ -1672,7 +1672,7 @@ static void select_track(int delta)
 void groove_screen_tap(uint32_t now)
 {
     int bpm = groove_tempo_tap(now);
-    notice = bpm < 0 ? "TAP: EXT CLOCK" : bpm ? "TAP TEMPO APPLIED" : "TAP AGAIN / HOME+SEQ";
+    notice = bpm < 0 ? "TAP: EXT CLOCK" : bpm ? "TAP TEMPO APPLIED" : "TAP / HOME+SEQ";
     notice_until = now + 1500U;
 }
 #include "hlv.inc"

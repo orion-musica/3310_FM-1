@@ -125,6 +125,77 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .footnote{flex:1 1 100%;margin:8px 0 0;font-size:12px;font-style:italic;color:var(--dim)}
 .star{text-decoration:none;color:var(--ink);font-weight:600}
 .about{max-width:760px}
+/* NEW IN 1.2 */
+.new12{padding:56px 0 64px;background:var(--ink);color:var(--bg);border-bottom:0;overflow:hidden;position:relative}
+.new12 ::selection{background:var(--bg);color:var(--ink)}
+.n12-head{display:flex;flex-wrap:wrap;align-items:center;gap:18px 22px;margin:0 0 18px}
+.n12-stamp{font-family:var(--px);font-size:clamp(28px,4.4vw,44px);line-height:1;padding:10px 16px 8px;background:var(--bg);color:var(--ink);transform:rotate(-4deg);box-shadow:6px 6px 0 #efc221;animation:n12pop 1.6s steps(2) infinite}
+@keyframes n12pop{0%,70%{transform:rotate(-4deg) scale(1)}85%{transform:rotate(-4deg) scale(1.08)}}
+.new12 h2{color:var(--bg);margin:0;flex:1 1 420px;font-size:clamp(26px,3.6vw,38px);line-height:1.15}
+.new12 .sub{color:#a9d3b8;max-width:760px}
+.n12-tick{border-top:3px solid var(--bg);border-bottom:3px solid var(--bg);overflow:hidden;white-space:nowrap;margin:0 0 34px;font-family:var(--px);font-size:15px;letter-spacing:2px;padding:7px 0}
+.n12-tick span{display:inline-block;padding-right:24px;animation:n12tick 22s linear infinite}
+.n12-tick b{color:#efc221;font-weight:400}.n12-tick em{color:#29aa4a;font-style:normal}
+@keyframes n12tick{to{transform:translateX(-100%)}}
+.n12-grid{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start}
+.n12-dev{flex:0 1 440px;min-width:0;width:100%;display:flex;flex-direction:column;gap:16px}
+.n12-lcd{background:var(--bg);color:var(--ink);border:6px solid #2b3627;outline:3px solid var(--bg);padding:10px 12px 12px;font-family:var(--px);box-shadow:0 0 0 9px var(--ink),0 0 40px 8px rgba(199,240,216,.18)}
+.n12-top{display:flex;align-items:center;gap:8px;font-size:17px;letter-spacing:1px}
+.n12-top .pill{background:var(--ink);color:var(--bg);font-size:12px;padding:1px 10px}
+.n12-top .bpm{font-size:11px;margin-left:auto}
+.n12-top .lvl{width:12px;height:12px;border:2px solid var(--ink)}
+.n12-top .lvl.on{background:var(--ink)}
+.n12-meter{height:5px;background:#b5e2c4;margin-top:6px;position:relative;overflow:hidden}
+.n12-meter i{position:absolute;left:0;top:0;bottom:0;width:0;background:#29aa4a;transition:width .08s linear}
+.n12-meter.hot i{background:#de3029}
+.n12-meter.out{margin-top:3px}
+.n12-meter.out i{background:#efc221}
+.n12-meter.out b{position:absolute;right:0;top:0;bottom:0;width:7%;background:#e9b9a6}
+.n12-meter.out.clip b{background:#de3029}
+.n12-rows{margin-top:10px;display:flex;flex-direction:column;gap:3px;min-height:218px}
+.n12-row{display:grid;grid-template-columns:6px 18px 36px minmax(0,1fr);align-items:center;gap:6px;font-size:11px;height:24px}
+.n12-row .sel{width:5px;height:18px}.n12-row.is-sel .sel{background:var(--ink)}
+.n12-ic{width:18px;height:18px;display:block}.n12-ic svg{width:18px;height:18px;display:block}
+.n12-ic.hit{background:var(--ink);color:var(--bg)}
+.n12-cells{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px}
+.n12-cells i{height:14px;background:#b5e2c4}
+.n12-cells i.on{background:var(--ink)}
+.n12-cells i.ph{outline:2px solid var(--ink);outline-offset:-2px;background:var(--bg)}
+.n12-row.muted .n12-cells i.on{background:#80a488}
+.n12-row.muted .tag{color:#80a488}
+.n12-row.muted{animation:n12mute .25s steps(2)}
+@keyframes n12mute{50%{transform:translateX(3px)}}
+.n12-roll{display:none;margin-top:10px;min-height:218px}
+.n12-lcd.roll .n12-rows{display:none}.n12-lcd.roll .n12-roll{display:block}
+.n12-roll .oct{font-size:11px;margin:0 0 6px 24px}
+.n12-roll .g{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px;margin-left:24px}
+.n12-roll .g i{height:14px;background:#b5e2c4}.n12-roll .g i.on{background:var(--ink)}.n12-roll .g i.ph{background:#80a488}
+.n12-msg{margin-top:10px;border-top:2px solid var(--ink);padding-top:6px;font-size:11px;letter-spacing:1px;min-height:20px;white-space:nowrap;overflow:hidden}
+.n12-keys{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.n12-key{font-family:var(--px);font-size:16px;min-width:86px;min-height:52px;border:3px solid var(--bg);background:transparent;color:var(--bg);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.n12-key.down,.n12-key:active{background:var(--bg);color:var(--ink);transform:translateY(2px)}
+.n12-key.home{border-style:dashed;margin-left:auto}
+.n12-hint{font-size:13px;color:#a9d3b8;margin:0}
+.n12-cards{flex:1 1 380px;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.n12-card{border:3px solid var(--bg);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.n12-card h3{color:var(--bg);font-size:17px;margin:0}
+.n12-card p{margin:0;font-size:14px;line-height:1.55}
+.n12-card .demo{height:10px;background:rgba(199,240,216,.18);position:relative;overflow:hidden}
+.n12-card .demo i{position:absolute;left:0;top:0;bottom:0;background:#29aa4a;animation:n12cpu 3.2s steps(16) infinite,n12red 3.2s steps(1) infinite}
+.n12-card .demo.out i{background:#efc221;animation:n12out 1.9s steps(12) infinite}
+.n12-card .demo.out b{position:absolute;right:0;top:0;bottom:0;width:8%;background:#de3029;animation:n12clip 1.9s steps(1) infinite}
+@keyframes n12cpu{0%{width:30%}40%{width:55%}70%{width:88%}100%{width:30%}}@keyframes n12red{0%,58%{background:#29aa4a}59%,78%{background:#de3029}79%,100%{background:#29aa4a}}
+@keyframes n12out{0%{width:20%}30%{width:93%}100%{width:30%}}
+@keyframes n12clip{0%,27%{opacity:.25}28%,40%{opacity:1}41%,100%{opacity:.25}}
+.n12-card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;font-size:14px}
+.n12-card li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px}
+.n12-card li b{font-family:var(--px);font-size:12px;font-weight:400;color:#efc221;padding-top:2px}
+.n12-card.wide{grid-column:1/-1}
+.n12-card.roll{border-style:dashed;flex-direction:row;align-items:center;gap:16px}
+.n12-card.roll .k{font-family:var(--px);font-size:13px;border:2px solid var(--bg);padding:6px 10px;white-space:nowrap}
+@media (max-width:520px){.n12-card li{grid-template-columns:minmax(0,1fr);gap:0}.n12-card.roll{flex-direction:column;align-items:flex-start}.n12-key{min-width:72px}}
+@media (prefers-reduced-motion:reduce){.n12-stamp,.n12-tick span,.n12-card .demo i,.n12-card .demo b,.n12-row.muted{animation:none}.n12-card .demo i{width:55%}}
+
 </style>
 </head>
 <body>
@@ -132,7 +203,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="wrap">
     <svg width="26" height="26" viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><rect x="4" y="0" width="4" height="1"/><rect x="2" y="1" width="2" height="1"/><rect x="8" y="1" width="2" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="7" y="3" width="2" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="6" y="4" width="2" height="1"/><rect x="11" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="5" y="5" width="2" height="1"/><rect x="11" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="2" y="10" width="2" height="1"/><rect x="8" y="10" width="2" height="1"/><rect x="4" y="11" width="4" height="1"/></svg>
     <a class="name" href="#top">HYPNOTIC MIKE</a>
-    <nav aria-label="Sections"><a href="#symbols">Symbols</a><a href="#modes">Modes</a><a href="#menu">Screens</a><a href="#manual">Manual</a><a href="#install">Install</a></nav>
+    <nav aria-label="Sections"><a href="#new">New in 1.2</a><a href="#symbols">Symbols</a><a href="#modes">Modes</a><a href="#menu">Screens</a><a href="#manual">Manual</a><a href="#install">Install</a></nav>
     <svg width="16" height="23" viewBox="0 0 7 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="3" height="1" fill="currentColor"/><rect x="0" y="1" width="7" height="9" fill="currentColor"/><rect x="1" y="2" width="5" height="7" fill="#c7f0d8"/><rect x="2" y="3" width="3" height="1" fill="currentColor"/><rect x="2" y="5" width="3" height="1" fill="currentColor"/><rect x="2" y="7" width="3" height="1" fill="currentColor"/></svg>
   </div>
 </header>
@@ -143,7 +214,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="copy">
       <p class="kicker">TRIBAL HYPNOTIC TECHNO FIRMWARE · M-VAVE FM-1</p>
       <h1>HYPNOTIC<br>MIKE</h1>
-      <p class="lead">Your FM-1, dressed as the phone everyone<a href="#footnote" class="star" aria-label="footnote">*</a> had. Eight layers of a tribal hypnotic techno track, patterns that mutate while they loop, live effects, two shades of green and a symbol for every layer. Tested and working on the M-VAVE FM-1 <span style="white-space:nowrap">(FCC ID: 2ARCP-FM1)</span>.</p>
+      <p class="lead">Your FM-1, dressed as the phone everyone<a href="#footnote" class="star" aria-label="footnote">*</a> had. Eight layers of a tribal hypnotic techno track, patterns you reshape while they loop, live effects, two shades of green and a symbol for every layer. Tested and working on the M-VAVE FM-1 <span style="white-space:nowrap">(FCC ID: 2ARCP-FM1)</span>.</p>
       <div class="btns">
         <a class="btn primary" href="#install">Install</a>
         <a class="btn" href="#manual">Manual</a>
@@ -153,6 +224,49 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="hero-art">
       <img src="assets/lcd-hero.png?v=71767358" width="720" height="346" alt="Green LCD screen: pixel picture of a hand turning a knob on the M-VAVE FM-1">
     </div>
+    </div>
+  </div>
+</section>
+
+<section id="new" class="new12" aria-labelledby="n12-h">
+  <div class="wrap">
+    <div class="n12-head">
+      <span class="n12-stamp" aria-hidden="true">NEW 1.2</span>
+      <h2 id="n12-h">See the load. Hear the level. Mute on the fly.</h2>
+    </div>
+    <div class="n12-tick" aria-hidden="true"><span><em>■ CPU LOAD BAR</em> &nbsp; <b>■ OUTPUT METER</b> &nbsp; ■ OCT− MUTE &nbsp; ■ OCT+ ONLY THIS ONE &nbsp; ■ HOLD BOTH: SILENCE &nbsp; ■ PIANO ROLL: OCTAVES AS BEFORE &nbsp;</span><span><em>■ CPU LOAD BAR</em> &nbsp; <b>■ OUTPUT METER</b> &nbsp; ■ OCT− MUTE &nbsp; ■ OCT+ ONLY THIS ONE &nbsp; ■ HOLD BOTH: SILENCE &nbsp; ■ PIANO ROLL: OCTAVES AS BEFORE &nbsp;</span></div>
+    <div class="n12-grid">
+      <div class="n12-dev">
+        <div class="n12-lcd" id="n12-lcd" role="img" aria-label="Animated ARRANGE screen: a green CPU load bar and a yellow output meter under the header, eight layers being muted and unmuted with OCT− and OCT+.">
+          <div class="n12-top"><span>ARRANGE</span><span class="pill">LIVE</span><span class="bpm">128 BPM</span><span class="lvl" id="n12-lvl"></span></div>
+          <div class="n12-meter" id="n12-cpu"><i></i></div>
+          <div class="n12-meter out" id="n12-out"><i></i><b></b></div>
+          <div class="n12-rows" id="n12-rows"></div>
+          <div class="n12-roll"><p class="oct" id="n12-oct">OCT 3</p><div class="g" id="n12-g"></div></div>
+          <div class="n12-msg" id="n12-msg">ALL LAYERS PLAYING</div>
+        </div>
+        <div class="n12-keys">
+          <button type="button" class="n12-key" data-k="1" aria-label="OCT minus">OCT−</button>
+          <button type="button" class="n12-key" data-k="2" aria-label="OCT plus">OCT+</button>
+          <button type="button" class="n12-key home" data-k="h" aria-label="HOME: piano roll on or off">HOME</button>
+        </div>
+        <p class="n12-hint">Try it: tap or hold OCT− and OCT+, or press both. HOME opens the PIANO ROLL.</p>
+      </div>
+      <div class="n12-cards">
+        <div class="n12-card"><h3>CPU load · green</h3><div class="demo"><i></i></div><p>A green bar on the line under the header grows with the engine's load. From 80 % it turns red, so you see when a set is getting heavy.</p></div>
+        <div class="n12-card"><h3>Output level · yellow</h3><div class="demo out"><i></i><b></b></div><p>Right under it, a yellow bar shows what leaves the FM-1, after the MASTER knob. Its red end lights when the output gets too hot.</p></div>
+        <div class="n12-card wide"><h3>Mute with OCT− and OCT+</h3>
+          <ul>
+            <li><b>OCT− TAP</b><span>Mutes the selected layer. Tap again to bring it back.</span></li>
+            <li><b>OCT− HOLD</b><span>Mutes it only while you hold.</span></li>
+            <li><b>OCT+ TAP</b><span>Mutes every layer except the selected one. Tap again for all back.</span></li>
+            <li><b>OCT+ HOLD</b><span>Only the selected layer plays while you hold.</span></li>
+            <li><b>BOTH HOLD</b><span>Everything quiet while you hold. Let go: back where you were.</span></li>
+          </ul>
+          <p>A muted layer turns pale and shows a crossed-out speaker.</p>
+        </div>
+        <div class="n12-card wide roll"><span class="k">PIANO ROLL [HOME]</span><p>Inside the PIANO ROLL, OCT− and OCT+ work as before: they move the view one octave down or up. They mute nothing there.</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -167,7 +281,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <section id="modes">
   <div class="wrap">
-    <h2>Five modes on one slider</h2>
+    <h2>Four modes on one slider</h2>
     <p class="sub">Hold HOME on ARRANGE and turn K1: a slider picks what K1 to K4 do. LIVE puts the master effects and the tempo under your fingers. In RHYTHM, GROOVE and SPACE, K1 is the LO/HI CUT filter. Hold EDIT in RHYTHM, GROOVE or SPACE to put any parameter on any knob; release to save. SELECT picks the layer, PRESETS its preset, ALGORITHM the length.</p>
     <ul class="modes"><li class="mode"><b>LIVE</b><span>K1 RUMBLE<br>K2 CRUSH<br>K3 LO/HI CUT<br>K4 BPM</span></li><li class="mode"><b>RHYTHM</b><span>K1 LO/HI CUT<br>K2 HITS<br>K3 ROTATE<br>K4 CHANCE</span></li><li class="mode"><b>GROOVE</b><span>K1 LO/HI CUT<br>K2 GATE<br>K3 SWING<br>K4 CHANCE</span></li><li class="mode"><b>SPACE</b><span>K1 LO/HI CUT<br>K2 CUTOFF<br>K3 PUNCH<br>K4 THROW</span></li></ul>
   </div>
@@ -519,6 +633,125 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   else { state = 'READY'; note = 'Connect the FM-1 and press START.'; start.setAttribute('aria-disabled', 'false'); }
   $('state').textContent = state;
   $('state-note').textContent = note;
+})();
+</script>
+<script>
+(function () {
+  var lcd = document.getElementById('n12-lcd'); if (!lcd) return;
+  var ICONS = ["<svg width=\"18\" height=\"18\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"2\" y=\"0\" width=\"2\" height=\"1\"/><rect x=\"1\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"5\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"5\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"5\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"6\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"6\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"6\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"7\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"7\" y=\"10\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"10\" width=\"1\" height=\"1\"/><rect x=\"8\" y=\"11\" width=\"2\" height=\"1\"/></svg>", "<svg width=\"18\" height=\"18\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"2\" y=\"0\" width=\"8\" height=\"1\"/><rect x=\"1\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"5\" y=\"2\" width=\"2\" height=\"1\"/><rect x=\"10\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"7\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"5\" width=\"4\" height=\"1\"/><rect x=\"10\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"8\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"5\" y=\"7\" width=\"2\" height=\"1\"/><rect x=\"8\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"8\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"9\" width=\"4\" height=\"1\"/><rect x=\"10\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"10\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"10\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"11\" width=\"8\" height=\"1\"/></svg>", "<svg width=\"18\" height=\"18\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"0\" y=\"0\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"0\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"9\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"8\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"4\" width=\"10\" height=\"1\"/><rect x=\"0\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"6\" width=\"12\" height=\"1\"/><rect x=\"0\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"10\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"10\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"11\" width=\"10\" height=\"1\"/></svg>", "<svg width=\"18\" height=\"18\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"6\" y=\"0\" width=\"4\" height=\"1\"/><rect x=\"5\" y=\"1\" width=\"4\" height=\"1\"/><rect x=\"4\" y=\"2\" width=\"4\" height=\"1\"/><rect x=\"3\" y=\"3\" width=\"4\" height=\"1\"/><rect x=\"2\" y=\"4\" width=\"7\" height=\"1\"/><rect x=\"5\" y=\"5\" width=\"3\" height=\"1\"/><rect x=\"4\" y=\"6\" width=\"3\" height=\"1\"/><rect x=\"3\" y=\"7\" width=\"3\" height=\"1\"/><rect x=\"2\" y=\"8\" width=\"2\" height=\"1\"/><rect x=\"1\" y=\"9\" width=\"2\" height=\"1\"/><rect x=\"0\" y=\"10\" width=\"2\" height=\"1\"/><rect x=\"0\" y=\"11\" width=\"1\" height=\"1\"/></svg>", "<svg width=\"18\" height=\"18\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"3\" y=\"0\" width=\"6\" height=\"1\"/><rect x=\"2\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"9\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"3\" width=\"2\" height=\"1\"/><rect x=\"7\" y=\"3\" width=\"2\" height=\"1\"/><rect x=\"11\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"4\" width=\"2\" height=\"1\"/><rect x=\"7\" y=\"4\" width=\"2\" height=\"1\"/><rect x=\"11\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"9\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"8\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"9\" width=\"4\" height=\"1\"/><rect x=\"10\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"10\" width=\"1\" height=\"1\"/><rect x=\"9\" y=\"10\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"11\" width=\"6\" height=\"1\"/></svg>", "<svg width=\"18\" height=\"18\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"2\" y=\"0\" width=\"7\" height=\"1\"/><rect x=\"1\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"9\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"2\" width=\"5\" height=\"1\"/><rect x=\"10\" y=\"2\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"8\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"4\" width=\"3\" height=\"1\"/><rect x=\"9\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"7\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"9\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"6\" y=\"6\" width=\"2\" height=\"1\"/><rect x=\"9\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"5\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"9\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"8\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"8\" width=\"1\" height=\"1\"/><rect x=\"1\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"9\" width=\"4\" height=\"1\"/><rect x=\"10\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"2\" y=\"10\" width=\"1\" height=\"1\"/><rect x=\"9\" y=\"10\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"11\" width=\"6\" height=\"1\"/></svg>", "<svg width=\"18\" height=\"18\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"4\" y=\"0\" width=\"4\" height=\"1\"/><rect x=\"3\" y=\"1\" width=\"6\" height=\"1\"/><rect x=\"2\" y=\"2\" width=\"3\" height=\"1\"/><rect x=\"7\" y=\"2\" width=\"3\" height=\"1\"/><rect x=\"2\" y=\"3\" width=\"2\" height=\"1\"/><rect x=\"5\" y=\"3\" width=\"2\" height=\"1\"/><rect x=\"8\" y=\"3\" width=\"2\" height=\"1\"/><rect x=\"2\" y=\"4\" width=\"3\" height=\"1\"/><rect x=\"7\" y=\"4\" width=\"3\" height=\"1\"/><rect x=\"3\" y=\"5\" width=\"6\" height=\"1\"/><rect x=\"4\" y=\"6\" width=\"4\" height=\"1\"/><rect x=\"5\" y=\"7\" width=\"2\" height=\"1\"/><rect x=\"5\" y=\"8\" width=\"2\" height=\"1\"/><rect x=\"5\" y=\"9\" width=\"2\" height=\"1\"/><rect x=\"5\" y=\"10\" width=\"2\" height=\"1\"/><rect x=\"4\" y=\"11\" width=\"4\" height=\"1\"/></svg>", "<svg width=\"18\" height=\"18\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"0\" y=\"1\" width=\"2\" height=\"1\"/><rect x=\"0\" y=\"2\" width=\"2\" height=\"1\"/><rect x=\"4\" y=\"2\" width=\"2\" height=\"1\"/><rect x=\"0\" y=\"3\" width=\"2\" height=\"1\"/><rect x=\"4\" y=\"3\" width=\"2\" height=\"1\"/><rect x=\"8\" y=\"3\" width=\"2\" height=\"1\"/><rect x=\"0\" y=\"4\" width=\"2\" height=\"1\"/><rect x=\"4\" y=\"4\" width=\"2\" height=\"1\"/><rect x=\"8\" y=\"4\" width=\"2\" height=\"1\"/><rect x=\"0\" y=\"5\" width=\"2\" height=\"1\"/><rect x=\"4\" y=\"5\" width=\"2\" height=\"1\"/><rect x=\"8\" y=\"5\" width=\"2\" height=\"1\"/><rect x=\"0\" y=\"6\" width=\"2\" height=\"1\"/><rect x=\"4\" y=\"6\" width=\"2\" height=\"1\"/><rect x=\"8\" y=\"6\" width=\"2\" height=\"1\"/><rect x=\"0\" y=\"7\" width=\"2\" height=\"1\"/><rect x=\"4\" y=\"7\" width=\"2\" height=\"1\"/><rect x=\"8\" y=\"7\" width=\"2\" height=\"1\"/><rect x=\"0\" y=\"8\" width=\"12\" height=\"1\"/><rect x=\"0\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"9\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"10\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"10\" width=\"1\" height=\"1\"/></svg>", "<svg width=\"18\" height=\"18\" viewBox=\"0 0 12 12\" shape-rendering=\"crispEdges\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"5\" y=\"1\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"2\" width=\"2\" height=\"1\"/><rect x=\"3\" y=\"3\" width=\"3\" height=\"1\"/><rect x=\"7\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"3\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"4\" width=\"5\" height=\"1\"/><rect x=\"8\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"4\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"5\" width=\"5\" height=\"1\"/><rect x=\"9\" y=\"5\" width=\"1\" height=\"1\"/><rect x=\"0\" y=\"6\" width=\"5\" height=\"1\"/><rect x=\"8\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"10\" y=\"6\" width=\"1\" height=\"1\"/><rect x=\"3\" y=\"7\" width=\"3\" height=\"1\"/><rect x=\"7\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"11\" y=\"7\" width=\"1\" height=\"1\"/><rect x=\"4\" y=\"8\" width=\"2\" height=\"1\"/><rect x=\"5\" y=\"9\" width=\"1\" height=\"1\"/></svg>"];
+  var TAGS = ['DRK','SUB','PRC','GLT','ACD','DRN','SHK','WOD'];
+  /* 16-step hit patterns (x = hit) and bar cells (x = bar holds notes) */
+  var HITS = ['x...............','x...x...x...x...','..x..x.x..x..xx.','.......x.....x..','x.x.xx.x.x.xx.x.','x...............','.x.x.x.x.x.x.x.x','x..x..x...x..x..'];
+  var BARS = ['xxxxxxxxxxxxxxxx','xxxxxxxxxxxxxxxx','x.xxx.xxx.xxx.xx','.x.x.xx..x.x.xx.','xxxx.xxxxxxx.xxx','xxxxxxxxxxxxxxxx','xx.xxx.xxx.xxx.x','x.xx.xx.x.xx.xxx'];
+  var GAIN = [.25,1,.45,.3,.55,.3,.25,.35];
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rowsEl = document.getElementById('n12-rows'), rows = [];
+  for (var t = 0; t < 8; t++) {
+    var r = document.createElement('div'); r.className = 'n12-row';
+    r.innerHTML = '<span class="sel"></span><span class="n12-ic"></span><span class="tag">' + TAGS[t] + '</span><span class="n12-cells"></span>';
+    var cells = r.querySelector('.n12-cells'), list = [];
+    for (var c = 0; c < 16; c++) { var i = document.createElement('i'); if (BARS[t][c] === 'x') i.className = 'on'; cells.appendChild(i); list.push(i); }
+    rowsEl.appendChild(r);
+    rows.push({ el: r, ic: r.querySelector('.n12-ic'), cells: list, icon: -1, hit: 0, ph: -1 });
+  }
+  var g = document.getElementById('n12-g'), gcells = [];
+  for (var k = 0; k < 128; k++) { var gi = document.createElement('i'); g.appendChild(gi); gcells.push(gi); }
+  var MEL = [0, -1, 3, -1, 5, -1, 3, 7, 0, -1, 3, -1, 6, 5, 3, -1];
+  var cpuEl = document.getElementById('n12-cpu'), outEl = document.getElementById('n12-out');
+  var cpuBar = cpuEl.firstChild, outBar = outEl.firstChild, lvl = document.getElementById('n12-lvl');
+  var msg = document.getElementById('n12-msg'), octEl = document.getElementById('n12-oct');
+  var keys = { 1: document.querySelector('.n12-key[data-k="1"]'), 2: document.querySelector('.n12-key[data-k="2"]') };
+  /* the firmware's mute keys: tap latches, hold only while held, both = all quiet */
+  var sel = 2, latch = 0, held = 0, both = false, downAt = 0, roll = false, oct = 3, muted = 0;
+  var SEL = function () { return 1 << sel; };
+  function want() {
+    return held === 3 ? 255 : held === 1 ? latch | SEL() : held === 2 ? latch | (255 & ~SEL()) : latch;
+  }
+  function press(k, now) {
+    keys[k].classList.add('down');
+    if (roll) { oct = Math.max(0, Math.min(7, oct + (k === 2 ? 1 : -1))); say('PIANO ROLL: OCT' + (k === 2 ? '+' : '−') + ' → OCT ' + oct); return; }
+    if (!held) { downAt = now; both = false; }
+    held |= k; if (held === 3) both = true;
+    say(held === 3 ? 'OCT− + OCT+ HELD: ALL QUIET' : k === 1 ? 'OCT−: ' + TAGS[sel] + ' QUIET' : 'OCT+: ONLY ' + TAGS[sel]);
+  }
+  function release(k, now) {
+    keys[k].classList.remove('down');
+    if (roll || !(held & k)) return;
+    var was = held; held &= ~k;
+    if (!held) {
+      if (!both && now - downAt < 400) {
+        latch = was === 1 ? latch ^ SEL() : latch === (255 & ~SEL()) ? 0 : 255 & ~SEL();
+        say(was === 1 ? (latch & SEL() ? 'OCT− TAP: ' + TAGS[sel] + ' MUTED' : 'OCT− TAP: ' + TAGS[sel] + ' BACK') :
+            (latch ? 'OCT+ TAP: ONLY ' + TAGS[sel] + ' PLAYS' : 'OCT+ TAP: ALL BACK'));
+      } else say('RELEASED: BACK AS BEFORE');
+    }
+  }
+  function home() { roll = !roll; lcd.classList.toggle('roll', roll); say(roll ? 'HOME: PIANO ROLL · OCT KEYS = OCTAVE' : 'HOME: BACK TO ARRANGE'); }
+  function say(t) { msg.textContent = t; }
+  /* the demo plays itself until someone presses a key */
+  var SCRIPT = [
+    [2200, 'say', 'ALL LAYERS PLAYING'], [140, 'p', 1], [2600, 'r', 1], [140, 'p', 1], [2000, 'r', 1],
+    [140, 'p', 2], [2800, 'r', 2], [140, 'p', 2], [2000, 'r', 2],
+    [2400, 'p', 1], [1600, 'r', 1], [2400, 'p', 2], [1600, 'r', 2],
+    [120, 'p', 1], [2400, 'p', 2], [80, 'r', 2], [1800, 'r', 1],
+    [1400, 'sel', 4], [140, 'p', 2], [2600, 'r', 2], [140, 'p', 2], [1600, 'r', 2],
+    [1800, 'h'], [160, 'p', 2], [900, 'r', 2], [160, 'p', 2], [900, 'r', 2], [160, 'p', 1], [900, 'r', 1], [160, 'p', 1], [1400, 'r', 1], [1600, 'h'], [400, 'sel', 2]
+  ];
+  var auto = !reduce, ai = 0, aNext = 0, userUntil = 0;
+  function runScript(now) {
+    if (!auto || now < userUntil || now < aNext) return;
+    var s = SCRIPT[ai]; ai = (ai + 1) % SCRIPT.length;
+    if (s[1] === 'p') press(s[2], now); else if (s[1] === 'r') release(s[2], now);
+    else if (s[1] === 'h') home(); else if (s[1] === 'sel') { sel = s[2]; say('SELECT: ' + TAGS[sel]); }
+    else say(s[2]);
+    aNext = now + s[0];
+  }
+  function user(now) {
+    if (auto) { auto = false; held = 0; latch = 0; keys[1].classList.remove('down'); keys[2].classList.remove('down'); if (roll) home(); }
+    userUntil = now + 1e9;
+  }
+  document.querySelectorAll('.n12-key').forEach(function (b) {
+    var k = b.dataset.k;
+    function dn(e) { e.preventDefault(); var n = performance.now(); user(n); if (k === 'h') home(); else press(+k, n); }
+    function up(e) { if (k !== 'h') release(+k, performance.now()); }
+    b.addEventListener('pointerdown', dn); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up);
+    b.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) dn(e); });
+    b.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') up(e); });
+  });
+  var STEP = 60000 / 128 / 4, energy = 0, cpu = 35, last = -1, t0 = performance.now();
+  function frame(now) {
+    runScript(now);
+    var el = Math.max(0, now - t0), step = Math.floor(el / STEP) % 64, s16 = step % 16, bar = Math.floor(step / 4) % 16;
+    muted = want();
+    var on = 0, newStep = step !== last; last = step;
+    for (var t = 0; t < 8; t++) {
+      var R = rows[t], m = (muted >> t) & 1;
+      R.el.classList.toggle('muted', !!m); R.el.classList.toggle('is-sel', t === sel);
+      var ic = m ? 8 : t; if (R.icon !== ic) { R.ic.innerHTML = ICONS[ic]; R.icon = ic; }
+      if (newStep) { R.hit = HITS[t][s16] === 'x' && BARS[t][bar] === 'x'; if (R.hit && !m) energy += GAIN[t]; }
+      R.ic.classList.toggle('hit', !!(R.hit && !m && el % STEP < STEP * .6));
+      if (R.ph !== bar) { if (R.ph >= 0) R.cells[R.ph].classList.remove('ph'); R.cells[bar].classList.add('ph'); R.ph = bar; }
+      if (!m) on++;
+    }
+    if (roll) {
+      for (var c = 0; c < 16; c++) for (var y = 0; y < 8; y++) {
+        var n = MEL[c], row = 7 - (n - (oct - 3) * 4 + 1);
+        gcells[y * 16 + c].className = n >= 0 && row === y ? 'on' : c === s16 ? 'ph' : '';
+      }
+      octEl.textContent = 'OCT ' + oct;
+    }
+    energy *= .86;
+    var level = Math.min(1, energy * .9 + (on ? .05 : 0));
+    var spike = Math.sin(now / 2300) > .93 && on > 6;
+    cpu += ((22 + on * 6.5 + (spike ? 30 : 0)) - cpu) * .08;
+    cpuBar.style.width = cpu.toFixed(1) + '%'; cpuEl.classList.toggle('hot', cpu >= 80);
+    outBar.style.width = (level * 100).toFixed(1) + '%'; outEl.classList.toggle('clip', level > .93);
+    lvl.classList.toggle('on', level > .45);
+    if (!reduce || userUntil) requestAnimationFrame(frame); else looping = false;
+  }
+  var looping = true;
+  frame(performance.now());
+  document.querySelectorAll('.n12-key').forEach(function (b) { ['pointerdown','keydown'].forEach(function (ev) { b.addEventListener(ev, function () { if (!looping) { looping = true; requestAnimationFrame(frame); } }); }); });
 })();
 </script>
 </body>

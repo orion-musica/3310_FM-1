@@ -22,7 +22,7 @@ enum { HLV_LIVE, HLV_RHYTHM, HLV_GROOVE, HLV_SPACE, HLV_MODES };
 enum {
     HLV_P_HITS, HLV_P_ROTATE,
     HLV_P_GATE, HLV_P_SWING, HLV_P_CHANCE,
-    HLV_P_CUTOFF, HLV_P_PUNCH,
+    HLV_P_CUTOFF, HLV_P_TONE, HLV_P_PUNCH,
     HLV_P_THROW, HLV_P_REVERB, HLV_P_VOLUME,
     HLV_P_RUMBLE, HLV_P_CRUSH, HLV_P_FILTER, HLV_P_BPM, /* live: master FX and tempo */
     HLV_PARAMS
@@ -36,18 +36,18 @@ enum { HLV_NOTE_MODE, HLV_NOTE_SAVED, HLV_NOTE_CANCEL, HLV_NOTE_USER_ONLY, HLV_N
 
 static const char *const hlv_param_names[HLV_PARAMS] = {
     "HITS", "ROTATE", "GATE", "SWING", "CHANCE",
-    "CUTOFF", "PUNCH", "THROW", "REVERB", "VOLUME", "RUMBLE", "CRUSH", "LO/HI CUT", "BPM"};
+    "CUTOFF", "TONE ONE", "PUNCH", "THROW", "REVERB", "VOLUME", "RUMBLE", "CRUSH", "LO/HI ALL", "BPM"};
 static const char *const hlv_mode_names[HLV_MODES] = {"LIVE", "RHYTHM", "GROOVE", "SPACE"};
 /* HYPNOTIC MIKE: every mode uses the LCD ink; the mode chip names the mode. */
 static const uint16_t hlv_mode_colors[HLV_MODES] = {HLV_RED, HLV_RED, HLV_RED, HLV_RED};
-/* LIVE: master effects and tempo. The other modes keep the LO/HI CUT
+/* LIVE: master effects and tempo. GROOVE and SPACE keep the LO/HI ALL
  * filter on K1; EDIT-held remaps RHYTHM, GROOVE and SPACE (hlv_maps). */
 static const uint8_t hlv_factory_map[HLV_MODES][4] = {
     {HLV_P_RUMBLE, HLV_P_CRUSH, HLV_P_FILTER, HLV_P_BPM},
-    {HLV_P_FILTER, HLV_P_HITS, HLV_P_ROTATE, HLV_P_CHANCE},
+    {HLV_P_TONE, HLV_P_HITS, HLV_P_ROTATE, HLV_P_CHANCE},
     {HLV_P_FILTER, HLV_P_GATE, HLV_P_SWING, HLV_P_CHANCE},
     {HLV_P_FILTER, HLV_P_CUTOFF, HLV_P_PUNCH, HLV_P_THROW}};
-/* LO/HI CUT one-pole coefficients (Q12) at 15 points: left of zero a low
+/* LO/HI ALL one-pole coefficients (Q12) at 15 points: left of zero a low
  * cut from 25 Hz to 1.6 kHz, right of zero a high cut from 16 kHz to 200 Hz. */
 static const uint16_t hlv_cut_table[2][15] = {
     {15, 20, 26, 35, 48, 64, 86, 115, 154, 206, 275, 366, 484, 638, 835},
@@ -76,7 +76,10 @@ static struct groove_step hlv_base[GROOVE_TRACKS][GROOVE_STEPS];
 static struct groove_step hlv_out[GROOVE_STEPS], hlv_scratch[GROOVE_STEPS];
 static uint8_t hlv_based[GROOVE_TRACKS], hlv_lane[GROOVE_TRACKS];
 static uint8_t hlv_hits[GROOVE_TRACKS], hlv_rot[GROOVE_TRACKS];
-static int8_t hlv_cut[GROOVE_TRACKS];
+/* DX7 carriers per algorithm, bit n = operator n+1. TONE ONE moves the others. */
+static const uint8_t hlv_carriers[32] = {5, 5, 9, 9, 21, 21, 5, 5, 5, 9, 9, 5, 5, 5, 5, 1, 1, 1, 25, 11, 27, 29, 27, 31, 31, 11, 11, 37, 23, 39, 31, 63};
+static int8_t hlv_cut[GROOVE_TRACKS], hlv_tone[GROOVE_TRACKS];
+static uint8_t hlv_tone_ops[GROOVE_TRACKS];
 static uint8_t hlv_chance[GROOVE_TRACKS], hlv_gate[GROOVE_TRACKS];
 
 /* THROW raises the delay send while the knob moves and returns it after. */
@@ -240,6 +243,31 @@ static void hlv_param_turn(unsigned p, int delta, uint32_t now)
         hlv_chance[t] = (uint8_t)clamp(hlv_chance[t] + step, 1, 8);
         hlv_step_settings(t, 2, hlv_chance[t] == 8 ? 0U : hlv_chance[t]);
         break;
+    case HLV_P_TONE: {
+        /* TONE ONE: darker or brighter with the layer's own controls, -8 .. +8. */
+        int next = clamp(hlv_tone[t] + step, -8, 8), d = next - hlv_tone[t];
+        unsigned type = groove_source_type(t);
+        if (type == GROOVE_PSG) { notice = "NOT ON PSG"; notice_until = now + 1500U; break; }
+        if (!d) break;
+        hlv_tone[t] = (int8_t)next;
+        if (type == GROOVE_303) groove_control_edit(t, 0, 0, 6 * d);          /* filter cutoff */
+        else if (type == GROOVE_808) /* kick and snare: Tone; the other parts have none, so Tune */
+            for (unsigned part = 0; part < 11; ++part) groove_tone_edit(t, part, part == 8 || part == 9 ? 2 : 1, (part < 2 ? 5 : 4) * d);
+        else if (type == GROOVE_DX7) {                                        /* modulator levels */
+            struct groove_fm_controls c;
+            if (groove_fm_copy(t, hlv_patch, &c)) break;
+            /* The modulators that sound when TONE leaves 0; a silent one stays silent. */
+            if (next == d) {
+                hlv_tone_ops[t] = 0;
+                for (unsigned op = 0; op < 6; ++op)
+                    if (!((hlv_carriers[hlv_patch[134] & 31U] >> op) & 1U) && hlv_patch[(5U - op) * 21U + 16U])
+                        hlv_tone_ops[t] |= (uint8_t)(1U << op);
+            }
+            for (unsigned op = 0; op < 6; ++op)
+                if ((hlv_tone_ops[t] >> op) & 1U) groove_fm_edit(t, (5U - op) * 21U + 16U, 3 * d);
+        }
+        break;
+    }
     case HLV_P_CUTOFF:
         groove_control_edit(t, 0, 0, delta); /* 303 cutoff; no effect on other engines */
         hlv_cut[t] = (int8_t)clamp(hlv_cut[t] + delta, -99, 99);
@@ -307,6 +335,7 @@ static void hlv_param_value(unsigned p, const struct groove_view *v, char out[12
     case HLV_P_SWING: pct = (int)groove_sequence_setting(0); break;
     case HLV_P_CHANCE: pct = (hlv_chance[t] * 100 + 4) / 8; break;
     case HLV_P_CUTOFF: value = hlv_cut[t]; break;
+    case HLV_P_TONE: value = hlv_tone[t]; if (type == GROOVE_PSG) word = "--"; break;
     case HLV_P_PUNCH: {
         struct groove_fm_controls controls;
         memset(&controls, 0, sizeof controls);
@@ -441,7 +470,7 @@ static void hlv_layer_preset(unsigned t, int delta, uint32_t now)
     unsigned pages = p->preset[t].sequence_pages;
     groove_sequence_length_set(t, pages ? pages * 16U : 64U);
     hlv_preset[t] = (uint8_t)i;
-    hlv_based[t] = 0; hlv_hits[t] = HLV_ORIG; hlv_rot[t] = 0; hlv_cut[t] = 0;
+    hlv_based[t] = 0; hlv_hits[t] = HLV_ORIG; hlv_rot[t] = 0; hlv_cut[t] = hlv_tone[t] = 0;
     hlv_chance[t] = hlv_gate[t] = 8;
     hlv_note(HLV_NOTE_PRESET, now);
 }

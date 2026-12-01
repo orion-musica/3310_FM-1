@@ -736,6 +736,25 @@ static void hlv_draw_box(uint16_t mc)
         hlv_center(76, hlv_home_down ? "HOLD HOME  TURN K1" : "MODE", 1, fg, bg);
     }
 }
+/* One bar cell of an ARRANGE row; the playing bar carries a 4x4 square in its
+ * middle, light on a full cell and dark on an empty one. */
+static void hlv_cell(unsigned b, unsigned y, uint32_t bars, unsigned length, unsigned muted, unsigned head, uint16_t mc)
+{
+    unsigned x = 46 + (b / 4) * 42 + (b % 4) * 10, on = (bars >> b) & 1U;
+    if (b * 4 >= length) { frame(x, y + 2, 8, 10, HLV_OFF); return; }
+    paint_fill(x, y + 2, 8, 10, on ? muted ? HLV_OFF : mc : PANEL); /* muted rows go pale */
+    if (b == head) paint_fill(x + 2, y + 5, 4, 4, on ? BACK : TEXT);
+}
+/* Step cell of the zoom strip, same square for the playing step. */
+static void hlv_zoom_cell(unsigned i, uint32_t bits, unsigned head, uint16_t mc)
+{
+    unsigned x = 8 + i * 14 + (i / 4) * 2, on = (bits >> i) & 1U;
+    paint_fill(x, 180, 12, 12, on ? mc : PANEL);
+    if (i == head) paint_fill(x + 4, 184, 4, 4, on ? BACK : TEXT);
+}
+/* What the mark pass last drew, so a moving playhead or a hit flash repaints
+ * only the cells or the symbol that changed, not whole rows. */
+static uint8_t hlv_ph_shown[8], hlv_lit_shown, hlv_zoom_shown;
 static void hlv_draw(const struct groove_view v[8])
 {
     const struct groove_view *sel = &v[track];
@@ -796,28 +815,34 @@ static void hlv_draw(const struct groove_view v[8])
             unsigned playing_bar = v[t].playing ? v[t].play_step / 4U : 31U;
             unsigned lit = v[t].audible && v[t].level >= 64;
             unsigned tag = mode == HLV_GROOVE ? hlv_chance[t] : length;
-            uint32_t meta = (uint32_t)playing_bar | ((length / 16U) << 5) | ((t == track) << 8) | (lit << 9) |
+            uint32_t meta = ((length / 16U) << 5) | ((t == track) << 8) |
                 (mode << 10) | (box << 12) | ((uint32_t)v[t].muted << 13) | ((uint32_t)v[t].type << 14) | (tag << 17) |
                 ((uint32_t)v[t].ready << 25);
             uint32_t sig = signature(meta, &bars, sizeof bars);
-            if (sig == cache->hlv[HLV_C_ROW + t]) continue;
+            uint16_t bg = lit ? mc : PANEL;
+            if (sig == cache->hlv[HLV_C_ROW + t]) { /* mark pass only: the band pass always redraws */
+                if (lit != ((hlv_lit_shown >> t) & 1U)) {
+                    hlv_icon(6, y, v[t].muted ? 8 : t, lit ? BACK : TEXT, bg);
+                    hlv_lit_shown ^= (uint8_t)(1U << t);
+                }
+                if (playing_bar != hlv_ph_shown[t]) {
+                    if (hlv_ph_shown[t] < 16) hlv_cell(hlv_ph_shown[t], y, bars, length, v[t].muted, playing_bar, mc);
+                    if (playing_bar < 16) hlv_cell(playing_bar, y, bars, length, v[t].muted, playing_bar, mc);
+                    hlv_ph_shown[t] = (uint8_t)playing_bar;
+                }
+                continue;
+            }
             cache->hlv[HLV_C_ROW + t] = sig;
+            if (!paint_rendering) {
+                hlv_ph_shown[t] = (uint8_t)playing_bar;
+                hlv_lit_shown = (uint8_t)((hlv_lit_shown & ~(1U << t)) | (lit << t));
+            }
             paint_fill(0, t ? y : 30, 240, t ? 14 : 30, BACK); /* row 0 also clears the gap above */
         if (!t) hlv_bars_dirty = 1;
             if (t == track) paint_fill(0, y, 3, 14, mc);
-            uint16_t bg = lit ? mc : PANEL;
             hlv_icon(6, y, v[t].muted ? 8 : t, lit ? BACK : TEXT, bg); /* 2-frame: inverts on hits; muted: crossed speaker */
             text(24, y + 4, hlv_tags[t], 1, t == track ? mc : v[t].muted ? DIM : TEXT, BACK);
-            for (unsigned b = 0; b < 16; ++b) {
-                unsigned x = 46 + (b / 4) * 42 + (b % 4) * 10;
-                if (b * 4 >= length) { frame(x, y + 2, 8, 10, HLV_OFF); continue; }
-                /* One ink: the playing bar is drawn as an outline around its fill. */
-                uint16_t color = (bars >> b) & 1U ? v[t].muted ? HLV_OFF : mc : PANEL; /* muted rows go pale */
-                if (b == playing_bar) {
-                    paint_fill(x, y + 2, 8, 10, TEXT);
-                    paint_fill(x + 2, y + 4, 4, 6, (bars >> b) & 1U ? DIM : BACK);
-                } else paint_fill(x, y + 2, 8, 10, color);
-            }
+            for (unsigned b = 0; b < 16; ++b) hlv_cell(b, y, bars, length, v[t].muted, playing_bar, mc);
             char value[12];
             if (mode == HLV_GROOVE) {
                 decimal(value, hlv_chance[t] == 8 ? 100 : (int)((hlv_chance[t] * 100U + 4U) / 8U), 1);
@@ -862,19 +887,21 @@ static void hlv_draw(const struct groove_view v[8])
         unsigned at = sel->playing ? sel->play_step : cursor % length, first = at & ~15U;
         uint64_t lane = groove_pad_count(track) ? groove_drum_steps(track, drum) : sel->active_steps;
         uint32_t bits = (uint32_t)((lane >> first) & 0xffffU);
-        uint32_t sig = signature(bits | ((uint32_t)first << 16) | ((uint32_t)(at & 15U) << 22) | (mode << 26) |
-            ((uint32_t)sel->playing << 28), &length, sizeof length);
-        if (sig != cache->hlv[HLV_C_ZOOM]) {
+        unsigned head = sel->playing ? at & 15U : 16U;
+        uint32_t sig = signature(bits | ((uint32_t)first << 16) | (mode << 26), &length, sizeof length);
+        if (sig == cache->hlv[HLV_C_ZOOM]) { /* mark pass: only the two cells the head moved between */
+            if (head != hlv_zoom_shown) {
+                if (hlv_zoom_shown < 16) hlv_zoom_cell(hlv_zoom_shown, bits, head, mc);
+                if (head < 16) hlv_zoom_cell(head, bits, head, mc);
+                hlv_zoom_shown = (uint8_t)head;
+            }
+        } else {
             cache->hlv[HLV_C_ZOOM] = sig;
+            if (!paint_rendering) hlv_zoom_shown = (uint8_t)head;
             paint_fill(0, 178, 240, 16, BACK);
             for (unsigned i = 0; i < 16; ++i) {
-                unsigned x = 8 + i * 14 + (i / 4) * 2, s = first + i;
-                if (s >= length) { frame(x, 180, 12, 12, HLV_OFF); continue; }
-                unsigned on = (bits >> i) & 1U, head = sel->playing && s == at;
-                if (head) {
-                    paint_fill(x, 180, 12, 12, TEXT);
-                    paint_fill(x + 3, 183, 6, 6, on ? DIM : BACK);
-                } else paint_fill(x, 180, 12, 12, on ? mc : PANEL);
+                if (first + i >= length) frame(8 + i * 14 + (i / 4) * 2, 180, 12, 12, HLV_OFF);
+                else hlv_zoom_cell(i, bits, head, mc);
             }
         }
     }

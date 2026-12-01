@@ -1137,19 +1137,16 @@ static void (*const ble_keep[])(void) = {
     (void (*)(void))fm1_bluetooth_configure, (void (*)(void))fm1_bluetooth_get_status};
 static void (*const *volatile ble_keep_ref)(void);
 #endif
-/* TRIBAL MIKE boot, "triangle storm": a flash, shards flying out, a mosaic of
- * tribal triangles spreading from the middle, the name popping in, two frames
- * breathing, then a fade through the four LCD tones. About 3 s; any key skips. */
+/* TRIBAL MIKE boot, "triangle storm": an inverted flash, shards flying out, a
+ * mosaic of tribal triangles spreading from the middle, the name popping in,
+ * two frames breathing, then a fade through the LCD tones. Any key skips. */
 #define BOOT_MS 2920U
-static const int8_t boot_dir[32] = {64,0,59,24,45,45,24,59,0,64,-24,59,-45,45,-59,24,-64,0,-59,-24,-45,-45,-24,-59,0,-64,24,-59,45,-45,59,-24};
-/* Isosceles triangle by spans; hatch draws every third row only. */
-static __attribute__((noinline, cold, minsize)) void boot_tri(int cx, int y, int w, int h, unsigned up, unsigned hatch, uint16_t c)
+static const int8_t boot_dir[16] = {64,0,45,45,0,64,-45,45,-64,0,-45,-45,0,-64,45,-45};
+static __attribute__((noinline, cold, minsize)) void boot_tri(int cx, int y, int w, int h, int up, unsigned step, uint16_t c)
 {
-    for (int r = 0; r < h; ++r) {
-        if (hatch && r % 3) continue;
-        int span = w * (up ? r + 1 : h - r) / h, x = cx - span / 2;
-        if (x < 0) { span += x; x = 0; }
-        if (span > 0 && y + r >= 0 && y + r < 240) paint_fill((unsigned)x, (unsigned)(y + r), (unsigned)span, 1, c);
+    for (int r = 0; r < h; r += (int)step) {
+        int span = w * (up ? r + 1 : h - r) / h;
+        paint_fill((unsigned)(cx - span / 2), (unsigned)(y + r), (unsigned)span, 1, c);
     }
 }
 static __attribute__((noinline, cold, minsize)) void boot_draw(void)
@@ -1158,49 +1155,36 @@ static __attribute__((noinline, cold, minsize)) void boot_draw(void)
     unsigned id = t < 800U ? t / 80U : t < 2600U ? 10U + ((t - 800U) / 240U & 1U) : 12U + (t - 2600U) / 80U;
     if (cache->title_cache == id + 1U) return;
     cache->title_cache = id + 1U;
-    static const uint16_t tone[4] = {TEXT, DIM, PANEL, BACK};
-    uint16_t ink = tone[id > 12U ? (id - 12U > 3U ? 3U : id - 12U) : 0];
-    uint16_t bg = id ? BACK : TEXT, fg = id ? TEXT : BACK; /* frame 0: inverted flash */
-    paint_fill(0, 0, 240, 240, bg);
-    if (id < 5) { /* flash and shards */
+    uint16_t ink = id < 13 ? TEXT : id == 13 ? DIM : id == 14 ? PANEL : BACK;
+    paint_fill(0, 0, 240, 240, id ? BACK : TEXT); /* frame 0: inverted flash */
+    if (id < 5) {
         for (unsigned k = 0; k < 16; ++k) {
-            int dx = boot_dir[2 * k], dy = boot_dir[2 * k + 1], d = 24 + (int)id * 26 + (int)(k & 3U) * 9;
-            for (int s = 1; s < 5; ++s) /* speed lines */
-                paint_fill((unsigned)(120 + dx * (d - 8 * s) / 64), (unsigned)(120 + dy * (d - 8 * s) / 64), 2, 2, DIM);
-            boot_tri(120 + dx * d / 64, 112 + dy * d / 64, 12 + (int)(k & 3U) * 5, 10 + (int)(k & 1U) * 6, k & 1U, 0, fg);
+            int d = 30 + (int)(id * 28U + (k >> 3) * 22U), dx = boot_dir[(k & 7U) * 2U], dy = boot_dir[(k & 7U) * 2U + 1];
+            paint_fill((unsigned)(120 + dx * (d - 18) / 64), (unsigned)(120 + dy * (d - 18) / 64), 2, 8, DIM); /* speed line */
+            boot_tri(120 + dx * d / 64, 114 + dy * d / 64, 14 + (int)(k & 3U) * 4, 12, (int)(k & 1U), 1, id ? TEXT : BACK);
         }
-        unsigned r = 14U + id * 4U;
-        frame(120 - r, 120 - r, 2 * r, 2 * r, fg); frame(121 - r, 121 - r, 2 * r - 2, 2 * r - 2, fg);
+        frame(110 - id * 6U, 110 - id * 6U, 20 + id * 12U, 20 + id * 12U, id ? TEXT : BACK);
         return;
     }
-    /* mosaic: rows of up/down triangles; from the middle out, then all */
-    unsigned reach = id < 9 ? (id - 4U) * 26U : 240U;
+    unsigned reach = id < 9 ? (id - 4U) * 26U : 240U; /* spreads from the middle row */
     for (int row = 0; row < 10; ++row) {
-        int y = row * 26 - 10;
-        int mid = y + 13 - 120;
+        int y = row * 26 - 10, mid = y - 107;
         if ((unsigned)(mid < 0 ? -mid : mid) > reach) continue;
-        for (int col = -1; col < 17; ++col) {
+        for (int col = 0; col < 16; ++col) {
             int cx = col * 16, up = (col + row) & 1;
-            unsigned kind = ((unsigned)(col * 7 + row * 11 + col * row) + (id & 1U) * 3U) % 5U;
-            boot_tri(cx, y, 32, 26, (unsigned)up, 0, ink);
-            boot_tri(cx, y + (up ? 4 : 2), 24, 20, (unsigned)up, 0, BACK);
-            if (kind == 1) boot_tri(cx, y + (up ? 10 : 5), 12, 10, (unsigned)up, 0, ink);
-            else if (kind == 2) boot_tri(cx, y + (up ? 6 : 3), 20, 17, (unsigned)up, 1, ink);
-            else if (kind == 3) { paint_fill((unsigned)(cx > 6 ? cx - 6 : 0), (unsigned)(y + 13), 3, 3, ink); paint_fill((unsigned)cx + 3, (unsigned)(y + 13), 3, 3, ink); }
-            else if (kind == 4) { boot_tri(cx, y + (up ? 7 : 3), 18, 15, (unsigned)up, 0, ink); boot_tri(cx, y + (up ? 12 : 4), 8, 7, (unsigned)up, 0, BACK); }
+            unsigned kind = ((unsigned)(col * 7 + row * 11 + col * row) + (id & 1U)) & 3U;
+            boot_tri(cx, y, 32, 26, up, 1, ink);
+            boot_tri(cx, y + 3, 24, 20, up, 1, BACK);
+            if (kind) boot_tri(cx, y + 8, 14, 12, up, kind, ink); /* solid, hatched or striped core */
         }
     }
     if (id < 9) return;
-    /* the name: one frame big, then its size */
-    unsigned big = id == 9;
-    paint_fill(big ? 22 : 40, big ? 66 : 76, big ? 196 : 160, big ? 108 : 88, ink);
-    frame(big ? 26 : 44, big ? 70 : 80, big ? 188 : 152, big ? 100 : 80, BACK);
-    text(big ? 48 : 66, big ? 78 : 86, "TRIBAL", big ? 4 : 3, BACK, ink);
-    text(big ? 72 : 84, big ? 112 : 112, "MIKE", big ? 4 : 3, BACK, ink);
-    if (!big && id < 13) {
-        text(105, 138, "1.3.2", 1, PANEL, ink);
-        text(84, 148, "ORION-MUSICA", 1, PANEL, ink);
-    }
+    unsigned s = id == 9 ? 4U : 3U; /* the name pops in one size bigger */
+    paint_fill(120 - 26 * s, 120 - 14 * s, 52 * s, 28 * s, ink);
+    frame(122 - 26 * s, 122 - 14 * s, 52 * s - 4, 28 * s - 4, BACK);
+    text(120 - 18 * s, 120 - 11 * s, "TRIBAL", s, BACK, ink);
+    text(120 - 12 * s, 122 - 2 * s, "MIKE", s, BACK, ink);
+    if (s == 3 && id < 13) text(66, 148, "1.3.2 ORION-MUSICA", 1, PANEL, ink);
 }
 static void draw_page_body(const struct fm1_ble_status *ble)
 {

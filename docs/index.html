@@ -265,6 +265,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           </ul>
           <p>A muted layer turns pale and shows a crossed-out speaker.</p>
         </div>
+        <div class="n12-card wide"><h3>New knobs · ACCENT and TONE ONE</h3>
+          <ul>
+            <li><b>RHYTHM K1</b><span>ACCENT: louder quarter notes, softer steps in between, for the selected layer.</span></li>
+            <li><b>SPACE K1</b><span>TONE ONE: darker or brighter for the selected layer only. The global filter is now called LO/HI ALL.</span></li>
+          </ul>
+        </div>
         <div class="n12-card wide roll"><span class="k">PIANO ROLL [HOME]</span><p>Inside the PIANO ROLL, OCT− and OCT+ work as before: they move the view one octave down or up. They mute nothing there.</p></div>
       </div>
     </div>
@@ -282,8 +288,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <section id="modes">
   <div class="wrap">
     <h2>Four modes on one slider</h2>
-    <p class="sub">Hold HOME on ARRANGE and turn K1: a slider picks what K1 to K4 do. LIVE puts the master effects and the tempo under your fingers. In RHYTHM, GROOVE and SPACE, K1 is the LO/HI CUT filter. Hold EDIT in RHYTHM, GROOVE or SPACE to put any parameter on any knob; release to save. SELECT picks the layer, PRESETS its preset, ALGORITHM the length.</p>
-    <ul class="modes"><li class="mode"><b>LIVE</b><span>K1 RUMBLE<br>K2 CRUSH<br>K3 LO/HI CUT<br>K4 BPM</span></li><li class="mode"><b>RHYTHM</b><span>K1 LO/HI CUT<br>K2 HITS<br>K3 ROTATE<br>K4 CHANCE</span></li><li class="mode"><b>GROOVE</b><span>K1 LO/HI CUT<br>K2 GATE<br>K3 SWING<br>K4 CHANCE</span></li><li class="mode"><b>SPACE</b><span>K1 LO/HI CUT<br>K2 CUTOFF<br>K3 PUNCH<br>K4 THROW</span></li></ul>
+    <p class="sub">Hold HOME on ARRANGE and turn K1: a slider picks what K1 to K4 do. LIVE puts the master effects and the tempo under your fingers. RHYTHM opens with ACCENT, GROOVE with the LO/HI ALL filter, SPACE with TONE ONE for the selected layer. Hold EDIT in RHYTHM, GROOVE or SPACE to put any parameter on any knob; release to save. SELECT picks the layer, PRESETS its preset, ALGORITHM the length.</p>
+    <ul class="modes"><li class="mode"><b>LIVE</b><span>K1 RUMBLE<br>K2 CRUSH<br>K3 LO/HI ALL<br>K4 BPM</span></li><li class="mode"><b>RHYTHM</b><span>K1 ACCENT<br>K2 HITS<br>K3 ROTATE<br>K4 CHANCE</span></li><li class="mode"><b>GROOVE</b><span>K1 LO/HI ALL<br>K2 GATE<br>K3 SWING<br>K4 CHANCE</span></li><li class="mode"><b>SPACE</b><span>K1 TONE ONE<br>K2 CUTOFF<br>K3 PUNCH<br>K4 THROW</span></li></ul>
   </div>
 </section>
 
@@ -291,7 +297,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="wrap">
     <h2>Menu</h2>
     <p class="sub">Screens from the real firmware, rendered by its own drawing code.</p>
-    <div class="gal"><figure><img src="assets/live.png?v=5a9ed59e" width="240" height="240" alt="2-1 LIVE screen" loading="lazy"><figcaption><b>2-1 LIVE</b><span>RUMBLE, CRUSH, LO/HI CUT and BPM on K1 to K4.</span></figcaption></figure><figure><img src="assets/rhythm.png?v=4ec203e9" width="240" height="240" alt="2-2 RHYTHM screen" loading="lazy"><figcaption><b>2-2 RHYTHM</b><span>Euclidean HITS, ROTATE and CHANCE.</span></figcaption></figure><figure><img src="assets/groove.png?v=9bedc355" width="240" height="240" alt="2-3 GROOVE screen" loading="lazy"><figcaption><b>2-3 GROOVE</b><span>GATE, SWING and CHANCE: the feel of the loop.</span></figcaption></figure><figure><img src="assets/space.png?v=dfd3961c" width="240" height="240" alt="2-4 SPACE screen" loading="lazy"><figcaption><b>2-4 SPACE</b><span>CUTOFF, PUNCH and a dub delay THROW.</span></figcaption></figure><figure><img src="assets/map-edit.png?v=804c901f" width="240" height="240" alt="2-5 EDIT screen" loading="lazy"><figcaption><b>2-5 EDIT</b><span>Hold EDIT, turn a knob, release to keep your own map.</span></figcaption></figure><figure><img src="assets/solo.png?v=0288b6e8" width="240" height="240" alt="2-6 SOLO screen" loading="lazy"><figcaption><b>2-6 SOLO</b><span>OCT+ tap: only the selected layer plays.</span></figcaption></figure><figure><img src="assets/boot.png?v=c789f600" width="240" height="240" alt="1-1 BOOT screen" loading="lazy"><figcaption><b>1-1 BOOT</b><span>Signal and battery bars fill while the engine starts.</span></figcaption></figure><figure><img src="assets/menu.png?v=7cce2e0c" width="240" height="240" alt="1-2 PROJECT screen" loading="lazy"><figcaption><b>1-2 PROJECT</b><span>SAVE opens the menu: save, load project, load preset, new.</span></figcaption></figure></div>
+    <div class="gal"><figure><img src="assets/live.png?v=7ceb4163" width="240" height="240" alt="2-1 LIVE screen" loading="lazy"><figcaption><b>2-1 LIVE</b><span>RUMBLE, CRUSH, LO/HI ALL and BPM on K1 to K4.</span></figcaption></figure><figure><img src="assets/rhythm.png?v=e219bd44" width="240" height="240" alt="2-2 RHYTHM screen" loading="lazy"><figcaption><b>2-2 RHYTHM</b><span>ACCENT, Euclidean HITS, ROTATE and CHANCE.</span></figcaption></figure><figure><img src="assets/groove.png?v=80df22e4" width="240" height="240" alt="2-3 GROOVE screen" loading="lazy"><figcaption><b>2-3 GROOVE</b><span>GATE, SWING and CHANCE: the feel of the loop.</span></figcaption></figure><figure><img src="assets/space.png?v=7312e51e" width="240" height="240" alt="2-4 SPACE screen" loading="lazy"><figcaption><b>2-4 SPACE</b><span>TONE ONE per layer, CUTOFF, PUNCH and a dub THROW.</span></figcaption></figure><figure><img src="assets/map-edit.png?v=3c682c98" width="240" height="240" alt="2-5 EDIT screen" loading="lazy"><figcaption><b>2-5 EDIT</b><span>Hold EDIT, turn a knob, release to keep your own map.</span></figcaption></figure><figure><img src="assets/solo.png?v=d3889080" width="240" height="240" alt="2-6 SOLO screen" loading="lazy"><figcaption><b>2-6 SOLO</b><span>OCT+ tap: only the selected layer plays.</span></figcaption></figure><figure><img src="assets/boot.png?v=c789f600" width="240" height="240" alt="1-1 BOOT screen" loading="lazy"><figcaption><b>1-1 BOOT</b><span>Signal and battery bars fill while the engine starts.</span></figcaption></figure><figure><img src="assets/menu.png?v=7cce2e0c" width="240" height="240" alt="1-2 PROJECT screen" loading="lazy"><figcaption><b>1-2 PROJECT</b><span>SAVE opens the menu: save, load project, load preset, new.</span></figcaption></figure></div>
   </div>
 </section>
 
@@ -308,7 +314,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="chapter" id="m-screen">
       <h3 class="ch">1 · The ARRANGE screen</h3>
       <div class="split">
-        <figure class="shot"><img src="assets/m-arrange.png?v=5a9ed59e" width="320" height="320" alt="ARRANGE screen in LIVE mode with eight layers" loading="lazy"><figcaption>ARRANGE in LIVE mode, all eight layers playing.</figcaption></figure>
+        <figure class="shot"><img src="assets/m-arrange.png?v=7ceb4163" width="320" height="320" alt="ARRANGE screen in LIVE mode with eight layers" loading="lazy"><figcaption>ARRANGE in LIVE mode, all eight layers playing.</figcaption></figure>
         <ol class="callouts">
           <li><b>Header.</b> Mode name (inverted box), tempo in BPM, and a square that lights up whenever any track is loud.</li>
           <li><b>Layer symbol.</b> One per layer. It flips to inverse on every hit, so you can see which layers are firing.</li>
@@ -337,9 +343,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         </tbody>
       </table>
       <div class="split two">
-        <figure class="shot"><img src="assets/m-mode.png?v=0ca429bb" width="240" height="240" alt="Mode slider showing RHYTHM: LO/HI CUT HITS ROTATE CHANCE" loading="lazy"><figcaption>HOME held, K1 turned: the slider names the mode and its four knobs.</figcaption></figure>
-        <figure class="shot"><img src="assets/m-preset.png?v=35c10822" width="240" height="240" alt="Preset pop-up showing SUB ENGINE 03" loading="lazy"><figcaption>PRESETS turned: layer and preset number.</figcaption></figure>
-        <figure class="shot"><img src="assets/m-roll.png?v=be0278fc" width="240" height="240" alt="PIANO ROLL of the ACID MACHINE layer: 16 steps by 11 rows, octave shown above the grid" loading="lazy"><figcaption>HOME tap: the PIANO ROLL of the selected layer.</figcaption></figure>
+        <figure class="shot"><img src="assets/m-mode.png?v=1da7a529" width="240" height="240" alt="Mode slider showing RHYTHM: ACCENT HITS ROTATE CHANCE" loading="lazy"><figcaption>HOME held, K1 turned: the slider names the mode and its four knobs.</figcaption></figure>
+        <figure class="shot"><img src="assets/m-preset.png?v=b816089f" width="240" height="240" alt="Preset pop-up showing SUB ENGINE 03" loading="lazy"><figcaption>PRESETS turned: layer and preset number.</figcaption></figure>
+        <figure class="shot"><img src="assets/m-roll.png?v=1b8cf851" width="240" height="240" alt="PIANO ROLL of the ACID MACHINE layer: 16 steps by 11 rows, octave shown above the grid" loading="lazy"><figcaption>HOME tap: the PIANO ROLL of the selected layer.</figcaption></figure>
       </div>
     </div>
 
@@ -407,7 +413,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <li>Load a factory set (SAVE → 3 LOAD TEMPLATE, choose, PLAY). Open the mixer (GLO tap) and mute everything but DARK MATTER.</li>
         <li>Bring the layers in from top to bottom, one every 8 or 16 bars, for example DEEP DRONE, SUB ENGINE, SHAKER DUST, TRIBAL PERC, DARK MATTER, ACID MACHINE, WOOD SPIRIT, GLITCH NOISE.</li>
         <li>Change presets on layers that are muted, then unmute them: the change lands silently.</li>
-        <li>For a breakdown, mute down to SUB ENGINE alone (or pull LO/HI CUT left), then bring the layers back one by one.</li>
+        <li>For a breakdown, mute down to SUB ENGINE alone (or pull LO/HI ALL left), then bring the layers back one by one.</li>
       </ol>
       <p class="note">A preset replaces that track's sound and pattern; HOME + SAVE undoes it. If the FM-1 has no memory left for the new sound, <code>NO MEMORY FOR SOUND</code> appears and the track keeps its old one.</p>
       <h4>Lights</h4>
@@ -420,15 +426,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <ul class="tight">
         <li><b>K1 RUMBLE</b> adds the classic techno rumble: the low end of the whole mix (mostly the kick) smeared into a rolling tail that ducks under each kick. OFF … 100 %.</li>
         <li><b>K2 CRUSH</b> bit and sample-rate crusher on the whole mix. OFF … 100 %.</li>
-        <li><b>K3 LO/HI CUT</b> one knob filter. Left of 0 (−1 … −100) a low cut that takes the bass away, up to 1.6 kHz; right of 0 (+1 … +100) a high cut that closes down to 200 Hz. 0 is OFF. K1 of RHYTHM, GROOVE and SPACE is the same filter.</li>
+        <li><b>K3 LO/HI ALL</b> one knob filter on the whole mix. Left of 0 (−1 … −100) a low cut that takes the bass away, up to 1.6 kHz; right of 0 (+1 … +100) a high cut that closes down to 200 Hz. 0 is OFF. K1 of GROOVE is the same filter.</li>
         <li><b>K4 BPM</b> the tempo. <code>EXT</code> when the FM-1 follows MIDI clock.</li>
       </ul>
       <p class="note">The live effects act on the whole mix, are not saved and start OFF after power-on.</p>
       <div class="split">
-        <figure class="shot"><img src="assets/m-rhythm.png?v=b9aec3cc" width="320" height="320" alt="RHYTHM mode: LO/HI CUT, HITS, ROTATE, CHANCE" loading="lazy"><figcaption>RHYTHM: LO/HI CUT, HITS, ROTATE and CHANCE.</figcaption></figure>
+        <figure class="shot"><img src="assets/m-rhythm.png?v=9d2e5a69" width="320" height="320" alt="RHYTHM mode: ACCENT 4, HITS, ROTATE, CHANCE" loading="lazy"><figcaption>RHYTHM: ACCENT, HITS, ROTATE and CHANCE.</figcaption></figure>
         <div>
           <h4>RHYTHM · pattern</h4>
           <ul class="tight">
+            <li><b>K1 ACCENT</b> OFF … 8: the quarter notes of the selected layer get louder, the steps in between softer. Tribal push without changing the pattern; OFF brings it back.</li>
             <li><b>K2 HITS</b> spreads N hits evenly over the track (Euclidean). Turn left to the end for <b>ORIG</b>: your own written notes, untouched.</li>
             <li><b>K3 ROTATE</b> shifts the pattern around the loop. Same hits, new accent.</li>
             <li><b>K4 CHANCE</b> probability that each step plays, the same as in GROOVE.</li>
@@ -437,7 +444,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         </div>
       </div>
       <div class="split">
-        <figure class="shot"><img src="assets/m-chance.png?v=9bedc355" width="320" height="320" alt="GROOVE mode with CHANCE values in the right column" loading="lazy"><figcaption>GROOVE: CHANCE per track in the right column.</figcaption></figure>
+        <figure class="shot"><img src="assets/m-chance.png?v=80df22e4" width="320" height="320" alt="GROOVE mode with CHANCE values in the right column" loading="lazy"><figcaption>GROOVE: CHANCE per track in the right column.</figcaption></figure>
         <div>
           <h4>GROOVE · feel</h4>
           <ul class="tight">
@@ -447,30 +454,31 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           </ul>
           <h4>SPACE · sound and depth</h4>
           <ul class="tight">
+            <li><b>K1 TONE ONE</b> −8 … +8: darker or brighter for the selected layer only. 303: filter; 808: Tone of kick and snare, Tune of the rest; DX7: modulator levels (from the next note). Not on GLITCH NOISE.</li>
             <li><b>K2 CUTOFF</b> filter offset ±99 for the 303 (ACID MACHINE).</li>
             <li><b>K3 PUNCH</b> decay of the amp envelope. DX7 tracks only; switches the envelope on if the patch had it off.</li>
             <li><b>K4 THROW</b> dub throw: raises the delay send while you turn and drops back 1.5 s after you stop.</li>
           </ul>
         </div>
       </div>
-      <figure class="shot inline"><img src="assets/m-space.png?v=dfd3961c" width="240" height="240" alt="SPACE mode on the ARRANGE page" loading="lazy"><figcaption>SPACE: CUTOFF for the 303, PUNCH for DX7 envelopes, THROW for dub throws.</figcaption></figure>
+      <figure class="shot inline"><img src="assets/m-space.png?v=7312e51e" width="240" height="240" alt="SPACE mode on the ARRANGE page" loading="lazy"><figcaption>SPACE: CUTOFF for the 303, PUNCH for DX7 envelopes, THROW for dub throws.</figcaption></figure>
     </div>
 
     <div class="chapter" id="m-user">
       <h3 class="ch">6 · Your own knob map</h3>
       <div class="split">
-        <figure class="shot"><img src="assets/m-map-edit.png?v=439dd1d3" width="320" height="320" alt="EDIT held: changed knobs marked with stars" loading="lazy"><figcaption>EDIT held: changed knobs carry a <code>*</code>.</figcaption></figure>
+        <figure class="shot"><img src="assets/m-map-edit.png?v=9f6569e3" width="320" height="320" alt="EDIT held: changed knobs marked with stars" loading="lazy"><figcaption>EDIT held: changed knobs carry a <code>*</code>.</figcaption></figure>
         <ol class="tight">
           <li>Hold <b>HOME</b> and turn <b>K1</b> to <b>RHYTHM</b>, <b>GROOVE</b> or <b>SPACE</b>.</li>
-          <li><b>Hold EDIT</b> and turn <b>K1</b>, <b>K2</b>, <b>K3</b> or <b>K4</b>. Each click steps to the next of the fourteen parameters; the knob label at the bottom shows the pick with a <code>*</code>.</li>
+          <li><b>Hold EDIT</b> and turn <b>K1</b>, <b>K2</b>, <b>K3</b> or <b>K4</b>. Each click steps to the next of the sixteen parameters; the knob label at the bottom shows the pick with a <code>*</code>.</li>
           <li><b>Let go of EDIT</b> to keep the map (<b>SAVED</b>). Press <b>PLAY while holding EDIT</b> to throw the changes away.</li>
         </ol>
       </div>
       <ul class="tight">
         <li>Picking a parameter another knob already has swaps the two knobs.</li>
         <li>Changing the map never changes the sound or the patterns.</li>
-        <li>Parameter order: HITS, ROTATE, GATE, SWING, CHANCE, CUTOFF, PUNCH, THROW, REVERB, VOLUME, RUMBLE, CRUSH, LO/HI CUT, BPM. REVERB and VOLUME are reached only this way.</li>
-        <li>LIVE stays fixed. A good live map for SPACE: <b>LO/HI CUT · HITS · CHANCE · THROW</b>.</li>
+        <li>Parameter order: HITS, ROTATE, ACCENT, GATE, SWING, CHANCE, CUTOFF, TONE ONE, PUNCH, THROW, REVERB, VOLUME, RUMBLE, CRUSH, LO/HI ALL, BPM. REVERB and VOLUME are reached only this way.</li>
+        <li>LIVE stays fixed. A good live map for SPACE: <b>LO/HI ALL · HITS · CHANCE · THROW</b>.</li>
       </ul>
       <h4>Mute, solo and meters</h4>
       <ul class="tight">
@@ -486,14 +494,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="chapter" id="m-recipes">
       <h3 class="ch">7 · Recipes</h3>
       <div class="recipes">
-        <div class="recipe"><h4>Rumble drop</h4><ol><li>LIVE: K3 LO/HI CUT left to −60 for 8 bars.</li><li>K1 RUMBLE up to 60–80 %.</li><li>Snap K3 back to OFF on the one.</li></ol></div>
+        <div class="recipe"><h4>Rumble drop</h4><ol><li>LIVE: K3 LO/HI ALL left to −60 for 8 bars.</li><li>K1 RUMBLE up to 60–80 %.</li><li>Snap K3 back to OFF on the one.</li></ol></div>
         <div class="recipe"><h4>Find the kick</h4><ol><li>SELECT 2 SUB ENGINE.</li><li>Turn PRESETS while it plays.</li><li>Stop on the one that fits the room.</li></ol></div>
         <div class="recipe"><h4>Ticks that breathe</h4><ol><li>SELECT 3 TRIBAL PERC, HITS → 8 or 16.</li><li>GROOVE: CHANCE 62–75 %.</li><li>Add a little SWING.</li></ol></div>
         <div class="recipe"><h4>Slow hypnotic drift</h4><ol><li>Write a melody in the step editor (SEQ).</li><li>Back on ARRANGE: ALGORITHM → 64 steps.</li><li>RHYTHM: ROTATE a step or two every 16 bars.</li></ol></div>
-        <div class="recipe"><h4>Breakdown</h4><ol><li>Select SUB ENGINE and hold OCT+: only the kick is left.</li><li>K1 LO/HI CUT right to +70: the top closes.</li><li>Let go of OCT+ and turn K1 → OFF to drop back in.</li></ol></div>
+        <div class="recipe"><h4>Breakdown</h4><ol><li>Select SUB ENGINE and hold OCT+: only the kick is left.</li><li>LIVE: K3 LO/HI ALL right to +70: the top closes.</li><li>Let go of OCT+ and turn K3 → OFF to drop back in.</li></ol></div>
         <div class="recipe"><h4>Dub throw</h4><ol><li>SPACE on GLITCH NOISE.</li><li>Flick K4 THROW right on the last beat.</li><li>It returns by itself after 1.5 s.</li></ol></div>
         <div class="recipe"><h4>Phasing lengths</h4><ol><li>Track A at 64, track B at 48.</li><li>They line up again only every 192 steps.</li><li>Keep SUB ENGINE at 16 as the anchor.</li></ol></div>
-        <div class="recipe"><h4>Crushed tops</h4><ol><li>LIVE: K2 CRUSH to 40 %.</li><li>K3 LO/HI CUT to −40: only the crushed top end is left.</li><li>Ride it for 8 bars, then both back to OFF.</li></ol></div>
+        <div class="recipe"><h4>Crushed tops</h4><ol><li>LIVE: K2 CRUSH to 40 %.</li><li>K3 LO/HI ALL to −40: only the crushed top end is left.</li><li>Ride it for 8 bars, then both back to OFF.</li></ol></div>
       </div>
     </div>
 
@@ -504,9 +512,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <tbody>
           <tr><td>HITS</td><td>RHYTHM</td><td><code>ORIG</code> or count</td><td>ORIG, 0 … length</td><td>all tracks</td></tr>
           <tr><td>ROTATE</td><td>RHYTHM</td><td><code>+6</code></td><td>0 … length − 1</td><td>all tracks</td></tr>
+          <tr><td>ACCENT</td><td>RHYTHM</td><td><code>OFF</code>, <code>4</code></td><td>OFF … 8</td><td>all tracks</td></tr>
           <tr><td>GATE</td><td>GROOVE</td><td><code>50%</code></td><td>6 … 100 %</td><td>melodic tracks</td></tr>
           <tr><td>SWING</td><td>GROOVE</td><td><code>50%</code></td><td>sequencer range</td><td>whole song</td></tr>
           <tr><td>CHANCE</td><td>RHYTHM, GROOVE</td><td><code>75%</code></td><td>12 … 100 % in eighths</td><td>all tracks</td></tr>
+          <tr><td>TONE ONE</td><td>SPACE</td><td><code>0</code>, <code>+3</code>, <code>−8</code></td><td>−8 … +8</td><td>not PSG</td></tr>
           <tr><td>CUTOFF</td><td>SPACE</td><td><code>+12</code></td><td>±99</td><td>not DX7</td></tr>
           <tr><td>PUNCH</td><td>SPACE</td><td>decay or <code>PATCH</code></td><td>envelope range</td><td>DX7 only</td></tr>
           <tr><td>THROW</td><td>SPACE</td><td><code>OFF</code> or %</td><td>0 … 100 %</td><td>all tracks</td></tr>
@@ -514,7 +524,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <tr><td>VOLUME</td><td>by EDIT</td><td>level</td><td>engine range</td><td>all tracks</td></tr>
           <tr><td>RUMBLE</td><td>LIVE</td><td><code>OFF</code> or %</td><td>0 … 100 %</td><td>whole mix</td></tr>
           <tr><td>CRUSH</td><td>LIVE</td><td><code>OFF</code> or %</td><td>0 … 100 %</td><td>whole mix</td></tr>
-          <tr><td>LO/HI CUT</td><td>LIVE; K1 of RHYTHM, GROOVE, SPACE</td><td><code>OFF</code>, <code>−40</code>, <code>+60</code></td><td>−100 low cut … +100 high cut</td><td>whole mix</td></tr>
+          <tr><td>LO/HI ALL</td><td>LIVE; K1 of GROOVE</td><td><code>OFF</code>, <code>−40</code>, <code>+60</code></td><td>−100 low cut … +100 high cut</td><td>whole mix</td></tr>
           <tr><td>BPM</td><td>LIVE</td><td>tempo or <code>EXT</code></td><td>sequencer range</td><td>whole song</td></tr>
         </tbody>
       </table>

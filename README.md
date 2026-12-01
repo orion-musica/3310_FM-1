@@ -72,7 +72,12 @@ Changes since 1.0.0:
   lights when the output is too hot.
 - **Editable modes:** the USER mode is gone. Hold EDIT in RHYTHM, GROOVE or SPACE to put any parameter on
   any knob. LIVE stays fixed.
-- **RHYTHM:** K4 is now CHANCE. MUTATE was removed to make room in the FM-1's program memory.
+- **RHYTHM:** K1 is the new **ACCENT** (louder quarter notes, softer steps in between, per layer) and
+  K4 is CHANCE. MUTATE was removed to make room in the FM-1's program memory.
+- **SPACE:** K1 is the new **TONE ONE**: darker or brighter for the selected layer only.
+- **LO/HI CUT is now LO/HI ALL**, to tell it apart from TONE ONE: it still filters the whole mix.
+- **Smoother playhead:** the playing bar and step carry a small square instead of a frame, and only the
+  cells it moves between are redrawn, so the rows no longer drift apart while the music plays.
 - **PIANO ROLL:** OCT− and OCT+ move the view an octave down or up.
 
 ## Version 1.0.0
@@ -144,20 +149,25 @@ turns every OFF track back on at start-up.
 
 | Mode | K1 | K2 | K3 | K4 |
 |---|---|---|---|---|
-| **LIVE** | RUMBLE | CRUSH | LO/HI CUT | BPM |
-| **RHYTHM** | LO/HI CUT | HITS | ROTATE | CHANCE |
-| **GROOVE** | LO/HI CUT | GATE | SWING | CHANCE |
-| **SPACE** | LO/HI CUT | CUTOFF | PUNCH | THROW |
+| **LIVE** | RUMBLE | CRUSH | LO/HI ALL | BPM |
+| **RHYTHM** | ACCENT | HITS | ROTATE | CHANCE |
+| **GROOVE** | LO/HI ALL | GATE | SWING | CHANCE |
+| **SPACE** | TONE ONE | CUTOFF | PUNCH | THROW |
 
 - **Live master effects** on the whole mix: **RUMBLE** smears the low end (mostly the kick) into a
-  rolling tail that ducks under each kick; **CRUSH** is a bit and sample-rate crusher; **LO/HI CUT** is
+  rolling tail that ducks under each kick; **CRUSH** is a bit and sample-rate crusher; **LO/HI ALL** is
   a one-knob filter, low cut left of zero (to 1.6 kHz) and high cut right of zero (to 200 Hz).
 
 - **Euclidean HITS** spread any number of hits evenly over the track. Turning left past zero returns to
   your own hand-written pattern (**ORIG**).
+- **ACCENT** makes the quarter notes of the selected layer louder and the steps in between softer.
+  OFF brings the pattern's own velocities back.
+- **TONE ONE** makes the selected layer darker (left) or brighter (right). The FM-1's sound engine is
+  closed and only hands over the finished mix, so a real filter per layer is not possible. TONE ONE
+  uses each layer's own controls instead; see the parameter reference.
 - **THROW** is a dub-delay throw: it raises the delay send while you turn and returns it to where it was
   1.5 seconds after you stop.
-- **RHYTHM, GROOVE and SPACE are editable:** hold EDIT and turn K1 to K4 to put any of the fourteen
+- **RHYTHM, GROOVE and SPACE are editable:** hold EDIT and turn K1 to K4 to put any of the sixteen
   parameters on them. LIVE stays fixed.
 
 **Lights**
@@ -283,7 +293,7 @@ edge. Turning PRESETS shows the layer and the new preset number for a moment.
 2. Bring the layers in from top to bottom, one every 8 or 16 bars.
    Select a muted layer and tap OCT− twice to bring it in, or tap OCT+ again for all at once.
 3. Change presets on muted layers, then unmute them.
-4. Ride LO/HI CUT, RUMBLE and CRUSH in LIVE mode; select SUB ENGINE and hold OCT+ for a breakdown; hold OCT− + OCT+ for a full stop.
+4. Ride LO/HI ALL, RUMBLE and CRUSH in LIVE mode; select SUB ENGINE and hold OCT+ for a breakdown; hold OCT− + OCT+ for a full stop.
 
 ### Changing the knob map of a mode
 
@@ -304,9 +314,11 @@ edge. Turning PRESETS shows the layer and the new preset number for a moment.
 |---|---|---|---|
 | **HITS** | RHYTHM | ORIG, 0 … length | Spreads the hits evenly: step `s` plays when `(s × hits) mod length < hits`. **ORIG** is your own pattern and the left end of the knob. |
 | **ROTATE** | RHYTHM | 0 … length − 1 | Shifts the generated pattern around the loop. |
+| **ACCENT** | RHYTHM | OFF … 8 | Steps on the quarter notes get up to 40 louder, the steps in between up to two thirds softer. Fixed to the grid, so it also works with HITS and ROTATE. OFF restores the velocities. |
 | **GATE** | GROOVE | 1 … 15 | Note length of every step. Melodic tracks only. |
 | **SWING** | GROOVE | engine range | Global swing of the sequencer. |
 | **CHANCE** | RHYTHM, GROOVE | 12 % … 100 % | Probability that a step plays, in eighths. |
+| **TONE ONE** | SPACE | −8 … +8 | Darker or brighter for one layer. 303: filter cutoff. 808: Tone of kick and snare, Tune of the other parts. DX7: level of the modulators that sound (heard from the next note, so a held drone changes slowly). Not on PSG (GLITCH NOISE). The change is written into the sound and saved with the project. |
 | **CUTOFF** | SPACE | ±99 | Filter cutoff of the 303 (ACID MACHINE). No effect on DX7, 808 and PSG tracks. |
 | **PUNCH** | SPACE | engine range | Decay of the amp envelope. DX7 tracks only; switches the envelope on if needed. |
 | **THROW** | SPACE | 0 … 15 | Raises the delay send while you turn; the old value comes back 1.5 s after you stop. |
@@ -314,7 +326,7 @@ edge. Turning PRESETS shows the layer and the new preset number for a moment.
 | **VOLUME** | by EDIT only | engine range | Track volume. |
 | **RUMBLE** | LIVE | OFF … 100 % | Rolling low-end tail made from the whole mix's low band (mostly the kick), ducked under each kick. Whole mix. |
 | **CRUSH** | LIVE | OFF … 100 % | Bit depth (15 down to 5 bits) and sample-rate (down to about 7 kHz) reduction. Whole mix. |
-| **LO/HI CUT** | LIVE; K1 of RHYTHM, GROOVE, SPACE | −100 … OFF … +100 | Left: 12 dB/oct low cut from 25 Hz to 1.6 kHz. Right: 12 dB/oct high cut from 16 kHz to 200 Hz. Whole mix. |
+| **LO/HI ALL** | LIVE; K1 of GROOVE | −100 … OFF … +100 | Left: 12 dB/oct low cut from 25 Hz to 1.6 kHz. Right: 12 dB/oct high cut from 16 kHz to 200 Hz. Whole mix. |
 | **BPM** | LIVE | sequencer range | Tempo; shows `EXT` when following MIDI clock. |
 
 When a parameter does not apply to the selected track, a short notice explains why, for example
@@ -388,7 +400,7 @@ $env:FM1_SOURCE_URL = 'https://github.com/orion-musica/3310_FM-1/archive/refs/he
 |---|---|
 | `app/hlv.inc` | **The ARRANGE module:** modes, parameters, map editing, mute/solo, meters, layer symbols, the mode slider, the SNAKE light show and drawing. |
 | `app/presets.c`, `app/hypno.h` | The eight tribal hypnotic layers, their preset recipes and the sixteen factory sets. |
-| `app/audio_output.c` | Output stage with the live master effects (RUMBLE, CRUSH, LO/HI CUT). |
+| `app/audio_output.c` | Output stage with the live master effects (RUMBLE, CRUSH, LO/HI ALL). |
 | `app/screen.c` | FM1 Open's panel code with small hooks: the LCD palette, the ARRANGE page, the boot screen and button routing. |
 | `app/` (rest) | FM1 Open application code: audio, MIDI, projects, samples, presets. |
 | `sdk/` | FM1 SDK: build script, engine library, headers, packaging tools, stock V15 recovery image. |

@@ -1137,43 +1137,70 @@ static void (*const ble_keep[])(void) = {
     (void (*)(void))fm1_bluetooth_configure, (void (*)(void))fm1_bluetooth_get_status};
 static void (*const *volatile ble_keep_ref)(void);
 #endif
-/* TRIBAL MIKE boot: tribal teeth bands, totems and the name. */
-static __attribute__((noinline, cold, minsize)) void boot_teeth(unsigned y, unsigned shift, unsigned up)
+/* TRIBAL MIKE boot, "triangle storm": a flash, shards flying out, a mosaic of
+ * tribal triangles spreading from the middle, the name popping in, two frames
+ * breathing, then a fade through the four LCD tones. About 3 s; any key skips. */
+#define BOOT_MS 2920U
+static const int8_t boot_dir[32] = {64,0,59,24,45,45,24,59,0,64,-24,59,-45,45,-59,24,-64,0,-59,-24,-45,-45,-24,-59,0,-64,24,-59,45,-45,59,-24};
+/* Isosceles triangle by spans; hatch draws every third row only. */
+static __attribute__((noinline, cold, minsize)) void boot_tri(int cx, int y, int w, int h, unsigned up, unsigned hatch, uint16_t c)
 {
-    for (int x = (int)(shift % 16U) - 16; x < 240; x += 16) {
-        for (unsigned r = 0; r < 8; ++r) {
-            int w = (int)(up ? 2 * r + 2 : 16 - 2 * r), l = x + (16 - w) / 2;
-            if (l < 0) { w += l; l = 0; }
-            if (w > 0) paint_fill((unsigned)l, y + r, (unsigned)w, 1, TEXT);
-        }
-        if (x >= 0) paint_fill((unsigned)x + 7, up ? y - 5 : y + 11, 2, 2, TEXT); /* dot row */
+    for (int r = 0; r < h; ++r) {
+        if (hatch && r % 3) continue;
+        int span = w * (up ? r + 1 : h - r) / h, x = cx - span / 2;
+        if (x < 0) { span += x; x = 0; }
+        if (span > 0 && y + r >= 0 && y + r < 240) paint_fill((unsigned)x, (unsigned)(y + r), (unsigned)span, 1, c);
     }
-}
-static __attribute__((noinline, cold, minsize)) void boot_diamond(unsigned cx, unsigned y, uint16_t c)
-{
-    for (unsigned r = 0; r < 6; ++r) { /* hollow diamond, 12 high */
-        paint_fill(cx - r, y + r, 2 * r + 2, 1, c); paint_fill(cx - r, y + 11 - r, 2 * r + 2, 1, c);
-    }
-    paint_fill(cx - 1, y + 4, 4, 4, BACK);
 }
 static __attribute__((noinline, cold, minsize)) void boot_draw(void)
 {
-    /* Marching totems: the teeth bands slide and the diamonds light one by one
-     * (boot_phase 0..8 over the first second). */
-    unsigned phase = boot_phase;
-    if (cache->title_cache == phase + 1U) return;
-    cache->title_cache = phase + 1U;
-    paint_fill(0, 0, 240, 240, BACK);
-    paint_fill(0, 26, 240, 3, TEXT); boot_teeth(30, phase * 4U, 0);
-    paint_fill(0, 211, 240, 3, TEXT); boot_teeth(203, 256U - phase * 4U, 1);
-    for (unsigned k = 0; k < 6; ++k) {
-        uint16_t c = k <= phase ? TEXT : DIM;
-        boot_diamond(17, 60 + k * 20, c); boot_diamond(222, 60 + k * 20, c);
+    uint32_t t = frame_time - boot_started;
+    unsigned id = t < 800U ? t / 80U : t < 2600U ? 10U + ((t - 800U) / 240U & 1U) : 12U + (t - 2600U) / 80U;
+    if (cache->title_cache == id + 1U) return;
+    cache->title_cache = id + 1U;
+    static const uint16_t tone[4] = {TEXT, DIM, PANEL, BACK};
+    uint16_t ink = tone[id > 12U ? (id - 12U > 3U ? 3U : id - 12U) : 0];
+    uint16_t bg = id ? BACK : TEXT, fg = id ? TEXT : BACK; /* frame 0: inverted flash */
+    paint_fill(0, 0, 240, 240, bg);
+    if (id < 5) { /* flash and shards */
+        for (unsigned k = 0; k < 16; ++k) {
+            int dx = boot_dir[2 * k], dy = boot_dir[2 * k + 1], d = 24 + (int)id * 26 + (int)(k & 3U) * 9;
+            for (int s = 1; s < 5; ++s) /* speed lines */
+                paint_fill((unsigned)(120 + dx * (d - 8 * s) / 64), (unsigned)(120 + dy * (d - 8 * s) / 64), 2, 2, DIM);
+            boot_tri(120 + dx * d / 64, 112 + dy * d / 64, 12 + (int)(k & 3U) * 5, 10 + (int)(k & 1U) * 6, k & 1U, 0, fg);
+        }
+        unsigned r = 14U + id * 4U;
+        frame(120 - r, 120 - r, 2 * r, 2 * r, fg); frame(121 - r, 121 - r, 2 * r - 2, 2 * r - 2, fg);
+        return;
     }
-    text(66, 94, "TRIBAL", 3, TEXT, BACK);
-    text(84, 122, "MIKE", 3, TEXT, BACK);
-    text(105, 152, "1.3.2", 1, DIM, BACK);
-    text(84, 164, "ORION-MUSICA", 1, DIM, BACK);
+    /* mosaic: rows of up/down triangles; from the middle out, then all */
+    unsigned reach = id < 9 ? (id - 4U) * 26U : 240U;
+    for (int row = 0; row < 10; ++row) {
+        int y = row * 26 - 10;
+        int mid = y + 13 - 120;
+        if ((unsigned)(mid < 0 ? -mid : mid) > reach) continue;
+        for (int col = -1; col < 17; ++col) {
+            int cx = col * 16, up = (col + row) & 1;
+            unsigned kind = ((unsigned)(col * 7 + row * 11 + col * row) + (id & 1U) * 3U) % 5U;
+            boot_tri(cx, y, 32, 26, (unsigned)up, 0, ink);
+            boot_tri(cx, y + (up ? 4 : 2), 24, 20, (unsigned)up, 0, BACK);
+            if (kind == 1) boot_tri(cx, y + (up ? 10 : 5), 12, 10, (unsigned)up, 0, ink);
+            else if (kind == 2) boot_tri(cx, y + (up ? 6 : 3), 20, 17, (unsigned)up, 1, ink);
+            else if (kind == 3) { paint_fill((unsigned)(cx > 6 ? cx - 6 : 0), (unsigned)(y + 13), 3, 3, ink); paint_fill((unsigned)cx + 3, (unsigned)(y + 13), 3, 3, ink); }
+            else if (kind == 4) { boot_tri(cx, y + (up ? 7 : 3), 18, 15, (unsigned)up, 0, ink); boot_tri(cx, y + (up ? 12 : 4), 8, 7, (unsigned)up, 0, BACK); }
+        }
+    }
+    if (id < 9) return;
+    /* the name: one frame big, then its size */
+    unsigned big = id == 9;
+    paint_fill(big ? 22 : 40, big ? 66 : 76, big ? 196 : 160, big ? 108 : 88, ink);
+    frame(big ? 26 : 44, big ? 70 : 80, big ? 188 : 152, big ? 100 : 80, BACK);
+    text(big ? 48 : 66, big ? 78 : 86, "TRIBAL", big ? 4 : 3, BACK, ink);
+    text(big ? 72 : 84, big ? 112 : 112, "MIKE", big ? 4 : 3, BACK, ink);
+    if (!big && id < 13) {
+        text(105, 138, "1.3.2", 1, PANEL, ink);
+        text(84, 148, "ORION-MUSICA", 1, PANEL, ink);
+    }
 }
 static void draw_page_body(const struct fm1_ble_status *ble)
 {
@@ -2418,7 +2445,7 @@ void groove_screen_control(void)
                              encoder_active(controls.encoders);
     /* The logo never blocks control/audio or consumes the first gesture.
      * Ignore the initial MASTER ADC pickup when deciding whether to skip. */
-    if (boot_active && (now - boot_started >= 1200U || controls.buttons || controls.keys ||
+    if (boot_active && (now - boot_started >= BOOT_MS || controls.buttons || controls.keys ||
         encoder_active(controls.encoders) || (master_changed && now - boot_started >= 150U))) {
         boot_active = 0;
         input_changed = 1;

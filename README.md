@@ -66,6 +66,8 @@ No phone maker's logo or name is used anywhere.
 
 ## Version 1.3.2
 
+- **Count-in on REC:** pressed while the sequencer is stopped, REC counts four metronome beats in and then
+  starts from the top with recording on. It switches the sequencer's COUNT IN setting on for this.
 - **New name: TRIBAL MIKE** (formerly HYPNOTIC MIKE). The download files keep their old names
   (`HYPNOTIC-MIKE.fwsc`, `INSTALL-HYPNOTIC-MIKE.bat`) so existing links keep working.
 - **New boot screen:** a full-screen mesh of tribal triangles (outlined, nested, hatched) with the name,
@@ -294,6 +296,7 @@ buttons work as in FM1 Open.
 | **ALGORITHM** | Track length: 16, 32, 48 or 64 steps. |
 | **HOME (hold) + K1** | Mode slider: LIVE, RHYTHM, GROOVE or SPACE. The name shows inverted in the header. |
 | **K1 – K4** | The four parameters of the current mode. |
+| **REC** | Recording on / off. With the sequencer stopped: four metronome beats, then play from the top while recording. |
 | **OCT− (tap / hold)** | Mute the selected layer (stays / while held). |
 | **OCT+ (tap / hold)** | Mute all other layers (stays / while held). |
 | **OCT− + OCT+ (hold)** | Mute everything while held. |

@@ -1138,7 +1138,7 @@ static void (*const ble_keep[])(void) = {
 static void (*const *volatile ble_keep_ref)(void);
 #endif
 /* TRIBAL MIKE boot: a mesh of tribal triangles with the name in the middle,
- * held for about 2.5 s, then a fade through the LCD tones. Any key skips. */
+ * held for about 3 s. Any key skips. */
 #define BOOT_MS 2920U
 /* Triangle p scaled toward its centroid by n/6 (n = 6: the triangle itself). */
 static __attribute__((noinline, cold, minsize)) void boot_outline(const int *p, int n, uint16_t c)
@@ -1154,11 +1154,9 @@ static __attribute__((noinline, cold, minsize)) int boot_v(int i, int j, int a)
 }
 static __attribute__((noinline, cold, minsize)) void boot_draw(void)
 {
-    uint32_t t = frame_time - boot_started;
-    unsigned id = t < 2600U ? 0 : 1U + (t - 2600U) / 80U;
-    if (cache->title_cache == id + 1U) return;
-    cache->title_cache = id + 1U;
-    uint16_t ink = id == 0 ? TEXT : id == 1 ? DIM : id == 2 ? PANEL : BACK;
+    if (cache->title_cache == 1U) return;
+    cache->title_cache = 1U;
+    const uint16_t ink = TEXT;
     paint_fill(0, 0, 240, 240, BACK);
     for (int j = 0; j < 7; ++j)
         for (int k = 0; k < 14; ++k) {
@@ -1175,7 +1173,7 @@ static __attribute__((noinline, cold, minsize)) void boot_draw(void)
     frame(45, 81, 150, 78, BACK);
     text(66, 87, "TRIBAL", 3, BACK, ink);
     text(84, 113, "MIKE", 3, BACK, ink);
-    if (!id) text(66, 140, "1.3.2 ORION-MUSICA", 1, PANEL, ink);
+    text(66, 140, "1.3.2 ORION-MUSICA", 1, PANEL, ink);
 }
 static void draw_page_body(const struct fm1_ble_status *ble)
 {
